@@ -533,10 +533,25 @@ window.LEGACY_IMPORT = {"through":"2026-10-17","days":{"2026-09-05":{"tasks":[{"
         <button id="newQuote" class="icon-button" type="button" aria-label="Show another encouragement">↻</button>
       </section>
 
-      <div class="section-head">
-        <div><div class="eyebrow">YOUR QUEST LOG</div><h2 id="taskHeading">Today's tasks</h2></div>
-        <button class="outline-button" id="addTaskButton" type="button">＋ Add task</button>
-      </div>
+     <div class="section-head">
+  <div>
+    <div class="eyebrow">YOUR QUEST LOG</div>
+    <h2 id="taskHeading">Today's tasks</h2>
+  </div>
+
+  <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+    <select id="todayCategoryFilter" class="outline-button" aria-label="Filter today's tasks">
+      <option value="all">All categories</option>
+      <option value="Paper 1">Paper 1</option>
+      <option value="Psychology">Psychology</option>
+      <option value="Mock test">Mock test</option>
+      <option value="Revision">Revision</option>
+      <option value="Personal">Personal</option>
+      <option value="Other">Other</option>
+    </select>
+    <button class="outline-button" id="addTaskButton" type="button">＋ Add task</button>
+  </div>
+</div>
       <div id="taskList" class="task-list"></div>
       <!-- VELARIS BULK TASK MANAGER -->
 <style>
@@ -812,7 +827,7 @@ window.LEGACY_IMPORT = {"through":"2026-10-17","days":{"2026-09-05":{"tasks":[{"
     result.tasks = result.tasks.filter(t => !t.date || t.date <= "2026-12-16" || t.legacy);
     return result;
   };
-  let state = readState(), currentView = "today", currentQuote = 0, supabase = null, user = null, syncBusy = false, channel = null;
+  let state = readState(), currentView = "today", currentQuote = 0, currentCategoryFilter = "all", supabase = null, user = null, syncBusy = false, channel = null;
   const config = window.APP_CONFIG || {};
   const cloudConfigured = config.SUPABASE_URL && !config.SUPABASE_URL.startsWith("YOUR_") && config.SUPABASE_ANON_KEY && !config.SUPABASE_ANON_KEY.startsWith("YOUR_");
   const setSync = (message, kind="local") => { $("#syncText").textContent = message; $("#syncPill").dataset.state = kind; };
@@ -894,6 +909,9 @@ const JOURNEY_NODES = [
   }
   function render() {
     const tasks = visibleTasks(), done = tasks.filter(t=>t.completed).length;
+    const displayTasks = currentView === "today" && currentCategoryFilter !== "all"
+  ? tasks.filter(t => t.category === currentCategoryFilter)
+  : tasks;
     const today = todayISO(), todayTasks = state.tasks.filter(t=>!t.deleted && t.date===today);
     $("#dateLabel").textContent = currentView==="today" ? prettyDate(today).toUpperCase() : currentView==="week" ? "THE NEXT SEVEN DAYS" : currentView==="months" ? "THE YEAR IN CHAPTERS" : currentView==="records" ? "YOUR STUDY ARCHIVE" : "EVERY CHAPTER, ONE STEP AT A TIME";
     $("#viewTitle").textContent = currentView==="today" ? "Today's chapter" : currentView==="week" ? "This week's chapters" : currentView==="months" ? "Your months in the Night Court" : currentView==="records" ? "Scores, priorities & resources" : "Your quest log";
@@ -932,7 +950,7 @@ const JOURNEY_NODES = [
         return `<details class="month-group month-details" ${key==="2026-09"||key==="2026-11"?"open":""}><summary class="month-group-head"><div><span class="eyebrow">${key.slice(0,4)} · CHAPTER</span><h3>${monthNames[key]}</h3></div><span class="month-count">${doneCount}/${items.length} done　⌄</span></summary><div class="month-content">${gate}${items.length?weekMarkup:`<p class="month-note">${key==="2026-09"||key==="2026-10"?"Imported completed tasks and notes from your earlier tracker.":"No tasks scheduled here yet."}</p>`}${notes?`<details class="past-notes"><summary>Imported daily notes (${records.length})</summary>${notes}</details>`:""}</div></details>`;
       }).join("");
     } else {
-      $("#taskList").innerHTML = tasks.map(taskMarkup).join("");
+      $("#taskList").innerHTML = displayTasks.map(taskMarkup).join("");
     }
     /* TASK MARKUP GENERATED ABOVE */
     /* removed legacy inline template */
@@ -945,7 +963,7 @@ const JOURNEY_NODES = [
         <div class="task-actions"><button type="button" data-action="edit" aria-label="Edit task">✎</button><button type="button" data-action="delete" aria-label="Delete task">×</button></div>
       </article>`;
     */
-    $("#emptyState").hidden = currentView==="months" || currentView==="records" || tasks.length>0;
+    $("#emptyState").hidden = currentView==="months" || currentView==="records" || displayTasks.length>0;
     $("#taskList").hidden = currentView==="records"; 
     $("#recordsPanel").hidden = currentView!=="records";
     $("#reflectionSection").hidden = currentView==="months" || currentView==="records";
@@ -1013,6 +1031,10 @@ const JOURNEY_NODES = [
     }
   });
   document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{currentView=b.dataset.view;document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x===b));render(); if(currentView==="records") renderRecords();}));
+  $("#todayCategoryFilter").addEventListener("change", e => {
+  currentCategoryFilter = e.target.value;
+  render();
+});
   $("#addTaskButton").addEventListener("click",()=>{ $("#taskDate").value=todayISO(); $("#taskDialog").showModal(); $("#taskTitle").focus(); });
   $("#closeDialog").addEventListener("click",()=>$("#taskDialog").close());
   $("#cancelTask").addEventListener("click",()=>$("#taskDialog").close());
