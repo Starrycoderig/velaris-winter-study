@@ -1254,7 +1254,7 @@ renderBulkChoices();
   }
   $("#recordsPanel").addEventListener("change", e => {
     const x=state.extras||(state.extras=makeLegacyExtras());
-    if(e.target.matches("[data-resource-index]")) {const r=x.resources[Number(e.target.dataset.resourceIndex)]; if(r)r.done=e.target.checked;saveExtras();renderRecords();}
+    if(e.target.matches("[data-resource-index]")) {const r=x.resources[Number(e.target.dataset.resourceIndex)]; if(r)r.done=e.target.checked;saveExtras();}
     if(e.target.matches("[data-score-key]")) {const a=x.scores[e.target.dataset.scoreKey]||[];const r=a[Number(e.target.dataset.scoreIndex)];if(r){r[e.target.dataset.scoreField]=e.target.value;saveExtras();}}
     if(e.target.matches("[data-priority-table]")) {const r=x.priorityTables[Number(e.target.dataset.priorityTable)]?.rows?.[Number(e.target.dataset.priorityRow)];if(r){r[e.target.dataset.priorityField]=e.target.value;saveExtras();}}
   });
@@ -1271,7 +1271,26 @@ renderBulkChoices();
   $("#recordsPanel").addEventListener("change", e => {
     if(e.target.matches("[data-resource-text]")) {const x=state.extras.resources[Number(e.target.dataset.resourceText)];if(x){x.text=e.target.value;saveExtras();}}
   });
+$("#recordsPanel").addEventListener("input", e => {
+    const x = state.extras || (state.extras = makeLegacyExtras());
 
+    if (e.target.matches("[data-score-key]")) {
+        const rows = x.scores[e.target.dataset.scoreKey] || [];
+        const r = rows[Number(e.target.dataset.scoreIndex)];
+        if (r) {
+            r[e.target.dataset.scoreField] = e.target.value;
+            saveExtras();
+        }
+    }
+
+    if (e.target.matches("[data-resource-text]")) {
+        const r = x.resources[Number(e.target.dataset.resourceText)];
+        if (r) {
+            r.text = e.target.value;
+            saveExtras();
+        }
+    }
+});
   async function signInPrompt() {
     const email=prompt("Enter the email address for your study planner account:");
     if(!email) return;
