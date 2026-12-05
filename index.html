@@ -1254,22 +1254,22 @@ renderBulkChoices();
   }
   $("#recordsPanel").addEventListener("change", e => {
     const x=state.extras||(state.extras=makeLegacyExtras());
-    if(e.target.matches("[data-resource-index]")) {const r=x.resources[Number(e.target.dataset.resourceIndex)]; if(r)r.done=e.target.checked;saveExtras();}
-    if(e.target.matches("[data-score-key]")) {const a=x.scores[e.target.dataset.scoreKey]||[];const r=a[Number(e.target.dataset.scoreIndex)];if(r){r[e.target.dataset.scoreField]=e.target.value;saveExtras();}}
-    if(e.target.matches("[data-priority-table]")) {const r=x.priorityTables[Number(e.target.dataset.priorityTable)]?.rows?.[Number(e.target.dataset.priorityRow)];if(r){r[e.target.dataset.priorityField]=e.target.value;saveExtras();}}
+    if(e.target.matches("[data-resource-index]")) {const r=x.resources[Number(e.target.dataset.resourceIndex)]; if(r)r.done=e.target.checked;saveLocal();}
+    if(e.target.matches("[data-score-key]")) {const a=x.scores[e.target.dataset.scoreKey]||[];const r=a[Number(e.target.dataset.scoreIndex)];if(r){r[e.target.dataset.scoreField]=e.target.value;saveLocal();}}
+    if(e.target.matches("[data-priority-table]")) {const r=x.priorityTables[Number(e.target.dataset.priorityTable)]?.rows?.[Number(e.target.dataset.priorityRow)];if(r){r[e.target.dataset.priorityField]=e.target.value;saveLocal();}}
   });
   $("#recordsPanel").addEventListener("click", e => {
     const x=state.extras||(state.extras=makeLegacyExtras());
     const b=e.target.closest("button"); if(!b)return;
-    if(b.dataset.scoreAdd){(x.scores[b.dataset.scoreAdd]||(x.scores[b.dataset.scoreAdd]=[])).push({id:makeId(),name:"",score:""});saveExtras();renderRecords();}
-    if(b.dataset.scoreDelete!==undefined){x.scores[b.dataset.scoreDelete].splice(Number(b.dataset.scoreIndex),1);saveExtras();renderRecords();}
-    if(b.dataset.priorityAdd!==undefined){x.priorityTables[Number(b.dataset.priorityAdd)].rows.push({id:makeId(),unit:"",pyq:"",priority:"High"});saveExtras();renderRecords();}
-    if(b.dataset.priorityDelete!==undefined){x.priorityTables[Number(b.dataset.priorityDelete)].rows.splice(Number(b.dataset.priorityRow),1);saveExtras();renderRecords();}
-    if(b.dataset.resourceDelete!==undefined){x.resources.splice(Number(b.dataset.resourceDelete),1);saveExtras();renderRecords();}
-    if(b.id==="addResource"){x.resources.push({id:makeId(),done:false,path:null,text:"New resource"});saveExtras();renderRecords();}
+    if(b.dataset.scoreAdd){(x.scores[b.dataset.scoreAdd]||(x.scores[b.dataset.scoreAdd]=[])).push({id:makeId(),name:"",score:""});saveLocal();renderRecords();}
+    if(b.dataset.scoreDelete!==undefined){x.scores[b.dataset.scoreDelete].splice(Number(b.dataset.scoreIndex),1);saveLocal();renderRecords();}
+    if(b.dataset.priorityAdd!==undefined){x.priorityTables[Number(b.dataset.priorityAdd)].rows.push({id:makeId(),unit:"",pyq:"",priority:"High"});saveLocal();renderRecords();}
+    if(b.dataset.priorityDelete!==undefined){x.priorityTables[Number(b.dataset.priorityDelete)].rows.splice(Number(b.dataset.priorityRow),1);saveLocal();renderRecords();}
+    if(b.dataset.resourceDelete!==undefined){x.resources.splice(Number(b.dataset.resourceDelete),1);saveLocal();renderRecords();}
+    if(b.id==="addResource"){x.resources.push({id:makeId(),done:false,path:null,text:"New resource"});saveLocal();renderRecords();}
   });
   $("#recordsPanel").addEventListener("change", e => {
-    if(e.target.matches("[data-resource-text]")) {const x=state.extras.resources[Number(e.target.dataset.resourceText)];if(x){x.text=e.target.value;saveExtras();}}
+    if(e.target.matches("[data-resource-text]")) {const x=state.extras.resources[Number(e.target.dataset.resourceText)];if(x){x.text=e.target.value;saveLocal();}}
   });
 $("#recordsPanel").addEventListener("input", e => {
     const x = state.extras || (state.extras = makeLegacyExtras());
@@ -1279,7 +1279,7 @@ $("#recordsPanel").addEventListener("input", e => {
         const r = rows[Number(e.target.dataset.scoreIndex)];
         if (r) {
             r[e.target.dataset.scoreField] = e.target.value;
-            saveExtras();
+            saveLocal();
         }
     }
 
@@ -1287,7 +1287,7 @@ $("#recordsPanel").addEventListener("input", e => {
         const r = x.resources[Number(e.target.dataset.resourceText)];
         if (r) {
             r.text = e.target.value;
-            saveExtras();
+            saveLocal();
         }
     }
 });
@@ -1352,7 +1352,7 @@ $("#recordsPanel").addEventListener("input", e => {
       const profilePayload={user_id:user.id,data:{extras:state.extras||makeLegacyExtras(),history:state.history||{}},updated_at:state.extrasUpdatedAt||new Date().toISOString()};
       const {error:profileUpsertError}=await supabase.from("planner_data").upsert(profilePayload,{onConflict:"user_id"});
       if(profileUpsertError) throw profileUpsertError;
-      saveLocal();render();renderRecords();setSync("Saved to cloud","ok");
+      saveLocal(); render(); if (!$("#recordsPanel").contains(document.activeElement)) renderRecords(); setSync("Saved to cloud","ok");
       if(channel) supabase.removeChannel(channel);
       channel=supabase.channel("study-tasks-"+user.id).on("postgres_changes",{event:"*",schema:"public",table:"study_tasks",filter:`user_id=eq.${user.id}`},()=>{if(!syncBusy)syncNow();}).subscribe();
     } catch(err) { console.error("Cloud sync failed",err);setSync("Sync failed — local copy safe","error"); }
