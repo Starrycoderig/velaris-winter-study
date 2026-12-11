@@ -1404,7 +1404,7 @@ $("#recordsPanel").addEventListener("input", e => {
     f.style.cssText=`left:${(i*37.17)%100}%;width:${size}px;height:${size}px;opacity:${.28+(i%6)*.1};animation-duration:${12+(i%19)}s;animation-delay:-${(i*1.73)%28}s;`;
     $("#snow").appendChild(f);
   }
-  saveLocal();render();renderQuote();renderRecords();bootCloud();
+ saveLocal();render();renderQuote();renderRecords();setSync("Saved on this device","local");
   if("serviceWorker" in navigator && location.protocol.startsWith("http")) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.warn));
 })();
   </script>
