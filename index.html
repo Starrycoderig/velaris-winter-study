@@ -1388,76 +1388,9 @@ $("#recordsPanel").addEventListener("input", e => {
         }
     }
 });
-  async function signInPrompt() {
-    const email=prompt("Enter the email address for your study planner account:");
-    if(!email) return;
-    const password=prompt("Enter your password (or create the account in Supabase Auth first):");
-    if(!password) return;
-    setSync("Signing in…","syncing");
-    const {data,error}=await supabase.auth.signInWithPassword({email,password});
-    if(error){setSync("Sign-in failed","error");alert(error.message+"\n\nIf this is a new account, enable email/password sign-in in Supabase and create the user first.");return;}
-    user=data.user; await syncNow();
-  }
-  async function bootCloud() {
-    if(!cloudConfigured || !window.supabase?.createClient){setSync("Saved on this device","local");return;}
-    supabase=window.supabase.createClient(config.SUPABASE_URL,config.SUPABASE_ANON_KEY);
-    const {data}=await supabase.auth.getSession(); user=data.session?.user||null;
-    supabase.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;if(user) setTimeout(()=>syncNow(),0);else setSync("Saved on this device","local");});
-    if(user) await syncNow(); else setSync("Sign in to sync","local");
-  }
-  let syncTimer=null;
-  function queueSync(){if(!cloudConfigured||!user)return;clearTimeout(syncTimer);syncTimer=setTimeout(()=>syncNow(),700);}
-  async function syncNow() {
-    if(!supabase||!user||syncBusy)return;
-    syncBusy=true;setSync("Syncing…","syncing");
-    try {
-      // Merge per task ID, choosing the newer timestamp. This prevents an old device
-      // snapshot from replacing every newer task when it reconnects.
-      const {data:remote,error}=await supabase.from("study_tasks").select("*").eq("user_id",user.id);
-      if(error) throw error;
-      const byId=new Map(state.tasks.map(t=>[t.id,t]));
-      for(const row of (remote||[])) {
-        // Do not resurrect tasks from the replaced generated plan.
-        if (String(row.task_id).startsWith("net26-")) continue;
-        if (String(row.task_id).startsWith("starter-")) continue;
-        const local=byId.get(row.task_id);
-        const remoteTask={id:row.task_id,date:row.task_date,title:row.title,category:row.category,minutes:row.minutes,block:row.block||"",completed:row.completed,updated_at:row.updated_at,deleted:row.deleted};
-        if(!local || new Date(remoteTask.updated_at).getTime()>new Date(local.updated_at||0).getTime()) byId.set(row.task_id,remoteTask);
-      }
-      state.tasks=[...byId.values()];
-      const payload=state.tasks.map(t=>({user_id:user.id,task_id:t.id,task_date:t.date,title:t.title,category:t.category||"Other",minutes:Number(t.minutes)||0,block:t.block||"",completed:!!t.completed,updated_at:t.updated_at||new Date().toISOString(),deleted:!!t.deleted}));
-      if(payload.length) {
-        const {error:upsertError}=await supabase.from("study_tasks").upsert(payload,{onConflict:"user_id,task_id"});
-        if(upsertError) throw upsertError;
-      }
-      // Notes use their own row per date.
-      const {data:notes,error:noteError}=await supabase.from("study_notes").select("*").eq("user_id",user.id);
-      if(noteError) throw noteError;
-      const mergedNotes={...(state.notes||{})};
-      (notes||[]).forEach(n=>{if(!(n.note_date in mergedNotes)) mergedNotes[n.note_date]=n.body;});
-      state.notes=Object.fromEntries(Object.entries(mergedNotes).map(([k,v])=>[k,typeof v==="string"?v:v.text||""]));
-      const notePayload=Object.entries(state.notes).map(([date,body])=>({user_id:user.id,note_date:date,body,updated_at:new Date().toISOString()}));
-      if(notePayload.length){const {error:e}=await supabase.from("study_notes").upsert(notePayload,{onConflict:"user_id,note_date"});if(e)throw e;}
-      // Sync the imported score log, priority tables, resource checklist and legacy day metadata.
-      const {data:profile,error:profileError}=await supabase.from("planner_data").select("*").eq("user_id",user.id).maybeSingle();
-      if(profileError) throw profileError;
-      if(profile && profile.data && new Date(profile.updated_at).getTime() > new Date(state.extrasUpdatedAt||0).getTime()) {
-        state.extras = profile.data.extras || state.extras || makeLegacyExtras();
-        state.history = profile.data.history || state.history || {};
-        state.extrasUpdatedAt = profile.updated_at;
-      }
-      const profilePayload={user_id:user.id,data:{extras:state.extras||makeLegacyExtras(),history:state.history||{}},updated_at:state.extrasUpdatedAt||new Date().toISOString()};
-      const {error:profileUpsertError}=await supabase.from("planner_data").upsert(profilePayload,{onConflict:"user_id"});
-      if(profileUpsertError) throw profileUpsertError;
-      saveLocal(); render(); if (!$("#recordsPanel").contains(document.activeElement)) renderRecords(); setSync("Saved to cloud","ok");
-      if(channel) supabase.removeChannel(channel);
-      channel=supabase.channel("study-tasks-"+user.id).on("postgres_changes",{event:"*",schema:"public",table:"study_tasks",filter:`user_id=eq.${user.id}`},()=>{if(!syncBusy)syncNow();}).subscribe();
-    } catch(err) { console.error("Cloud sync failed",err);setSync("Sync failed — local copy safe","error"); }
-    finally {syncBusy=false;}
-  }
-  // Reconnect automatically when the browser comes back online.
-  window.addEventListener("online",()=>{if(user)syncNow();});
-  window.addEventListener("offline",()=>setSync("Offline — saved locally","local"));
+function queueSync() {
+  // Cloud sync is disabled. Local storage handles saving.
+}
   // Dense, layered snowfall with varied sizes and drift, no external assets.
   for(let i=0;i<96;i++){
     const f=document.createElement("span");
