@@ -403,6 +403,7 @@ window.LEGACY_IMPORT = {"through":"2026-10-17","days":{"2026-09-05":{"tasks":[{"
     <div class="top-actions">
       <span id="syncPill" class="sync-pill" data-state="local"><span class="dot"></span><span id="syncText">Saved on this device</span></span>
 <button class="ghost-button" id="exportButton" type="button">↓ Export</button>
+<button class="ghost-button" id="studyReportButton" type="button">↓ Study report</button>
 <button class="ghost-button" id="importButton" type="button">↑ Import</button>
 <input type="file" id="importFile" accept=".json,application/json" hidden>    </div>
   </header>
@@ -529,7 +530,11 @@ window.LEGACY_IMPORT = {"through":"2026-10-17","days":{"2026-09-05":{"tasks":[{"
     <h2 id="taskHeading">Today's tasks</h2>
   </div>
 
-  <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+   <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+    <button class="outline-button" id="previousTaskDay" type="button">← Yesterday</button>
+    <button class="outline-button" id="currentTaskDay" type="button">Today</button>
+    <button class="outline-button" id="nextTaskDay" type="button">Tomorrow →</button>
+
     <select id="todayCategoryFilter" class="outline-button" aria-label="Filter today's tasks">
       <option value="all">All categories</option>
       <option value="Paper 1">Paper 1</option>
@@ -636,6 +641,7 @@ window.LEGACY_IMPORT = {"through":"2026-10-17","days":{"2026-09-05":{"tasks":[{"
 
   <button type="button" id="bulkSelectAll">Select all tasks on this date</button>
   <button type="button" id="bulkClear">Clear selection</button>
+  <button type="button" id="bulkDeleteButton" style="color:#e89baf;">Delete selected tasks</button>
 
   <div id="bulkTaskChoices" class="bulk-task-list">
     <p>Select a date to see its tasks.</p>
@@ -830,7 +836,8 @@ window.LEGACY_IMPORT = {"through":"2026-10-17","days":{"2026-09-05":{"tasks":[{"
     result.tasks = result.tasks.filter(t => !t.date || t.date <= "2026-12-16" || t.legacy);
     return result;
   };
- let state = readState(), currentView = "today", currentQuote = 0, currentCategoryFilter = "all";
+ let state = readState(), currentView = "today", currentQuote = 0, currentCategoryFilter = "all"; 
+  let viewedTaskDate = todayISO();
   const setSync = (message, kind="local") => { $("#syncText").textContent = message; $("#syncPill").dataset.state = kind; };
   const saveLocal = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e) { setSync("Local save failed", "error"); } };
   
@@ -853,6 +860,81 @@ function exportPlanner() {
   const a = document.createElement("a");
   a.href = url;
   a.download = `velaris-backup-${todayISO()}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function exportStudyReport() {
+  saveLocal();
+
+  const dates = new Set([
+    ...state.tasks.filter(t => !t.deleted && t.date).map(t => t.date),
+    ...Object.keys(state.history || {})
+  ]);
+
+  const csvCell = value =>
+    `"${String(value ?? "").replace(/"/g, '""')}"`;
+
+  const rows = [[
+    "Date",
+    "Task",
+    "Category",
+    "Completed",
+    "Planned minutes",
+    "Daily recorded minutes",
+    "Daily recorded hours"
+  ]];
+
+  [...dates].sort().forEach(date => {
+    const dayTasks = state.tasks.filter(
+      t => !t.deleted && t.date === date
+    );
+
+    const rawMinutes = state.history?.[date]?.reps ?? "";
+    const recordedMinutes = String(rawMinutes).trim();
+    const numericMinutes = recordedMinutes !== "" &&
+      Number.isFinite(Number(recordedMinutes))
+        ? Number(recordedMinutes)
+        : "";
+
+    const hours = numericMinutes === ""
+      ? ""
+      : (numericMinutes / 60).toFixed(2);
+
+    if (dayTasks.length) {
+      dayTasks.forEach(task => {
+        rows.push([
+          date,
+          task.title,
+          task.category || "Other",
+          task.completed ? "Completed" : "Incomplete",
+          Number(task.minutes) || 0,
+          numericMinutes,
+          hours
+        ]);
+      });
+    } else if (recordedMinutes !== "") {
+      rows.push([
+        date, "", "", "", "", numericMinutes, hours
+      ]);
+    }
+  });
+
+  const csv = "\uFEFF" + rows.map(row =>
+    row.map(csvCell).join(",")
+  ).join("\r\n");
+
+  const blob = new Blob([csv], {
+    type: "text/csv;charset=utf-8;"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `velaris-study-report-${todayISO()}.csv`;
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -900,7 +982,7 @@ async function importPlanner(file) {
 
   const escapeHTML = (s) => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const visibleTasks = () => {
-    const today = todayISO();
+const today = viewedTaskDate;
     let tasks = [...state.tasks].filter(t=>!t.deleted).sort((a,b)=>a.date.localeCompare(b.date) || (a.created_at||"").localeCompare(b.created_at||"") || a.title.localeCompare(b.title));
     if (currentView==="today") tasks = tasks.filter(t=>t.date===today);
     if (currentView==="week") { const end=addDays(today,6); tasks=tasks.filter(t=>t.date>=today&&t.date<=end); }
@@ -978,11 +1060,11 @@ const JOURNEY_NODES = [
     const displayTasks = currentView === "today" && currentCategoryFilter !== "all"
   ? tasks.filter(t => t.category === currentCategoryFilter)
   : tasks;
-    const today = todayISO(), todayTasks = state.tasks.filter(t=>!t.deleted && t.date===today);
-    $("#dateLabel").textContent = currentView==="today" ? prettyDate(today).toUpperCase() : currentView==="week" ? "THE NEXT SEVEN DAYS" : currentView==="months" ? "THE YEAR IN CHAPTERS" : currentView==="records" ? "YOUR STUDY ARCHIVE" : "EVERY CHAPTER, ONE STEP AT A TIME";
-    $("#viewTitle").textContent = currentView==="today" ? "Today's chapter" : currentView==="week" ? "This week's chapters" : currentView==="months" ? "Your months in the Night Court" : currentView==="records" ? "Scores, priorities & resources" : "Your quest log";
-    $("#heroSub").textContent = currentView==="today" ? "You do not need to conquer the whole mountain today. Just take the next step." : currentView==="week" ? "Steady progress beats an impossible plan. Make the next move count." : currentView==="months" ? "The active schedule starts on 2 November. NET tasks stop on 16 December; January and February are intentionally left open until you decide your GATE strategy after NET." : currentView==="records" ? "Your original score log, priority tables and resource checklist have been brought across." : "Every task is a small promise. Keep the ones you can, reschedule the ones you can't.";
-    $("#taskHeading").textContent = currentView==="today" ? "Today's tasks" : currentView==="week" ? "Tasks for this week" : currentView==="months" ? "Month-by-month quest log" : currentView==="records" ? "Study records" : "All tasks";
+const today = todayISO(), taskDate = viewedTaskDate, todayTasks = state.tasks.filter(t=>!t.deleted && t.date===today);
+   $("#dateLabel").textContent = currentView==="today" ? prettyDate(taskDate).toUpperCase() : currentView==="week" ? "THE NEXT SEVEN DAYS" : currentView==="months" ? "THE YEAR IN CHAPTERS" : currentView==="records" ? "YOUR STUDY ARCHIVE" : "EVERY CHAPTER, ONE STEP AT A TIME";
+$("#viewTitle").textContent = currentView==="today" ? (taskDate===todayISO() ? "Today's chapter" : prettyDate(taskDate)) : currentView==="week" ? "This week's chapters" : currentView==="months" ? "Your months in the Night Court" : currentView==="records" ? "Scores, priorities & resources" : "Your quest log";
+$("#heroSub").textContent = currentView==="today" ? "You do not need to conquer the whole mountain today. Just take the next step." : currentView==="week" ? "Steady progress beats an impossible plan. Make the next move count." : currentView==="months" ? "The active schedule starts on 2 November. NET tasks stop on 16 December; January and February are intentionally left open until you decide your GATE strategy after NET." : currentView==="records" ? "Your original score log, priority tables and resource checklist have been brought across." : "Every task is a small promise. Keep the ones you can, reschedule the ones you can't.";
+$("#taskHeading").textContent = currentView==="today" ? (taskDate===todayISO() ? "Today's tasks" : "Tasks for " + prettyDate(taskDate)) : currentView==="week" ? "Tasks for this week" : currentView==="months" ? "Month-by-month quest log" : currentView==="records" ? "Study records" : "All tasks";
     $("#progressText").textContent = `${done} / ${tasks.length} complete`;
     $("#progressFill").style.width = tasks.length ? `${done/tasks.length*100}%` : "0%";
     updateJourney();
@@ -1101,7 +1183,21 @@ const JOURNEY_NODES = [
   currentCategoryFilter = e.target.value;
   render();
 });
-  $("#addTaskButton").addEventListener("click",()=>{ $("#taskDate").value=todayISO(); $("#taskDialog").showModal(); $("#taskTitle").focus(); });
+  $("#previousTaskDay").addEventListener("click", () => {
+  viewedTaskDate = addDays(viewedTaskDate, -1);
+  render();
+});
+
+$("#currentTaskDay").addEventListener("click", () => {
+  viewedTaskDate = todayISO();
+  render();
+});
+
+$("#nextTaskDay").addEventListener("click", () => {
+  viewedTaskDate = addDays(viewedTaskDate, 1);
+  render();
+});
+$("#addTaskButton").addEventListener("click",()=>{ $("#taskDate").value=viewedTaskDate; $("#taskDialog").showModal(); $("#taskTitle").focus(); });
   $("#closeDialog").addEventListener("click",()=>$("#taskDialog").close());
   $("#cancelTask").addEventListener("click",()=>$("#taskDialog").close());
   $("#taskForm").addEventListener("submit",e=>{
@@ -1201,7 +1297,33 @@ $("#bulkClear").addEventListener("click", () => {
   bulkSelectedIds.clear();
   renderBulkChoices();
 });
+$("#bulkDeleteButton").addEventListener("click", () => {
+  if (!bulkSelectedIds.size) {
+    return alert("Select at least one task first.");
+  }
 
+  const selected = state.tasks.filter(t =>
+    bulkSelectedIds.has(t.id) && !t.deleted
+  );
+
+  if (!selected.length) {
+    return alert("No active selected tasks were found.");
+  }
+
+  if (!confirm(`Permanently remove ${selected.length} selected task(s) from your planner?`)) {
+    return;
+  }
+
+  const timestamp = new Date().toISOString();
+
+  selected.forEach(task => {
+    task.deleted = true;
+    task.updated_at = timestamp;
+  });
+
+  bulkSelectedIds.clear();
+  finishBulkChange(`${selected.length} task(s) deleted.`);
+});
 $("#bulkMoveButton").addEventListener("click", () => {
   const newDate = $("#bulkMoveDate").value;
 
@@ -1316,6 +1438,7 @@ renderBulkChoices();
   $("#reflectionInput").addEventListener("input",()=>{state.notes[todayISO()]=$("#reflectionInput").value;saveLocal();$("#reflectionStatus").textContent="Saved on this device";});
   $("#saveReflection").addEventListener("click",()=>{state.notes[todayISO()]=$("#reflectionInput").value;saveLocal();queueSync();$("#reflectionStatus").textContent="Note saved";});
   $("#exportButton").addEventListener("click", exportPlanner);
+  $("#studyReportButton").addEventListener("click", exportStudyReport);
 
 $("#importButton").addEventListener("click", () => {
   $("#importFile").click();
