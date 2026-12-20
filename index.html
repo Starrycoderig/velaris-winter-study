@@ -1213,7 +1213,8 @@ $("#addTaskButton").addEventListener("click",()=>{ $("#taskDate").value=viewedTa
 const bulkSelectedIds = new Set();
 
 function bulkValidDate(date) {
-  return /^\d{4}-\d{2}-\d{2}$/.test(date) && date <= "2027-06-30";
+    return /^\d{4}-\d{2}-\d{2}$/.test(date)
+        && date <= "2027-12-31";
 }
 
 function renderBulkChoices() {
