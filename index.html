@@ -537,12 +537,15 @@ window.LEGACY_IMPORT = {"through":"2026-10-17","days":{"2026-09-05":{"tasks":[{"
 
     <select id="todayCategoryFilter" class="outline-button" aria-label="Filter today's tasks">
       <option value="all">All categories</option>
-      <option value="Paper 1">Paper 1</option>
       <option value="Psychology">Psychology</option>
+      <option value="X0">X0</option>
+      <option value="GA">GA</option>
       <option value="Mock test">Mock test</option>
       <option value="Revision">Revision</option>
+      <option value="Paper 1">Paper 1</option>
       <option value="Personal">Personal</option>
       <option value="Other">Other</option>
+    
     </select>
     <button class="outline-button" id="addTaskButton" type="button">＋ Add task</button>
   </div>
@@ -685,6 +688,8 @@ window.LEGACY_IMPORT = {"through":"2026-10-17","days":{"2026-09-05":{"tasks":[{"
   <label for="bulkAddCategory">Category:</label>
   <select id="bulkAddCategory">
     <option>Psychology</option>
+    <option>X0</option>
+    <option>GA</option>
     <option>Paper 1</option>
     <option>Mock test</option>
     <option>Revision</option>
@@ -728,8 +733,16 @@ window.LEGACY_IMPORT = {"through":"2026-10-17","days":{"2026-09-05":{"tasks":[{"
         <label>Duration (minutes)<input id="taskMinutes" type="number" min="0" max="1440" value="45"></label>
       </div>
       <label>Category
-        <select id="taskCategory"><option>Psychology</option><option>Paper 1</option><option>Mock test</option><option>Revision</option><option>Personal</option><option>Other</option></select>
-      </label>
+<select id="taskCategory">
+  <option>Psychology</option>
+  <option>X0</option>
+  <option>GA</option>
+  <option>Paper 1</option>
+  <option>Mock test</option>
+  <option>Revision</option>
+  <option>Personal</option>
+  <option>Other</option>
+</select>      </label>
       <div class="dialog-actions"><button class="outline-button" id="cancelTask" type="button">Cancel</button><button class="primary-button" type="submit">Add task ✦</button></div>
     </form>
   </dialog>
