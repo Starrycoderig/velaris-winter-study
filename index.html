@@ -1213,7 +1213,7 @@ $("#addTaskButton").addEventListener("click",()=>{ $("#taskDate").value=viewedTa
 const bulkSelectedIds = new Set();
 
 function bulkValidDate(date) {
-  return /^\d{4}-\d{2}-\d{2}$/.test(date) && date <= "2026-12-16";
+  return /^\d{4}-\d{2}-\d{2}$/.test(date) && date <= "2027-06-30";
 }
 
 function renderBulkChoices() {
@@ -1331,7 +1331,7 @@ $("#bulkMoveButton").addEventListener("click", () => {
     return alert("Select at least one task first.");
 
   if (!bulkValidDate(newDate))
-    return alert("Choose a valid date no later than December 16, 2026.");
+    return alert("Choose a valid date no later than June 30, 2027.");
 
   const selected = state.tasks.filter(t =>
     bulkSelectedIds.has(t.id) && !t.deleted
@@ -1359,7 +1359,7 @@ $("#bulkDuplicateButton").addEventListener("click", () => {
   const to = $("#bulkDuplicateTo").value;
 
   if (!bulkValidDate(from) || !bulkValidDate(to))
-    return alert("Choose valid dates no later than December 16, 2026.");
+    return alert("Choose valid dates no later than June 30, 2027.");
 
   if (from === to)
     return alert("Choose two different dates.");
@@ -1398,7 +1398,7 @@ $("#bulkAddButton").addEventListener("click", () => {
     .filter(Boolean);
 
   if (!bulkValidDate(date))
-    return alert("Choose a valid date no later than December 16, 2026.");
+    return alert("Choose a valid date no later than June 30, 2027.");
 
   if (!Number.isFinite(minutes) || minutes < 0 || minutes > 1440)
     return alert("Enter a duration between 0 and 1440 minutes.");
