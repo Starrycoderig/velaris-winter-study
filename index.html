@@ -4139,7 +4139,94 @@ const SYLLABUS_DATA = [
     ]
   }
 ];
+function renderSyllabus() {
+  const container = document.getElementById("syllabusContent");
+  const overview = document.getElementById("syllabusOverview");
 
+  if (!container) return;
+
+  if (!Array.isArray(SYLLABUS_DATA) || SYLLABUS_DATA.length === 0) {
+    container.innerHTML = "<p>No syllabus topics found. Check SYLLABUS_DATA.</p>";
+    return;
+  }
+
+  const escapeHTML = value =>
+    String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+
+  let totalTopics = 0;
+  let totalSubtopics = 0;
+
+  container.innerHTML = SYLLABUS_DATA.map(section => {
+    const groups = section.groups || [];
+
+    return `
+      <div class="syllabus-section">
+        <h2>${escapeHTML(section.title)}</h2>
+
+        ${groups.map(group => {
+          const topics = group.topics || [];
+          totalTopics += topics.length;
+
+          return `
+            <details class="syllabus-group">
+              <summary>${escapeHTML(group.title)}</summary>
+
+              <div class="syllabus-topics">
+                ${topics.map(topic => {
+                  const subtopics = topic.subtopics || [];
+                  totalSubtopics += subtopics.length;
+
+                  return `
+                    <div class="syllabus-topic">
+                      <div class="syllabus-topic-title">
+                        ${escapeHTML(topic.title)}
+                        ${topic.pyq ? '<span class="pyq-star" title="Appeared in 2021–2026 PYQs">★</span>' : ""}
+                      </div>
+
+                      ${subtopics.length ? `
+                        <ul>
+                          ${subtopics.map(subtopic => `
+                            <li>
+                              ${escapeHTML(subtopic.title)}
+                              ${subtopic.pyq ? '<span class="pyq-star" title="Appeared in 2021–2026 PYQs">★</span>' : ""}
+                            </li>
+                          `).join("")}
+                        </ul>
+                      ` : ""}
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </details>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }).join("");
+
+  if (overview) {
+    overview.innerHTML = `
+      <div class="record-card">
+        <strong>${SYLLABUS_DATA.length}</strong>
+        <span>Sections</span>
+      </div>
+      <div class="record-card">
+        <strong>${totalTopics}</strong>
+        <span>Topics</span>
+      </div>
+      <div class="record-card">
+        <strong>${totalSubtopics}</strong>
+        <span>Subtopics</span>
+      </div>
+    `;
+  }
+}
   const QUOTES = [
     { text: "All we have to decide is what to do with the time that is given us.", source: "J.R.R. Tolkien, The Fellowship of the Ring" },
     { text: "It is our choices that show what we truly are, far more than our abilities.", source: "J.K. Rowling, Harry Potter and the Chamber of Secrets" },
