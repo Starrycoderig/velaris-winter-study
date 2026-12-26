@@ -1527,6 +1527,28 @@ button:hover {
   height: auto !important;
 }
 
+/* ✦ FULL MAP — NO CROPPING ✦ */
+
+.vintage-journey .journey-map {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+  overflow: visible !important;
+}
+
+#fantasyMap {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 3 / 2;
+  max-width: none !important;
+}
+
+#fantasyMap image {
+  preserveAspectRatio: xMidYMid meet;
+}
+
   </style>
 
   <script>
@@ -1664,8 +1686,8 @@ window.LEGACY_IMPORT = {"through":"2026-10-17","days":{"2026-09-05":{"tasks":[{"
 <image
   id="journeyPrincess"
   href="princess.png"
-  x="-100"
-  y="-280"
+  x="-50"
+  y="-180"
   width="100"
   height="180"
   preserveAspectRatio="xMidYMax meet"
@@ -6813,36 +6835,29 @@ const JOURNEY_NODES = [
     }
     if (points) points.querySelectorAll(".journey-point").forEach((el,i)=>el.classList.toggle("reached",i<reachedCount));
     
-    // Fantasy map progression
-    const fantasyMap = $("#fantasyMap");
+    
+// Fantasy map progression — preserve the full scenery
+const fantasyMap = $("#fantasyMap");
 
-    if (fantasyMap) {
-      // Gradually explore and zoom into the realm
-      const zoom = ratio * 180;
+if (fantasyMap) {
+  fantasyMap.setAttribute("viewBox", "0 0 1536 1024");
 
-      fantasyMap.setAttribute(
-        "viewBox",
-        `${ratio * 110} ${ratio * 90} ${1400 - zoom} ${1000 - zoom * .65}`
-      );
+  const forest = $("#whisperingForest");
+  if (forest) {
+    forest.classList.toggle("forest-awakened", ratio > .15);
+  }
 
-      // Forest begins to glow as the princess enters it
-      const forest = $("#whisperingForest");
-      if (forest) {
-        forest.classList.toggle("forest-awakened", ratio > .15);
-      }
+  const castle = $("#fantasyCastle");
+  if (castle) {
+    castle.classList.toggle("castle-awakened", ratio > .75);
+  }
 
-      // Castle magic awakens near the end
-      const castle = $("#fantasyCastle");
-      if (castle) {
-        castle.classList.toggle("castle-awakened", ratio > .75);
-      }
+  fantasyMap.style.filter =
+    ratio > .85
+      ? "saturate(1.08) brightness(1.02)"
+      : "none";
+}
 
-      // More completed tasks = more magical journey
-      fantasyMap.style.filter =
-        ratio > .85
-          ? "saturate(1.18) brightness(1.04)"
-          : "none";
-    }
 
     $("#journeyCount").textContent = `${reachedCount} / 22 waypoints`;
   }
