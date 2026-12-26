@@ -6064,13 +6064,14 @@ syllabusProgress:
   typeof incoming.syllabusProgress === "object" &&
   !Array.isArray(incoming.syllabusProgress)
     ? incoming.syllabusProgress
-    : (state.syllabusProgress || {})
-    };
-,
+    : (state.syllabusProgress || {}),
+
 gateMocks: Array.isArray(incoming.gateMocks)
   ? incoming.gateMocks
   : (Array.isArray(state.gateMocks) ? state.gateMocks : [])
-    saveLocal();
+};
+
+saveLocal();
     render();
     renderRecords();
 if (currentView === "syllabus") {
