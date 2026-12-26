@@ -464,6 +464,693 @@ body { color: #fff9ed; font-size: 19px; }
     filter: drop-shadow(0 0 20px #e6ca84);
   }
 }
+    
+/* =========================================================
+   VELARIS — SYLLABUS MASTERY DASHBOARD
+========================================================= */
+
+#syllabusPanel {
+  min-width: 0;
+}
+
+#syllabusOverview {
+  display: block;
+  margin-bottom: 20px;
+}
+
+.syllabus-dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.syllabus-stat-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid rgba(226,207,255,.24);
+  border-radius: 13px;
+  background: linear-gradient(
+    145deg,
+    rgba(43,30,65,.96),
+    rgba(22,14,39,.96)
+  );
+  display: grid;
+  align-content: start;
+  gap: 9px;
+}
+
+.syllabus-stat-card .eyebrow {
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.syllabus-stat-card > strong {
+  font: 600 28px Cinzel,serif;
+  color: var(--gold);
+}
+
+.syllabus-stat-card > small {
+  color: #e9dff6;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.syllabus-main-stat {
+  grid-column: span 2;
+  background:
+    radial-gradient(
+      ellipse at top right,
+      rgba(120,86,157,.28),
+      transparent 65%
+    ),
+    rgba(30,20,48,.97);
+}
+
+.syllabus-main-stat > strong {
+  font-size: 37px;
+}
+
+.syllabus-progress-track {
+  height: 7px;
+  overflow: hidden;
+  background: rgba(255,255,255,.12);
+  border-radius: 20px;
+}
+
+.syllabus-progress-fill {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #987bc8,
+    #e6ca84
+  );
+  border-radius: inherit;
+  transition: width .2s ease;
+}
+
+.syllabus-status-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 8px;
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: rgba(22,14,39,.95);
+}
+
+.syllabus-status-summary > div {
+  display: grid;
+  gap: 4px;
+  text-align: center;
+}
+
+.syllabus-status-summary strong {
+  color: var(--gold);
+  font: 600 20px Cinzel,serif;
+}
+
+.syllabus-status-summary span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Toolbar */
+
+.syllabus-toolbar {
+  margin: 20px 0 16px;
+  padding: 15px;
+  display: grid;
+  gap: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(22,14,39,.96);
+}
+
+.syllabus-section-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.syllabus-section-tab {
+  border: 1px solid rgba(218,198,242,.3);
+  border-radius: 9px;
+  padding: 9px 16px;
+  background: rgba(255,255,255,.04);
+  color: var(--lav-soft);
+  font: 600 12px Cinzel,serif;
+  cursor: pointer;
+}
+
+.syllabus-section-tab.active {
+  color: #261b35;
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.syllabus-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  border: 1px solid rgba(218,198,242,.3);
+  border-radius: 9px;
+  background: #fffaf0;
+  color: #39284c;
+}
+
+.syllabus-search > span {
+  font-size: 24px;
+}
+
+.syllabus-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #30233f;
+  font-size: 16px;
+}
+
+.syllabus-search input:focus-visible {
+  outline: none;
+}
+
+.syllabus-filter-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--lav-soft);
+  font: 600 12px Cinzel,serif;
+}
+
+.syllabus-filter-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.syllabus-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(218,198,242,.27);
+  border-radius: 20px;
+  padding: 7px 11px;
+  background: rgba(255,255,255,.04);
+  color: #eee4fa;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.syllabus-filter.active {
+  background: rgba(198,179,232,.23);
+  border-color: var(--gold);
+  color: #fff4d7;
+}
+
+.syllabus-filter span {
+  color: var(--gold);
+  font-size: 12px;
+}
+
+.syllabus-results-count {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Groups */
+
+.syllabus-groups {
+  display: grid;
+  gap: 12px;
+}
+
+.syllabus-group-card {
+  overflow: hidden;
+  border: 1px solid rgba(218,198,242,.24);
+  border-radius: 14px;
+  background: rgba(22,14,39,.96);
+}
+
+.syllabus-group-card > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 16px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.syllabus-group-card > summary::-webkit-details-marker,
+.syllabus-topic > summary::-webkit-details-marker,
+.syllabus-subtopic > summary::-webkit-details-marker {
+  display: none;
+}
+
+.syllabus-group-card > summary::before {
+  content: "＋";
+  color: var(--gold);
+  font-size: 18px;
+}
+
+.syllabus-group-card[open] > summary::before {
+  content: "−";
+}
+
+.syllabus-group-card > summary > div:first-of-type {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.syllabus-group-card > summary strong {
+  color: #f8efff;
+  font: 600 14px Cinzel,serif;
+  line-height: 1.5;
+}
+
+.syllabus-group-card > summary small {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.syllabus-group-progress {
+  width: 105px;
+  display: grid;
+  gap: 6px;
+  color: var(--gold);
+  font-size: 13px;
+  text-align: right;
+}
+
+.syllabus-group-body {
+  padding: 0 12px 12px;
+}
+
+/* Topics */
+
+.syllabus-topic {
+  margin-top: 9px;
+  border: 1px solid rgba(218,198,242,.17);
+  border-radius: 10px;
+  background: rgba(255,255,255,.035);
+  overflow: hidden;
+}
+
+.syllabus-topic > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.syllabus-topic-heading {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.syllabus-topic-heading strong {
+  color: #f5edff;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.syllabus-topic[open] > summary {
+  border-bottom: 1px solid var(--line);
+  background: rgba(198,179,232,.07);
+}
+
+.syllabus-parent-label {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 2px 7px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.syllabus-topic-body {
+  padding: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+/* Individual subtopics */
+
+.syllabus-subtopic {
+  border-bottom: 1px solid rgba(218,198,242,.12);
+}
+
+.syllabus-subtopic > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 8px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.syllabus-subtopic > summary::before {
+  content: "›";
+  color: var(--gold);
+  font-size: 20px;
+}
+
+.syllabus-subtopic[open] > summary::before {
+  content: "⌄";
+}
+
+.syllabus-subtopic-name {
+  flex: 1;
+  min-width: 0;
+  color: #f1eafa;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.syllabus-item-indicators {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.pyq-star {
+  color: var(--gold);
+  font-size: 17px;
+  font-weight: 700;
+  padding-right: 4px;
+}
+
+/* Status labels */
+
+.syllabus-status {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(218,198,242,.2);
+  border-radius: 20px;
+  padding: 3px 8px;
+  color: #e9ddf7;
+  background: rgba(255,255,255,.05);
+  font-size: 11px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.syllabus-status.exam-ready {
+  color: #f5e2ae;
+  border-color: rgba(230,202,132,.45);
+  background: rgba(230,202,132,.12);
+}
+
+.syllabus-status.practising {
+  color: #d7c2fa;
+  border-color: rgba(198,179,232,.4);
+}
+
+.syllabus-status.learning {
+  color: #d9c9ef;
+}
+
+.syllabus-status.not-started {
+  color: #c5b8d5;
+}
+
+/* Editor */
+
+.syllabus-editor {
+  margin: 10px 0;
+  padding: 13px;
+  border: 1px solid rgba(230,202,132,.23);
+  border-radius: 11px;
+  background: rgba(11,7,22,.7);
+  display: grid;
+  gap: 12px;
+}
+
+.syllabus-editor-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.syllabus-editor-heading > div {
+  display: grid;
+  gap: 5px;
+}
+
+.syllabus-editor-heading > strong {
+  color: var(--gold);
+  font: 600 16px Cinzel,serif;
+  white-space: nowrap;
+}
+
+.syllabus-field-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px;
+}
+
+.syllabus-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  color: #f1eafa;
+  font-size: 14px;
+}
+
+.syllabus-field > span {
+  color: #e4d5f5;
+  font-size: 13px;
+}
+
+.syllabus-field select,
+.syllabus-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid #c8b9db;
+  border-radius: 8px;
+  background: #fffaf0;
+  color: #30233f;
+  font: 500 15px "EB Garamond",serif;
+}
+
+.syllabus-field textarea {
+  resize: vertical;
+  line-height: 1.4;
+}
+
+.syllabus-notes-field {
+  grid-column: 1 / -1;
+}
+
+.syllabus-missing {
+  padding: 10px;
+  border-left: 2px solid var(--gold);
+  border-radius: 5px;
+  background: rgba(255,255,255,.04);
+  color: var(--lav-soft);
+  font-size: 14px;
+}
+
+.syllabus-missing ul {
+  margin: 7px 0 0;
+  padding-left: 20px;
+  line-height: 1.6;
+}
+
+.syllabus-missing p {
+  margin: 7px 0 0;
+}
+
+/* Revision history */
+
+.syllabus-revision-box {
+  display: grid;
+  gap: 9px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: #f5edff;
+  font-size: 14px;
+}
+
+.syllabus-revision-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.syllabus-history {
+  display: grid;
+  gap: 5px;
+}
+
+.syllabus-history-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: rgba(255,255,255,.04);
+  color: var(--muted);
+}
+
+.revision-success {
+  color: #b8dfc1;
+}
+
+.revision-failure {
+  color: #f0b3bd;
+}
+
+.syllabus-muted {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Mobile */
+
+@media(max-width:700px) {
+  .syllabus-dashboard-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 8px;
+  }
+
+  .syllabus-main-stat {
+    grid-column: 1 / -1;
+  }
+
+  .syllabus-stat-card {
+    padding: 12px;
+  }
+
+  .syllabus-stat-card > strong {
+    font-size: 23px;
+  }
+
+  .syllabus-stat-card > small {
+    font-size: 13px;
+  }
+
+  .syllabus-status-summary {
+    gap: 5px;
+    padding: 10px 5px;
+  }
+
+  .syllabus-status-summary strong {
+    font-size: 17px;
+  }
+
+  .syllabus-status-summary span {
+    font-size: 11px;
+  }
+
+  .syllabus-toolbar {
+    padding: 11px;
+  }
+
+  .syllabus-section-tabs {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+
+  .syllabus-section-tab {
+    padding: 9px 5px;
+    font-size: 10px;
+  }
+
+  .syllabus-group-card > summary {
+    padding: 12px 9px;
+    gap: 8px;
+  }
+
+  .syllabus-group-progress {
+    width: 75px;
+  }
+
+  .syllabus-group-body {
+    padding: 0 6px 8px;
+  }
+
+  .syllabus-topic > summary {
+    align-items: flex-start;
+    padding: 10px 8px;
+  }
+
+  .syllabus-topic-heading strong {
+    font-size: 14px;
+  }
+
+  .syllabus-item-indicators {
+    gap: 4px;
+    font-size: 11px;
+  }
+
+  .syllabus-status {
+    padding: 3px 5px;
+    font-size: 10px;
+  }
+
+  .syllabus-subtopic > summary {
+    padding: 10px 4px;
+    gap: 5px;
+  }
+
+  .syllabus-subtopic-name {
+    font-size: 14px;
+  }
+
+  .syllabus-field-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .syllabus-editor {
+    padding: 10px;
+  }
+}
+
+@media(max-width:390px) {
+  .syllabus-filter {
+    font-size: 12px;
+    padding: 6px 9px;
+  }
+
+  .syllabus-item-indicators {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .syllabus-group-progress {
+    width: 62px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .syllabus-progress-fill {
+    transition: none;
+  }
+}
+
   </style>
 
   <script>
@@ -4139,94 +4826,922 @@ const SYLLABUS_DATA = [
     ]
   }
 ];
+
+/* =========================================================
+   VELARIS — SYLLABUS MASTERY ENGINE
+   Uses existing SYLLABUS_DATA and application state.
+========================================================= */
+
+const SYLLABUS_DEFAULT_RECORD = () => ({
+  conceptStudy: "Not started",
+  notes: "Not started",
+  understanding: "",
+  mcq: "Not started",
+  msq: "Not started",
+  pyqs: "Not started",
+  revision: "Not revised",
+  confidence: 0,
+  personalNotes: "",
+  revisionHistory: []
+});
+
+const syllabusUi = {
+  section: "ga",
+  filter: "all",
+  query: ""
+};
+
+function getSyllabusRecord(id) {
+  if (!state.syllabusProgress ||
+      typeof state.syllabusProgress !== "object" ||
+      Array.isArray(state.syllabusProgress)) {
+    state.syllabusProgress = {};
+  }
+
+  const existing = state.syllabusProgress[id];
+
+  return existing && typeof existing === "object"
+    ? {
+        ...SYLLABUS_DEFAULT_RECORD(),
+        ...existing,
+        revisionHistory: Array.isArray(existing.revisionHistory)
+          ? existing.revisionHistory
+          : []
+      }
+    : SYLLABUS_DEFAULT_RECORD();
+}
+
+function saveSyllabusRecord(id, record) {
+  if (!state.syllabusProgress ||
+      typeof state.syllabusProgress !== "object") {
+    state.syllabusProgress = {};
+  }
+
+  state.syllabusProgress[id] = {
+    ...SYLLABUS_DEFAULT_RECORD(),
+    ...record,
+    revisionHistory: Array.isArray(record.revisionHistory)
+      ? record.revisionHistory
+      : []
+  };
+
+  saveLocal();
+  queueSync();
+}
+
+function syllabusSuccessfulRevisions(record) {
+  return record.revisionHistory.filter(
+    attempt => attempt.result === "Successful"
+  ).length;
+}
+
+function syllabusNeedsRevision(record) {
+  if (record.revision === "Not revised") return true;
+
+  const attempts = record.revisionHistory || [];
+
+  if (!attempts.length) return false;
+
+  return attempts[attempts.length - 1].result === "Unsuccessful";
+}
+
+function syllabusMastery(id) {
+  const r = getSyllabusRecord(id);
+
+  const requirements = [
+    r.conceptStudy === "Completed",
+    r.notes === "Completed",
+    r.mcq === "Completed" || r.mcq === "N/A",
+    r.msq === "Completed" || r.msq === "N/A",
+    r.pyqs === "Completed",
+    syllabusSuccessfulRevisions(r) >= 1
+  ];
+
+  const completed = requirements.filter(Boolean).length;
+  const percentage = Math.round(completed / requirements.length * 100);
+
+  let status = "Not started";
+
+  if (completed === requirements.length) {
+    status = "Exam-ready";
+  } else if (
+    ["In progress", "Completed"].includes(r.mcq) ||
+    ["In progress", "Completed"].includes(r.msq) ||
+    ["In progress", "Completed"].includes(r.pyqs) ||
+    r.revisionHistory.length > 0
+  ) {
+    status = "Practising";
+  } else if (
+    r.conceptStudy !== "Not started" ||
+    r.notes !== "Not started"
+  ) {
+    status = "Learning";
+  }
+
+  const missing = [
+    !requirements[0] ? "Concept study" : null,
+    !requirements[1] ? "Notes" : null,
+    !requirements[2] ? "MCQ practice" : null,
+    !requirements[3] ? "MSQ practice" : null,
+    !requirements[4] ? "PYQs" : null,
+    !requirements[5] ? "Successful revision" : null
+  ].filter(Boolean);
+
+  return {
+    status,
+    completed,
+    total: requirements.length,
+    percentage,
+    missing
+  };
+}
+
+function syllabusItems(sectionId = null) {
+  const items = [];
+
+  SYLLABUS_DATA
+    .filter(s => !sectionId || s.id === sectionId)
+    .forEach(section => {
+      section.groups.forEach(group => {
+        group.topics.forEach(topic => {
+          items.push({
+            item: topic,
+            type: "topic",
+            section,
+            group
+          });
+
+          (topic.subtopics || []).forEach(subtopic => {
+            items.push({
+              item: subtopic,
+              type: "subtopic",
+              section,
+              group,
+              topic
+            });
+          });
+        });
+      });
+    });
+
+  return items;
+}
+
+function syllabusLeafItems(sectionId = null) {
+  return syllabusItems(sectionId).filter(
+    entry => entry.type === "subtopic"
+  );
+}
+
+function syllabusStatistics(entries) {
+  const records = entries.map(entry => ({
+    entry,
+    record: getSyllabusRecord(entry.item.id),
+    mastery: syllabusMastery(entry.item.id)
+  }));
+
+  return {
+    total: records.length,
+
+    notStarted: records.filter(
+      x => x.mastery.status === "Not started"
+    ).length,
+
+    learning: records.filter(
+      x => x.mastery.status === "Learning"
+    ).length,
+
+    practising: records.filter(
+      x => x.mastery.status === "Practising"
+    ).length,
+
+    examReady: records.filter(
+      x => x.mastery.status === "Exam-ready"
+    ).length,
+
+    weak: records.filter(
+      x => x.record.understanding === "Weak"
+    ).length,
+
+    needsRevision: records.filter(
+      x => syllabusNeedsRevision(x.record)
+    ).length,
+
+    pyqTotal: records.filter(
+      x => x.entry.item.pyq === true
+    ).length,
+
+    pyqCompleted: records.filter(
+      x => x.entry.item.pyq === true &&
+           x.record.pyqs === "Completed"
+    ).length,
+
+    mastery: records.length
+      ? Math.round(
+          records.reduce(
+            (sum, x) => sum + x.mastery.percentage,
+            0
+          ) / records.length
+        )
+      : 0
+  };
+}
+
+function syllabusFilterMatches(item, record, mastery) {
+  switch (syllabusUi.filter) {
+    case "not-started":
+      return mastery.status === "Not started";
+
+    case "in-progress":
+      return mastery.status === "Learning" ||
+             mastery.status === "Practising";
+
+    case "completed":
+      return mastery.status === "Exam-ready";
+
+    case "pyq":
+      return item.pyq === true;
+
+    case "weak":
+      return record.understanding === "Weak";
+
+    case "revision":
+      return syllabusNeedsRevision(record);
+
+    default:
+      return true;
+  }
+}
+
+function syllabusEscape(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function syllabusOptions(options, selected) {
+  return options.map(value => `
+    <option value="${syllabusEscape(value)}"
+      ${value === selected ? "selected" : ""}>
+      ${syllabusEscape(value)}
+    </option>
+  `).join("");
+}
+
+function syllabusStatusClass(status) {
+  return status.toLowerCase().replace(/[^a-z]+/g, "-");
+}
+
+function syllabusProgressBar(percentage) {
+  return `
+    <div class="syllabus-progress-track">
+      <div class="syllabus-progress-fill"
+        style="width:${percentage}%"></div>
+    </div>
+  `;
+}
+
+function syllabusRecordEditor(item) {
+  const id = item.id;
+  const r = getSyllabusRecord(id);
+  const mastery = syllabusMastery(id);
+
+  const fields = [
+    {
+      key: "conceptStudy",
+      label: "Concept study",
+      options: ["Not started", "In progress", "Completed"]
+    },
+    {
+      key: "notes",
+      label: "Notes",
+      options: ["Not started", "In progress", "Completed"]
+    },
+    {
+      key: "understanding",
+      label: "Understanding",
+      options: ["", "Weak", "Average", "Strong"]
+    },
+    {
+      key: "mcq",
+      label: "MCQ practice",
+      options: ["Not started", "In progress", "Completed", "N/A"]
+    },
+    {
+      key: "msq",
+      label: "MSQ practice",
+      options: ["Not started", "In progress", "Completed", "N/A"]
+    },
+    {
+      key: "pyqs",
+      label: "PYQs",
+      options: ["Not started", "In progress", "Completed"]
+    },
+    {
+      key: "revision",
+      label: "Revision stage",
+      options: [
+        "Not revised",
+        "First revision",
+        "Second revision",
+        "Regular revision"
+      ]
+    }
+  ];
+
+  return `
+    <div class="syllabus-editor"
+      data-syllabus-item="${syllabusEscape(id)}">
+
+      <div class="syllabus-editor-heading">
+        <div>
+          <span class="eyebrow">PREPARATION RECORD</span>
+          <div class="syllabus-status ${syllabusStatusClass(mastery.status)}">
+            ${mastery.status}
+          </div>
+        </div>
+
+        <strong>${mastery.percentage}% mastery</strong>
+      </div>
+
+      ${syllabusProgressBar(mastery.percentage)}
+
+      <div class="syllabus-field-grid">
+        ${fields.map(field => `
+          <label class="syllabus-field">
+            <span>${field.label}</span>
+            <select data-syllabus-field="${field.key}">
+              ${syllabusOptions(field.options, r[field.key])}
+            </select>
+          </label>
+        `).join("")}
+
+        <label class="syllabus-field">
+          <span>Confidence</span>
+          <select data-syllabus-field="confidence">
+            ${syllabusOptions(
+              ["0", "1", "2", "3", "4", "5"],
+              String(r.confidence)
+            )}
+          </select>
+        </label>
+      </div>
+
+      <label class="syllabus-field syllabus-notes-field">
+        <span>Personal notes</span>
+        <textarea
+          data-syllabus-field="personalNotes"
+          rows="3"
+          placeholder="Add your observations, doubts or important points..."
+        >${syllabusEscape(r.personalNotes)}</textarea>
+      </label>
+
+      <div class="syllabus-missing">
+        <strong>Exam-ready requirements</strong>
+        ${
+          mastery.missing.length
+            ? `<ul>${mastery.missing.map(x =>
+                `<li>${syllabusEscape(x)}</li>`
+              ).join("")}</ul>`
+            : `<p>All requirements completed. This item is exam-ready.</p>`
+        }
+      </div>
+
+      <div class="syllabus-revision-box">
+        <strong>Revision history</strong>
+
+        <div class="syllabus-revision-actions">
+          <button type="button"
+            class="small-action"
+            data-syllabus-revision="Successful"
+            data-syllabus-id="${syllabusEscape(id)}">
+            ✓ Successful
+          </button>
+
+          <button type="button"
+            class="small-action"
+            data-syllabus-revision="Unsuccessful"
+            data-syllabus-id="${syllabusEscape(id)}">
+            ↻ Unsuccessful
+          </button>
+        </div>
+
+        ${
+          r.revisionHistory.length
+            ? `<div class="syllabus-history">
+                ${r.revisionHistory.map(attempt => `
+                  <div class="syllabus-history-row">
+                    <span>${syllabusEscape(attempt.date)}</span>
+                    <strong class="${
+                      attempt.result === "Successful"
+                        ? "revision-success"
+                        : "revision-failure"
+                    }">
+                      ${syllabusEscape(attempt.result)}
+                    </strong>
+                  </div>
+                `).join("")}
+              </div>`
+            : `<p class="syllabus-muted">No revision attempts recorded.</p>`
+        }
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================
+   SYLLABUS DASHBOARD RENDERER
+========================================================= */
+
 function renderSyllabus() {
   const container = document.getElementById("syllabusContent");
   const overview = document.getElementById("syllabusOverview");
 
-  if (!container) return;
+  if (!container || !overview) return;
 
-  if (!Array.isArray(SYLLABUS_DATA) || SYLLABUS_DATA.length === 0) {
-    container.innerHTML = "<p>No syllabus topics found. Check SYLLABUS_DATA.</p>";
+  if (!Array.isArray(SYLLABUS_DATA) || !SYLLABUS_DATA.length) {
+    container.innerHTML = "<p>No syllabus data found.</p>";
     return;
   }
 
-  const escapeHTML = value =>
-    String(value ?? "").replace(/[&<>"']/g, char => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    })[char]);
+  // Preserve expanded items when controls trigger a re-render.
+  const openItems = new Set(
+    [...container.querySelectorAll("details[data-syllabus-item][open]")]
+      .map(el => el.dataset.syllabusItem)
+  );
 
-  let totalTopics = 0;
-  let totalSubtopics = 0;
+  const openGroups = new Set(
+    [...container.querySelectorAll("details[data-syllabus-group][open]")]
+      .map(el => el.dataset.syllabusGroup)
+  );
 
-  container.innerHTML = SYLLABUS_DATA.map(section => {
-    const groups = section.groups || [];
+  const allLeaves = syllabusLeafItems();
+  const overall = syllabusStatistics(allLeaves);
+
+  const sectionStats = SYLLABUS_DATA.map(section => ({
+    section,
+    stats: syllabusStatistics(syllabusLeafItems(section.id))
+  }));
+
+  const allItems = syllabusItems();
+
+  const starred = allItems.filter(x => x.item.pyq === true);
+  const starredCompleted = starred.filter(
+    x => getSyllabusRecord(x.item.id).pyqs === "Completed"
+  ).length;
+
+  const practiceCompleted = allLeaves.filter(x => {
+    const r = getSyllabusRecord(x.item.id);
+    return r.mcq === "Completed" || r.msq === "Completed";
+  }).length;
+
+  const practiceNA = allLeaves.filter(x => {
+    const r = getSyllabusRecord(x.item.id);
+    return r.mcq === "N/A" || r.msq === "N/A";
+  }).length;
+
+  overview.innerHTML = `
+    <div class="syllabus-dashboard-grid">
+
+      <div class="syllabus-stat-card syllabus-main-stat">
+        <span class="eyebrow">OVERALL GATE MASTERY</span>
+        <strong>${overall.mastery}%</strong>
+        ${syllabusProgressBar(overall.mastery)}
+        <small>${overall.examReady} / ${overall.total} subtopics exam-ready</small>
+      </div>
+
+      ${sectionStats.map(({section, stats}) => `
+        <div class="syllabus-stat-card">
+          <span class="eyebrow">${syllabusEscape(section.id.toUpperCase())}</span>
+          <strong>${stats.mastery}%</strong>
+          ${syllabusProgressBar(stats.mastery)}
+          <small>${stats.examReady} / ${stats.total} subtopics exam-ready</small>
+        </div>
+      `).join("")}
+
+      <div class="syllabus-stat-card">
+        <span class="eyebrow">★ PYQ ITEMS</span>
+        <strong>${starredCompleted}/${starred.length}</strong>
+        <small>PYQ items completed</small>
+      </div>
+
+      <div class="syllabus-stat-card">
+        <span class="eyebrow">NEEDS REVISION</span>
+        <strong>${overall.needsRevision}</strong>
+        <small>Started items requiring revision</small>
+      </div>
+
+      <div class="syllabus-stat-card">
+        <span class="eyebrow">WEAK UNDERSTANDING</span>
+        <strong>${overall.weak}</strong>
+        <small>Subtopics marked weak</small>
+      </div>
+
+      <div class="syllabus-stat-card">
+        <span class="eyebrow">PRACTICE RECORDS</span>
+        <strong>${practiceCompleted}</strong>
+        <small>Subtopics with completed MCQ/MSQ practice</small>
+        <small>${practiceNA} subtopics have at least one N/A practice type</small>
+      </div>
+
+    </div>
+
+    <div class="syllabus-status-summary">
+      <div><strong>${overall.notStarted}</strong><span>Not started</span></div>
+      <div><strong>${overall.learning}</strong><span>Learning</span></div>
+      <div><strong>${overall.practising}</strong><span>Practising</span></div>
+      <div><strong>${overall.examReady}</strong><span>Exam-ready</span></div>
+    </div>
+  `;
+
+  const sections = SYLLABUS_DATA.map(section => {
+    const active = section.id === syllabusUi.section;
 
     return `
-      <div class="syllabus-section">
-        <h2>${escapeHTML(section.title)}</h2>
-
-        ${groups.map(group => {
-          const topics = group.topics || [];
-          totalTopics += topics.length;
-
-          return `
-            <details class="syllabus-group">
-              <summary>${escapeHTML(group.title)}</summary>
-
-              <div class="syllabus-topics">
-                ${topics.map(topic => {
-                  const subtopics = topic.subtopics || [];
-                  totalSubtopics += subtopics.length;
-
-                  return `
-                    <div class="syllabus-topic">
-                      <div class="syllabus-topic-title">
-                        ${escapeHTML(topic.title)}
-                        ${topic.pyq ? '<span class="pyq-star" title="Appeared in 2021–2026 PYQs">★</span>' : ""}
-                      </div>
-
-                      ${subtopics.length ? `
-                        <ul>
-                          ${subtopics.map(subtopic => `
-                            <li>
-                              ${escapeHTML(subtopic.title)}
-                              ${subtopic.pyq ? '<span class="pyq-star" title="Appeared in 2021–2026 PYQs">★</span>' : ""}
-                            </li>
-                          `).join("")}
-                        </ul>
-                      ` : ""}
-                    </div>
-                  `;
-                }).join("")}
-              </div>
-            </details>
-          `;
-        }).join("")}
-      </div>
+      <button type="button"
+        class="syllabus-section-tab ${active ? "active" : ""}"
+        data-syllabus-section="${syllabusEscape(section.id)}"
+        aria-pressed="${active}">
+        ${syllabusEscape(
+          section.id === "xh5"
+            ? "XH5 Psychology"
+            : section.id.toUpperCase()
+        )}
+      </button>
     `;
   }).join("");
 
-  if (overview) {
-    overview.innerHTML = `
-      <div class="record-card">
-        <strong>${SYLLABUS_DATA.length}</strong>
-        <span>Sections</span>
-      </div>
-      <div class="record-card">
-        <strong>${totalTopics}</strong>
-        <span>Topics</span>
-      </div>
-      <div class="record-card">
-        <strong>${totalSubtopics}</strong>
-        <span>Subtopics</span>
-      </div>
+  const filterOptions = [
+    ["all", "All topics"],
+    ["not-started", "Not started"],
+    ["in-progress", "In progress"],
+    ["completed", "Completed"],
+    ["pyq", "★ PYQ topics"],
+    ["weak", "Weak understanding"],
+    ["revision", "Needs revision"]
+  ];
+
+  const filterButtons = filterOptions.map(([key, label]) => `
+    <button type="button"
+      class="syllabus-filter ${syllabusUi.filter === key ? "active" : ""}"
+      data-syllabus-filter="${key}"
+      aria-pressed="${syllabusUi.filter === key}">
+      ${label}
+      ${key === "pyq" ? `<span>${starred.length}</span>` : ""}
+    </button>
+  `).join("");
+
+  const activeSection = SYLLABUS_DATA.find(
+    s => s.id === syllabusUi.section
+  ) || SYLLABUS_DATA[0];
+
+  const query = syllabusUi.query.trim().toLowerCase();
+
+  const groupHTML = activeSection.groups.map(group => {
+    const groupLeaves = syllabusLeafItems(activeSection.id)
+      .filter(x => x.group.id === group.id);
+
+    const groupStats = syllabusStatistics(groupLeaves);
+
+    const topicsHTML = group.topics.map(topic => {
+      const topicRecord = getSyllabusRecord(topic.id);
+      const topicMastery = syllabusMastery(topic.id);
+
+      const topicMatchesSearch =
+        !query || topic.title.toLowerCase().includes(query);
+
+      const topicMatchesFilter = syllabusFilterMatches(
+        topic,
+        topicRecord,
+        topicMastery
+      );
+
+      const matchingSubtopics = (topic.subtopics || []).filter(subtopic => {
+        const record = getSyllabusRecord(subtopic.id);
+        const mastery = syllabusMastery(subtopic.id);
+
+        const matchesSearch =
+          !query ||
+          topicMatchesSearch ||
+          subtopic.title.toLowerCase().includes(query);
+
+        return matchesSearch &&
+          syllabusFilterMatches(subtopic, record, mastery);
+      });
+
+      const showTopic =
+        topicMatchesSearch &&
+        topicMatchesFilter;
+
+      if (!showTopic && !matchingSubtopics.length) return "";
+
+      const structuralOnly = !showTopic;
+
+      const subtopicsHTML = matchingSubtopics.map(subtopic => {
+        const record = getSyllabusRecord(subtopic.id);
+        const mastery = syllabusMastery(subtopic.id);
+
+        return `
+          <details
+            class="syllabus-subtopic"
+            data-syllabus-item="${syllabusEscape(subtopic.id)}"
+            ${openItems.has(subtopic.id) ? "open" : ""}>
+
+            <summary>
+              <span class="syllabus-subtopic-name">
+                ${subtopic.pyq === true
+                  ? '<span class="pyq-star" title="PYQ item">★</span>'
+                  : ""}
+                ${syllabusEscape(subtopic.title)}
+              </span>
+
+              <span class="syllabus-item-indicators">
+                <span class="syllabus-status ${syllabusStatusClass(mastery.status)}">
+                  ${mastery.status}
+                </span>
+                <span>${mastery.percentage}%</span>
+              </span>
+            </summary>
+
+            ${syllabusRecordEditor(subtopic)}
+          </details>
+        `;
+      }).join("");
+
+      return `
+        <details
+          class="syllabus-topic"
+          data-syllabus-item="${syllabusEscape(topic.id)}"
+          ${openItems.has(topic.id) ? "open" : ""}>
+
+          <summary>
+            <div class="syllabus-topic-heading">
+              <strong>
+                ${topic.pyq === true
+                  ? '<span class="pyq-star" title="PYQ item">★</span>'
+                  : ""}
+                ${syllabusEscape(topic.title)}
+              </strong>
+
+              ${structuralOnly
+                ? '<span class="syllabus-parent-label">Parent</span>'
+                : ""}
+            </div>
+
+            <div class="syllabus-item-indicators">
+              <span class="syllabus-status ${syllabusStatusClass(topicMastery.status)}">
+                ${topicMastery.status}
+              </span>
+              <span>${topicMastery.percentage}%</span>
+            </div>
+          </summary>
+
+          <div class="syllabus-topic-body">
+
+            ${syllabusRecordEditor(topic)}
+
+            ${subtopicsHTML || `
+              <p class="syllabus-muted">No matching subtopics.</p>
+            `}
+
+          </div>
+        </details>
+      `;
+    }).join("");
+
+    if (!topicsHTML) return "";
+
+    return `
+      <details
+        class="syllabus-group-card"
+        data-syllabus-group="${syllabusEscape(group.id)}"
+        ${openGroups.has(group.id) ? "open" : ""}>
+
+        <summary>
+          <div>
+            <strong>${syllabusEscape(group.title)}</strong>
+            <small>${groupStats.examReady}/${groupStats.total} exam-ready</small>
+          </div>
+
+          <div class="syllabus-group-progress">
+            <span>${groupStats.mastery}%</span>
+            ${syllabusProgressBar(groupStats.mastery)}
+          </div>
+        </summary>
+
+        <div class="syllabus-group-body">
+          ${topicsHTML}
+        </div>
+
+      </details>
     `;
-  }
+  }).join("");
+
+  container.innerHTML = `
+    <div class="syllabus-toolbar">
+
+      <div class="syllabus-section-tabs">
+        ${sections}
+      </div>
+
+      <label class="syllabus-search">
+        <span>⌕</span>
+        <input
+          type="search"
+          id="syllabusSearch"
+          value="${syllabusEscape(syllabusUi.query)}"
+          placeholder="Search topics and subtopics..."
+          autocomplete="off">
+      </label>
+
+      <div class="syllabus-filter-heading">
+        <strong>Filter syllabus</strong>
+        <button type="button"
+          class="small-action"
+          data-syllabus-filter="all">
+          Reset filters
+        </button>
+      </div>
+
+      <div class="syllabus-filter-list">
+        ${filterButtons}
+      </div>
+
+      <div class="syllabus-results-count">
+        Showing ${activeSection.title} ·
+        ${activeSection.groups.reduce((sum, group) =>
+          sum + group.topics.filter(topic => {
+            const topicMatches =
+              (!query || topic.title.toLowerCase().includes(query)) &&
+              syllabusFilterMatches(
+                topic,
+                getSyllabusRecord(topic.id),
+                syllabusMastery(topic.id)
+              );
+
+            const childMatches = (topic.subtopics || []).some(subtopic =>
+              (!query ||
+                topic.title.toLowerCase().includes(query) ||
+                subtopic.title.toLowerCase().includes(query)) &&
+              syllabusFilterMatches(
+                subtopic,
+                getSyllabusRecord(subtopic.id),
+                syllabusMastery(subtopic.id)
+              )
+            );
+
+            return topicMatches || childMatches;
+          }).length, 0
+        )} matching topics
+      </div>
+
+    </div>
+
+    <div class="syllabus-groups">
+      ${groupHTML || `
+        <div class="empty-state">
+          <div class="empty-symbol">✧</div>
+          <h3>No matching syllabus items</h3>
+          <p>Try another filter or search term.</p>
+          <button type="button"
+            class="outline-button"
+            data-syllabus-filter="all">
+            Show all topics
+          </button>
+        </div>
+      `}
+    </div>
+  `;
+
+  bindSyllabusEvents();
 }
+
+
+/* =========================================================
+   SYLLABUS INTERACTIONS
+   One delegated listener per container.
+========================================================= */
+
+function bindSyllabusEvents() {
+  const container = document.getElementById("syllabusContent");
+
+  if (!container || container.dataset.syllabusBound === "true") {
+    return;
+  }
+
+  container.dataset.syllabusBound = "true";
+
+  container.addEventListener("click", event => {
+    const sectionButton = event.target.closest(
+      "[data-syllabus-section]"
+    );
+
+    if (sectionButton) {
+      syllabusUi.section = sectionButton.dataset.syllabusSection;
+      renderSyllabus();
+      return;
+    }
+
+    const filterButton = event.target.closest(
+      "[data-syllabus-filter]"
+    );
+
+    if (filterButton) {
+      syllabusUi.filter = filterButton.dataset.syllabusFilter;
+      renderSyllabus();
+      return;
+    }
+
+    const revisionButton = event.target.closest(
+      "[data-syllabus-revision]"
+    );
+
+    if (revisionButton) {
+      const id = revisionButton.dataset.syllabusId;
+      const record = getSyllabusRecord(id);
+      const result = revisionButton.dataset.syllabusRevision;
+
+      // Revision history is append-only.
+      record.revisionHistory.push({
+        id: makeId(),
+        date: todayISO(),
+        result
+      });
+
+      if (result === "Successful") {
+        const successful = syllabusSuccessfulRevisions(record);
+
+        record.revision =
+          successful >= 3
+            ? "Regular revision"
+            : successful === 2
+              ? "Second revision"
+              : "First revision";
+      }
+
+      saveSyllabusRecord(id, record);
+      renderSyllabus();
+    }
+  });
+
+  container.addEventListener("change", event => {
+    const field = event.target.closest("[data-syllabus-field]");
+
+    if (!field) return;
+
+    const item = field.closest("[data-syllabus-item]");
+    if (!item) return;
+
+    const id = item.dataset.syllabusItem;
+    const record = getSyllabusRecord(id);
+    const key = field.dataset.syllabusField;
+
+    record[key] = key === "confidence"
+      ? Number(field.value)
+      : field.value;
+
+    saveSyllabusRecord(id, record);
+    renderSyllabus();
+  });
+
+  container.addEventListener("input", event => {
+    if (event.target.id === "syllabusSearch") {
+      const field = event.target;
+      const start = field.selectionStart;
+
+      syllabusUi.query = field.value;
+      renderSyllabus();
+
+      const replacement = container.querySelector("#syllabusSearch");
+
+      if (replacement) {
+        replacement.focus();
+        replacement.setSelectionRange(start, start);
+      }
+
+      return;
+    }
+
+    const field = event.target.closest(
+      '[data-syllabus-field="personalNotes"]'
+    );
+
+    if (!field) return;
+
+    const item = field.closest("[data-syllabus-item]");
+    if (!item) return;
+
+    const record = getSyllabusRecord(item.dataset.syllabusItem);
+    record.personalNotes = field.value;
+
+    saveSyllabusRecord(item.dataset.syllabusItem, record);
+  });
+}
+
   const QUOTES = [
     { text: "All we have to decide is what to do with the time that is given us.", source: "J.R.R. Tolkien, The Fellowship of the Ring" },
     { text: "It is our choices that show what we truly are, far more than our abilities.", source: "J.K. Rowling, Harry Potter and the Chamber of Secrets" },
@@ -4290,9 +5805,33 @@ function renderSyllabus() {
       const raw = localStorage.getItem(STORE_KEY);
       if (raw) parsed = JSON.parse(raw);
     } catch (e) { console.warn("Local state could not be read", e); }
-    const result = parsed && Array.isArray(parsed.tasks)
-      ? {...parsed, notes: parsed.notes || {}, history: parsed.history || {}, extras: parsed.extras || makeLegacyExtras(), extrasUpdatedAt: parsed.extrasUpdatedAt || "2026-10-18T00:00:00.000Z"}
-      : {tasks:starterTasks(), notes:{}, history:{}, extras:makeLegacyExtras(), extrasUpdatedAt:"2026-10-18T00:00:00.000Z", lastDay:"", planVersion:5};
+   
+const result = parsed && Array.isArray(parsed.tasks)
+  ? {
+      ...parsed,
+      notes: parsed.notes || {},
+      history: parsed.history || {},
+      extras: parsed.extras || makeLegacyExtras(),
+      extrasUpdatedAt:
+        parsed.extrasUpdatedAt || "2026-10-18T00:00:00.000Z",
+      syllabusProgress:
+        parsed.syllabusProgress &&
+        typeof parsed.syllabusProgress === "object" &&
+        !Array.isArray(parsed.syllabusProgress)
+          ? parsed.syllabusProgress
+          : {}
+    }
+  : {
+      tasks: starterTasks(),
+      notes: {},
+      history: {},
+      extras: makeLegacyExtras(),
+      extrasUpdatedAt: "2026-10-18T00:00:00.000Z",
+      lastDay: "",
+      planVersion: 5,
+      syllabusProgress: {}
+    };
+
     // Replace the previous generated plan once, while preserving user-created tasks,
     // September/October history, scores and resources.
     if (result.planVersion !== 5) {
@@ -4449,13 +5988,22 @@ async function importPlanner(file) {
       notes: incoming.notes || {},
       history: incoming.history || {},
       extras: incoming.extras || makeLegacyExtras(),
-      extrasUpdatedAt: incoming.extrasUpdatedAt || new Date().toISOString()
+      extrasUpdatedAt: incoming.extrasUpdatedAt 
+syllabusProgress:
+  incoming.syllabusProgress &&
+  typeof incoming.syllabusProgress === "object" &&
+  !Array.isArray(incoming.syllabusProgress)
+    ? incoming.syllabusProgress
+    : (state.syllabusProgress || {})
+|| new Date().toISOString()
     };
 
     saveLocal();
     render();
     renderRecords();
-
+if (currentView === "syllabus") {
+  renderSyllabus();
+}
     setSync("Backup restored", "local");
     alert("Your planner has been restored!");
   } catch (error) {
