@@ -4382,8 +4382,7 @@ const today = viewedTaskDate;
     let tasks = [...state.tasks].filter(t=>!t.deleted).sort((a,b)=>a.date.localeCompare(b.date) || (a.created_at||"").localeCompare(b.created_at||"") || a.title.localeCompare(b.title));
     if (currentView==="today") tasks = tasks.filter(t=>t.date===today);
     if (currentView==="week") { const end=addDays(today,6); tasks=tasks.filter(t=>t.date>=today&&t.date<=end); }
-    if (currentView==="records") tasks = [];
-    return tasks;
+if (currentView==="records" || currentView==="syllabus") tasks = [];    return tasks;
   };
 
 
@@ -4524,12 +4523,23 @@ $("#heroSub").textContent =
         <div class="task-actions"><button type="button" data-action="edit" aria-label="Edit task">✎</button><button type="button" data-action="delete" aria-label="Delete task">×</button></div>
       </article>`;
     */
-    $("#emptyState").hidden = currentView==="months" || currentView==="records" || displayTasks.length>0;
-$("#taskList").hidden = currentView === "records" || currentView === "syllabus";
-    $("#recordsPanel").hidden = currentView !== "records";
-$("#syllabusPanel").hidden = currentView !== "syllabus";    $("#reflectionSection").hidden =
-  currentView === "months" ||
-  currentView === "records" ||
+  $("#emptyState").hidden =
+  currentView==="months" ||
+  currentView==="records" ||
+  currentView==="syllabus" ||
+  displayTasks.length>0;
+
+$("#taskList").hidden =
+  currentView==="records" ||
+  currentView==="syllabus";
+
+$("#recordsPanel").hidden = currentView!=="records";
+$("#syllabusPanel").hidden = currentView!=="syllabus";
+
+$("#reflectionSection").hidden =
+  currentView==="months" ||
+  currentView==="records" ||
+  currentView==="syllabus";
   currentView === "syllabus";
     const note = state.notes[today] || "";
     if (document.activeElement !== $("#reflectionInput")) $("#reflectionInput").value = note;
@@ -4619,8 +4629,25 @@ function checkDailyCompletion() {
       Object.assign(task,{title:title.trim(),date,minutes:Number(mins),updated_at:new Date().toISOString()}); saveLocal(); render(); queueSync();
     }
   });
-  document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{currentView=b.dataset.view;document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x===b));render(); if(currentView==="records") renderRecords();}));
-  $("#todayCategoryFilter").addEventListener("change", e => {
+document.querySelectorAll("[data-view]").forEach(b =>
+  b.addEventListener("click", () => {
+    currentView = b.dataset.view;
+
+    document.querySelectorAll("[data-view]").forEach(x =>
+      x.classList.toggle("active", x === b)
+    );
+
+    render();
+
+    if (currentView === "records") {
+      renderRecords();
+    }
+
+    if (currentView === "syllabus") {
+      renderSyllabus();
+    }
+  })
+);  $("#todayCategoryFilter").addEventListener("change", e => {
   currentCategoryFilter = e.target.value;
   render();
 });
