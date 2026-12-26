@@ -1186,6 +1186,7 @@ window.LEGACY_IMPORT = {"through":"2026-10-17","days":{"2026-09-05":{"tasks":[{"
           <button class="nav-item" data-view="months">✦ <span>By month</span></button>
           <button class="nav-item" data-view="records">⌑ <span>Scores & resources</span></button>
           <button class="nav-item" data-view="syllabus">✧ <span>Syllabus mastery</span></button>
+          <button class="nav-item" data-view="weeklyReview">✦ <span>Weekly review</span></button>
         </div>
         <div class="sidebar-stats">
           <div><strong id="streakCount">0</strong><span>day streak</span></div>
@@ -1461,6 +1462,165 @@ window.LEGACY_IMPORT = {"through":"2026-10-17","days":{"2026-09-05":{"tasks":[{"
 
 #syllabusPanel .syllabus-progress-fill {
   background: linear-gradient(90deg, #9b83bd, #d9c18c);
+}
+  <section id="weeklyReviewPanel" class="records-panel" hidden>
+  <div class="records-intro">
+    <span class="eyebrow">YOUR WEEK IN REVIEW</span>
+    <h2>Weekly study review</h2>
+    <p>A clear picture of your study progress, using the records already in your tracker.</p>
+  </div>
+
+  <div class="weekly-navigation">
+    <button type="button" id="weeklyPrev" class="outline-button">← Previous</button>
+    <div>
+      <strong id="weeklyDateLabel">This week</strong>
+      <span id="weeklyDateRange"></span>
+    </div>
+    <button type="button" id="weeklyNext" class="outline-button">Next →</button>
+    <button type="button" id="weeklyCurrent" class="small-action">Current week</button>
+  </div>
+
+  <div id="weeklyReviewContent"></div>
+</section>
+  /* WEEKLY REVIEW */
+.weekly-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 22px 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.weekly-navigation > div {
+  display: grid;
+  text-align: center;
+  gap: 4px;
+  flex: 1;
+}
+
+.weekly-navigation strong {
+  color: var(--cream);
+  font-family: Cinzel, serif;
+}
+
+.weekly-navigation span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.weekly-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.weekly-card {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.weekly-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.weekly-card strong {
+  display: block;
+  color: var(--cream);
+  font-size: 25px;
+}
+
+.weekly-card small {
+  display: block;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.weekly-section {
+  margin: 22px 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.weekly-section h3 {
+  margin: 0 0 16px;
+  color: var(--cream);
+  font-family: Cinzel, serif;
+}
+
+.weekly-stat-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.weekly-bar {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(255,255,255,.08);
+}
+
+.weekly-bar > div {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--lav);
+}
+
+.weekly-muted {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.weekly-mock-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.weekly-mock-row:last-child {
+  border-bottom: 0;
+}
+
+.weekly-positive {
+  color: #b9d9b4;
+}
+
+.weekly-negative {
+  color: #e4a6a6;
+}
+
+@media (max-width: 650px) {
+  .weekly-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .weekly-navigation {
+    justify-content: center;
+  }
+
+  .weekly-navigation > div {
+    flex-basis: 100%;
+    order: -1;
+  }
 }
 </style>
 
@@ -5926,7 +6086,313 @@ const result = parsed && Array.isArray(parsed.tasks)
   let viewedTaskDate = todayISO();
   const setSync = (message, kind="local") => { $("#syncText").textContent = message; $("#syncPill").dataset.state = kind; };
   const saveLocal = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e) { setSync("Local save failed", "error"); } };
-  
+  // ========================================
+// WEEKLY STUDY REVIEW
+// ========================================
+
+let weeklyReviewDate = todayISO();
+
+function weeklyDateISO(date) {
+  return [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, "0"),
+    String(date.getDate()).padStart(2, "0")
+  ].join("-");
+}
+
+function getWeeklyRange(dateString) {
+  const date = new Date(dateString + "T12:00:00");
+  const day = date.getDay();
+  const mondayOffset = day === 0 ? -6 : 1 - day;
+
+  const start = new Date(date);
+  start.setDate(date.getDate() + mondayOffset);
+
+  const end = new Date(start);
+  end.setDate(start.getDate() + 6);
+
+  return {
+    start: weeklyDateISO(start),
+    end: weeklyDateISO(end)
+  };
+}
+
+function renderWeeklyReview() {
+  const container = document.getElementById("weeklyReviewContent");
+  if (!container) return;
+
+  const range = getWeeklyRange(weeklyReviewDate);
+
+  const tasks = (state.tasks || []).filter(task =>
+    !task.deleted &&
+    task.date >= range.start &&
+    task.date <= range.end
+  );
+
+  const completed = tasks.filter(task => task.completed);
+  const pending = tasks.filter(task => !task.completed);
+
+  const completion = tasks.length
+    ? Math.round(completed.length / tasks.length * 100)
+    : 0;
+
+  const plannedMinutes = tasks.reduce(
+    (sum, task) => sum + (Number(task.minutes) || 0),
+    0
+  );
+
+  // Actual time comes from the existing daily recorded study minutes.
+  const actualByDay = Object.entries(state.history || {})
+    .filter(([date]) => date >= range.start && date <= range.end)
+    .map(([, record]) => {
+      const value = String(record?.reps ?? "").trim();
+      return value !== "" && Number.isFinite(Number(value))
+        ? Number(value)
+        : 0;
+    });
+
+  const actualMinutes = actualByDay.reduce((sum, value) => sum + value, 0);
+  const hasActualTime = actualByDay.some(value => value > 0);
+
+  // Planned time split by the existing task categories.
+  const categories = [
+    { name: "Psychology", match: ["psychology"] },
+    { name: "X0", match: ["x0", "xh0"] },
+    { name: "GA", match: ["ga"] }
+  ];
+
+  const categoryMinutes = categories.map(category => {
+    const minutes = tasks
+      .filter(task =>
+        category.match.includes(String(task.category || "").toLowerCase())
+      )
+      .reduce((sum, task) => sum + (Number(task.minutes) || 0), 0);
+
+    return { ...category, minutes };
+  });
+
+  // Syllabus history only records dated revision attempts.
+  // Other mastery changes currently have no timestamps.
+  const revisionEvents = [];
+
+  Object.entries(state.syllabusProgress || {}).forEach(([id, record]) => {
+    (record.revisionHistory || []).forEach(attempt => {
+      if (attempt.date >= range.start && attempt.date <= range.end) {
+        revisionEvents.push({
+          id,
+          result: attempt.result,
+          date: attempt.date
+        });
+      }
+    });
+  });
+
+  // Mock records have no dates, so compare the last two saved entries.
+  const mockRecords = state.extras?.scores?.fullMock || [];
+
+  const savedMocks = mockRecords.filter(record => {
+    const match = String(record.score || "").match(
+      /^\s*(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)\s*$/
+    );
+
+    return match && Number(match[2]) > 0;
+  }).map(record => {
+    const match = String(record.score).match(
+      /^\s*(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)\s*$/
+    );
+
+    return {
+      name: record.name || "Unnamed mock",
+      score: Number(match[1]),
+      maximum: Number(match[2]),
+      percentage: Number(match[1]) / Number(match[2]) * 100
+    };
+  });
+
+  const latestMock = savedMocks[savedMocks.length - 1];
+  const previousMock = savedMocks[savedMocks.length - 2];
+
+  const mockChange = latestMock && previousMock
+    ? latestMock.percentage - previousMock.percentage
+    : null;
+
+  const formatHours = minutes =>
+    `${(minutes / 60).toFixed(1)} hrs`;
+
+  document.getElementById("weeklyDateLabel").textContent =
+    range.start <= todayISO() && range.end >= todayISO()
+      ? "This week"
+      : "Weekly overview";
+
+  document.getElementById("weeklyDateRange").textContent =
+    `${range.start} — ${range.end}`;
+
+  document.getElementById("weeklyPrev").disabled =
+    range.start <= "2026-09-05";
+
+  document.getElementById("weeklyNext").disabled =
+    range.end >= "2027-12-31";
+
+  const categoryHTML = categoryMinutes.map(category => {
+    const percentage = plannedMinutes
+      ? category.minutes / plannedMinutes * 100
+      : 0;
+
+    return `
+      <div class="weekly-stat-row">
+        <span>${category.name}</span>
+        <strong>${formatHours(category.minutes)}</strong>
+      </div>
+      <div class="weekly-bar">
+        <div style="width:${percentage}%"></div>
+      </div>
+    `;
+  }).join("");
+
+  const mockHTML = latestMock
+    ? `
+      <div class="weekly-mock-row">
+        <div>
+          <strong>${escapeHTML(latestMock.name)}</strong>
+          <div class="weekly-muted">Last saved mock</div>
+        </div>
+        <strong>${latestMock.score}/${latestMock.maximum}
+          (${latestMock.percentage.toFixed(1)}%)</strong>
+      </div>
+
+      ${previousMock ? `
+        <div class="weekly-mock-row">
+          <div>
+            <strong>${escapeHTML(previousMock.name)}</strong>
+            <div class="weekly-muted">Previous saved mock</div>
+          </div>
+          <strong>${previousMock.score}/${previousMock.maximum}
+            (${previousMock.percentage.toFixed(1)}%)</strong>
+        </div>
+        <p class="weekly-muted ${
+          mockChange >= 0 ? "weekly-positive" : "weekly-negative"
+        }">
+          ${mockChange >= 0 ? "▲" : "▼"}
+          ${Math.abs(mockChange).toFixed(1)} percentage-point
+          ${mockChange >= 0 ? "increase" : "decrease"} between saved entries.
+        </p>
+      ` : `
+        <p class="weekly-muted">Add another full mock to compare performance.</p>
+      `}
+      <p class="weekly-muted">
+        These are the last two saved entries, not necessarily mocks taken this week.
+        Your score records do not currently store dates.
+      </p>
+    `
+    : `<p class="weekly-muted">No usable full mock scores recorded yet.</p>`;
+
+  const syllabusHTML = revisionEvents.length
+    ? `
+      <p><strong>${revisionEvents.length}</strong> revision attempts recorded this week.</p>
+      <p class="weekly-muted">
+        Successful: ${revisionEvents.filter(x => x.result === "Successful").length}
+        · Unsuccessful: ${revisionEvents.filter(x => x.result === "Unsuccessful").length}
+      </p>
+      ${revisionEvents.map(event => `
+        <div class="weekly-stat-row">
+          <span>${escapeHTML(event.id)}</span>
+          <strong>${escapeHTML(event.result)} · ${event.date}</strong>
+        </div>
+      `).join("")}
+    `
+    : `<p class="weekly-muted">
+        No dated syllabus revision attempts were recorded this week.
+        Other syllabus status changes are not timestamped in the current data.
+      </p>`;
+
+  container.innerHTML = `
+    <div class="weekly-grid">
+      <div class="weekly-card">
+        <span>Tasks completed</span>
+        <strong>${completed.length}</strong>
+        <small>out of ${tasks.length} scheduled</small>
+      </div>
+
+      <div class="weekly-card">
+        <span>Tasks pending</span>
+        <strong>${pending.length}</strong>
+        <small>still incomplete</small>
+      </div>
+
+      <div class="weekly-card">
+        <span>Completion rate</span>
+        <strong>${completion}%</strong>
+        <small>based on scheduled tasks</small>
+      </div>
+
+      <div class="weekly-card">
+        <span>Planned study time</span>
+        <strong>${formatHours(plannedMinutes)}</strong>
+        <small>from task durations</small>
+      </div>
+
+      <div class="weekly-card">
+        <span>Actual recorded time</span>
+        <strong>${hasActualTime ? formatHours(actualMinutes) : "—"}</strong>
+        <small>${hasActualTime ? "from daily study records" : "not recorded this week"}</small>
+      </div>
+
+      <div class="weekly-card">
+        <span>Time difference</span>
+        <strong>${
+          hasActualTime
+            ? formatHours(actualMinutes - plannedMinutes)
+            : "—"
+        }</strong>
+        <small>actual minus planned</small>
+      </div>
+    </div>
+
+    <section class="weekly-section">
+      <h3>Planned study time by subject</h3>
+      ${categoryHTML}
+      <p class="weekly-muted">
+        These are planned task minutes. Actual study time is currently recorded
+        by day, not by subject.
+      </p>
+    </section>
+
+    <section class="weekly-section">
+      <h3>Syllabus activity</h3>
+      ${syllabusHTML}
+    </section>
+
+    <section class="weekly-section">
+      <h3>Mock performance</h3>
+      ${mockHTML}
+    </section>
+  `;
+}
+
+document.getElementById("weeklyPrev").addEventListener("click", () => {
+  weeklyReviewDate = getWeeklyRange(
+    weeklyReviewDate
+  ).start;
+
+  weeklyReviewDate = addDays(weeklyReviewDate, -7);
+  renderWeeklyReview();
+});
+
+document.getElementById("weeklyNext").addEventListener("click", () => {
+  weeklyReviewDate = addDays(
+    getWeeklyRange(weeklyReviewDate).start,
+    7
+  );
+
+  renderWeeklyReview();
+});
+
+document.getElementById("weeklyCurrent").addEventListener("click", () => {
+  weeklyReviewDate = todayISO();
+  renderWeeklyReview();
+});
+
+// END WEEKLY STUDY REVIEW
 function exportPlanner() {
   saveLocal();
 
@@ -6227,19 +6693,24 @@ $("#heroSub").textContent =
   currentView==="months" ||
   currentView==="records" ||
   currentView==="syllabus" ||
+    currentView==="weeklyReview" ||
   displayTasks.length>0;
 
 $("#taskList").hidden =
   currentView==="records" ||
+  currentView==="weeklyReview" ||
   currentView==="syllabus";
+    
 
-$("#recordsPanel").hidden = currentView!=="records";
-$("#syllabusPanel").hidden = currentView!=="syllabus";
+$("#recordsPanel").hidden = currentView !== "records";
+$("#syllabusPanel").hidden = currentView !== "syllabus";
+$("#weeklyReviewPanel").hidden = currentView !== "weeklyReview";
 
 $("#reflectionSection").hidden =
   currentView==="months" ||
   currentView==="records" ||
   currentView==="syllabus";
+    currentView==="weeklyReview" ||
   currentView === "syllabus";
     const note = state.notes[today] || "";
     if (document.activeElement !== $("#reflectionInput")) $("#reflectionInput").value = note;
@@ -6346,6 +6817,10 @@ document.querySelectorAll("[data-view]").forEach(b =>
     if (currentView === "syllabus") {
       renderSyllabus();
     }
+    if (currentView === "weeklyReview") {
+  weeklyReviewDate = todayISO();
+  renderWeeklyReview();
+}
   })
 );  $("#todayCategoryFilter").addEventListener("change", e => {
   currentCategoryFilter = e.target.value;
