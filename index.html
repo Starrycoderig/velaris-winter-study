@@ -1160,6 +1160,228 @@ body { color: #fff9ed; font-size: 19px; }
 #mockPanel[hidden] {
   display: none !important;
 }
+    /* ✦ VELARIS WINTER MAGIC ✦ */
+
+/* Deepen the enchanted night sky */
+.sky {
+  background:
+    radial-gradient(ellipse at 75% 15%, #604477 0, transparent 38%),
+    radial-gradient(ellipse at 15% 55%, #34305e 0, transparent 42%),
+    linear-gradient(180deg, #100a1e, #211638 55%, #100a1e);
+}
+
+/* Slow-moving northern lights */
+.sky::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(ellipse at 25% 30%, #a58bd52b, transparent 38%),
+    radial-gradient(ellipse at 75% 45%, #8fc8d51c, transparent 35%);
+  filter: blur(35px);
+  animation: auroraDrift 18s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+/* Twinkling stars */
+.starfield {
+  animation: starTwinkle 5s ease-in-out infinite alternate;
+}
+
+/* Layered, gently falling snow */
+.snow {
+  background-image:
+    radial-gradient(#fff 1.2px, transparent 1.8px),
+    radial-gradient(#e8e0ff 1.5px, transparent 2px),
+    radial-gradient(#fff 2px, transparent 2.8px),
+    radial-gradient(#c9dff5 1px, transparent 1.8px);
+  background-size: 75px 85px, 130px 145px, 190px 200px, 110px 120px;
+  background-position: 0 0, 40px 30px, 90px 70px, 20px 100px;
+  opacity: .38;
+  animation: snowfallMagic 22s linear infinite;
+}
+
+/* Moonlight glow */
+.moon {
+  box-shadow:
+    0 0 25px #e6ca8460,
+    0 0 65px #e6ca8430,
+    0 0 110px #c6b3e820;
+  animation: moonGlow 7s ease-in-out infinite alternate;
+}
+
+/* Enchanted glass panels */
+.sidebar-card,
+.cat-card,
+.quote-panel,
+.task-card,
+.reflection,
+.journey-card,
+.mock-target-card {
+  box-shadow:
+    0 8px 30px #08040d20,
+    inset 0 1px 0 #ffffff0a;
+  transition: border-color .3s, box-shadow .3s, transform .3s;
+}
+
+.sidebar-card:hover,
+.cat-card:hover,
+.quote-panel:hover {
+  border-color: #c6b3e866;
+  box-shadow: 0 0 25px #bca9d81a;
+}
+
+/* Magical golden details */
+.brand-mark,
+.eyebrow,
+.cat-stars {
+  text-shadow: 0 0 12px #e6ca8466;
+}
+
+/* Animations */
+@keyframes snowfallMagic {
+  from { transform: translateY(-30px); }
+  to { transform: translateY(150px); }
+}
+
+@keyframes starTwinkle {
+  from { opacity: .25; }
+  to { opacity: .65; }
+}
+
+@keyframes auroraDrift {
+  from { transform: translate3d(-2%, -1%, 0) rotate(-3deg); }
+  to { transform: translate3d(3%, 2%, 0) rotate(3deg); }
+}
+
+@keyframes moonGlow {
+  from { filter: brightness(.95); }
+  to { filter: brightness(1.12); }
+}
+
+/* Keep effects gentle on smaller screens */
+@media (max-width: 540px) {
+  .snow { opacity: .25; }
+  .sky::before { filter: blur(22px); }
+}
+/* ✦ Magical familiar animation */
+.cat-art {
+  font-size: 52px;
+  display: inline-block;
+  transition: transform .4s, filter .4s;
+  animation: familiarFloat 3s ease-in-out infinite;
+}
+
+.cat-art.cat-change {
+  animation: familiarAppear .65s ease-out;
+}
+
+@keyframes familiarFloat {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-9px) rotate(3deg); }
+}
+
+@keyframes familiarAppear {
+  0% { opacity: 0; transform: scale(.5) rotate(-20deg); }
+  65% { opacity: 1; transform: scale(1.2) rotate(8deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}    
+    /* ✦ MOCK COMPLETION CELEBRATION ✦ */
+.mock-celebration {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow: hidden;
+  background: #0c0719eF;
+  backdrop-filter: blur(12px);
+}
+
+.mock-celebration[hidden] {
+  display: none;
+}
+
+.celebration-content {
+  position: relative;
+  z-index: 2;
+  width: min(460px, 100%);
+  padding: 38px 25px;
+  text-align: center;
+  border: 1px solid #e6ca8490;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #302044, #171126);
+  box-shadow: 0 0 70px #c6b3e844;
+  animation: celebrationEnter .65s ease-out;
+}
+
+.celebration-icon {
+  font-size: 65px;
+  margin-bottom: 15px;
+  animation: celebrationFloat 2s ease-in-out infinite;
+}
+
+.celebration-content h2 {
+  font: 500 27px Cinzel, serif;
+  color: var(--cream);
+  margin: 14px 0;
+}
+
+.celebration-content p {
+  color: var(--lav-soft);
+  font-size: 18px;
+}
+
+.celebration-score {
+  margin: 22px 0;
+  color: var(--gold);
+  font: 600 38px Cinzel, serif;
+  text-shadow: 0 0 20px #e6ca8466;
+}
+
+.celebration-glow {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: #a88ad52a;
+  filter: blur(75px);
+  animation: celebrationPulse 3s infinite alternate;
+}
+
+.celebration-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.celebration-particle {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  color: var(--gold);
+  font-size: 22px;
+  animation: particleBurst 1.7s ease-out forwards;
+}
+
+@keyframes celebrationEnter {
+  from { opacity: 0; transform: translateY(30px) scale(.85); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes celebrationFloat {
+  50% { transform: translateY(-12px) rotate(8deg); }
+}
+
+@keyframes celebrationPulse {
+  to { transform: scale(1.4); opacity: .5; }
+}
+
+@keyframes particleBurst {
+  from { opacity: 1; transform: translate(0,0) scale(.5) rotate(0); }
+  to { opacity: 0; transform: translate(var(--dx),var(--dy)) scale(1.5) rotate(180deg); }
+}
   </style>
 
   <script>
@@ -1203,7 +1425,7 @@ window.LEGACY_IMPORT = {"through":"2026-10-17","days":{"2026-09-05":{"tasks":[{"
         </div>
       </div>
       <div class="cat-card">
-        <div class="cat-art" aria-hidden="true">🐈‍⬛</div>
+<div class="cat-art" id="catArt" aria-hidden="true">🐈‍⬛</div>
         <div class="eyebrow">THE NIGHT SHIFT</div>
         <p id="catMessage">Your tiny familiar believes in you. Begin with one task.</p>
         <span class="cat-stars">✦ · ˚ ✧ · ✦</span>
@@ -7082,15 +7304,29 @@ function saveMockFromForm(e){
     return;
   }
 
-  const idx=ensureMocks().findIndex(m=>m.id===id);
+ const idx=ensureMocks().findIndex(m=>m.id===id);
 
-  if(idx>=0)state.mocks[idx]=record;
-  else state.mocks.push(record);
+// Remember the most recent previous mock before saving.
+const previousMock = idx < 0
+  ? [...ensureMocks()]
+      .filter(m=>m.id!==record.id)
+      .sort((a,b)=>(b.date||"").localeCompare(a.date||""))[0] || null
+  : null;
 
-  saveLocal();
-  queueSync();
-  $("#mockEditor").hidden=true;
-  renderMockDashboard();
+// Save the mock.
+if(idx>=0)state.mocks[idx]=record;
+else state.mocks.push(record);
+
+saveLocal();
+queueSync();
+
+$("#mockEditor").hidden=true;
+renderMockDashboard();
+
+// Celebrate only when a NEW mock is added, not when editing.
+if(idx<0){
+  showMockCelebration(record,previousMock);
+}
 }
 
 function initMockDashboard(){
@@ -7728,6 +7964,104 @@ function queueSync() {
 saveLocal();render();renderQuote();renderRecords();setSync("Saved on this device","local");
   if("serviceWorker" in navigator && location.protocol.startsWith("http")) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.warn));
 })();
+    // ✦ THE MAGICAL FAMILIARS ✦
+document.addEventListener("DOMContentLoaded", () => {
+  const cat = document.getElementById("catArt");
+  const message = document.getElementById("catMessage");
+
+  if (!cat || !message) return;
+
+  const familiars = [
+    { emoji: "🐈‍⬛", message: "Your shadow familiar is guarding your dreams. Keep going." },
+    { emoji: "🐈", message: "A little moon-cat reminds you that every page brings progress." },
+    { emoji: "🐱", message: "Your tiny familiar demands one more productive study session!" },
+    { emoji: "🐾", message: "Tiny paws, big ambitions. Your next chapter awaits." },
+    { emoji: "🐈‍⬛", message: "The stars are watching. Make this study session count." }
+  ];
+
+  let currentCat = 0;
+
+  setInterval(() => {
+    currentCat = (currentCat + 1) % familiars.length;
+
+    cat.classList.remove("cat-change");
+    void cat.offsetWidth;
+
+    cat.textContent = familiars[currentCat].emoji;
+    message.textContent = familiars[currentCat].message;
+
+    cat.classList.add("cat-change");
+  }, 12000);
+});
+    // ✦ VELARIS MOCK CELEBRATION ✦
+function showMockCelebration(mock, previousMock) {
+  const overlay = document.getElementById("mockCelebration");
+  if (!overlay) return;
+
+  const current = mockOverall(mock);
+  const previous = previousMock ? mockOverall(previousMock) : null;
+
+  const beatPrevious = previous && current.pct > previous.pct;
+  const target = Number(state.mockTargets?.overall ?? 90);
+  const reachedTarget = current.score >= target;
+
+  const icon = document.getElementById("celebrationIcon");
+  const title = document.getElementById("celebrationTitle");
+  const message = document.getElementById("celebrationMessage");
+  const score = document.getElementById("celebrationScore");
+
+  icon.textContent = reachedTarget ? "👑" : beatPrevious ? "🌟" : "❄️";
+
+  title.textContent = reachedTarget
+    ? "The Crown of Velaris!"
+    : beatPrevious
+    ? "A New Personal Best!"
+    : "Another Chapter Complete!";
+
+  message.textContent = reachedTarget
+    ? "You have reached your GATE target. The stars shine for you!"
+    : beatPrevious
+    ? "Your score has surpassed your previous mock. Keep rising!"
+    : "Every mock makes you stronger. Your journey continues.";
+
+  score.textContent = `${fmtNum(current.score)} / ${fmtNum(current.max)}`;
+
+  const particles = document.getElementById("celebrationParticles");
+  particles.innerHTML = "";
+
+  const symbols = ["✦", "❄", "✧", "✨", "❅"];
+
+  for (let i = 0; i < 32; i++) {
+    const particle = document.createElement("span");
+    particle.className = "celebration-particle";
+    particle.textContent = symbols[i % symbols.length];
+    particle.style.setProperty("--dx", `${Math.random() * 600 - 300}px`);
+    particle.style.setProperty("--dy", `${Math.random() * 600 - 300}px`);
+    particle.style.animationDelay = `${Math.random() * .35}s`;
+    particles.appendChild(particle);
+  }
+
+  overlay.hidden = false;
+}
+
+document.getElementById("closeMockCelebration")?.addEventListener("click", () => {
+  document.getElementById("mockCelebration").hidden = true;
+});
   </script>
+<!-- ✦ VELARIS MOCK CELEBRATION ✦ -->
+<div id="mockCelebration" class="mock-celebration" hidden>
+  <div class="celebration-glow"></div>
+  <div class="celebration-content">
+    <div id="celebrationIcon" class="celebration-icon">❄️</div>
+    <div class="eyebrow">A NEW CHAPTER WRITTEN</div>
+    <h2 id="celebrationTitle">The stars celebrate you!</h2>
+    <p id="celebrationMessage">Every effort brings you closer.</p>
+    <div id="celebrationScore" class="celebration-score"></div>
+    <button id="closeMockCelebration" class="primary-button" type="button">
+      Continue your quest ✨
+    </button>
+  </div>
+  <div id="celebrationParticles" class="celebration-particles"></div>
+</div>
 </body>
 </html>
