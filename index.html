@@ -5884,10 +5884,6 @@ const result = parsed && Array.isArray(parsed.tasks)
         !Array.isArray(parsed.syllabusProgress)
           ? parsed.syllabusProgress
           : {}
-    ,
-gateMocks: Array.isArray(parsed.gateMocks)
-  ? parsed.gateMocks
-  : []
     }
   : {
       tasks: starterTasks(),
@@ -5897,8 +5893,8 @@ gateMocks: Array.isArray(parsed.gateMocks)
       extrasUpdatedAt: "2026-10-18T00:00:00.000Z",
       lastDay: "",
       planVersion: 5,
-syllabusProgress: {},
-gateMocks: []    };
+      syllabusProgress: {}
+    };
 
     // Replace the previous generated plan once, while preserving user-created tasks,
     // September/October history, scores and resources.
@@ -6064,14 +6060,10 @@ syllabusProgress:
   typeof incoming.syllabusProgress === "object" &&
   !Array.isArray(incoming.syllabusProgress)
     ? incoming.syllabusProgress
-    : (state.syllabusProgress || {}),
+    : (state.syllabusProgress || {})
+    };
 
-gateMocks: Array.isArray(incoming.gateMocks)
-  ? incoming.gateMocks
-  : (Array.isArray(state.gateMocks) ? state.gateMocks : [])
-};
-
-saveLocal();
+    saveLocal();
     render();
     renderRecords();
 if (currentView === "syllabus") {
