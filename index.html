@@ -1587,21 +1587,32 @@ window.LEGACY_IMPORT = {"through":"2026-10-17","days":{"2026-09-05":{"tasks":[{"
       </select>
     </label>
     <label>Source
-      <select id="mockSourceFilter">
-        <option value="all">All sources</option>
-        <option>Grind</option>
-        <option>Test series</option>
-        <option>Previous-year paper</option>
-        <option>Other</option>
-      </select>
-    </label>
+  <select id="mockSourceFilter">
+    <option value="all">All sources</option>
+    <option>Grind</option>
+    <option>Test series</option>
+    <option>Previous-year paper</option>
+    <option>Unacademy</option>
+    <option>Christy's Classes</option>
+    <option>Other</option>
+  </select>
+</label>
     <label>From<input id="mockDateFrom" type="date"></label>
     <label>To<input id="mockDateTo" type="date"></label>
     <button class="primary-button" id="mockAddButton" type="button">＋ Add mock</button>
   </div>
 
-  <div id="mockSummary" class="mock-summary-grid"></div>
+<div class="mock-target-card">
+  <h3>✦ My GATE 2027 Target</h3>
+  <p>Set your target score and track your progress.</p>
+  <label class="mock-field">
+    <span>Target score</span>
+    <input id="mockTargetScore" type="number" min="0" step="any" placeholder="Enter target marks">
+  </label>
+  <div id="mockTargetProgress"></div>
+</div>
 
+<div id="mockSummary" class="mock-summary-grid"></div>
   <div>
     <h3 class="records-section-title">Section performance</h3>
     <div id="mockSectionStats" class="mock-section-grid"></div>
@@ -1694,11 +1705,13 @@ window.LEGACY_IMPORT = {"through":"2026-10-17","days":{"2026-09-05":{"tasks":[{"
         <label class="mock-field">
           <span>Source</span>
           <select id="mockSource">
-            <option>Grind</option>
-            <option>Test series</option>
-            <option>Previous-year paper</option>
-            <option>Other</option>
-          </select>
+  <option>Grind</option>
+  <option>Test series</option>
+  <option>Previous-year paper</option>
+  <option>Unacademy</option>
+  <option>Christy's Classes</option>
+  <option>Other</option>
+</select>
         </label>
       </div>
 
@@ -6111,7 +6124,8 @@ const result = parsed && Array.isArray(parsed.tasks)
 
 // Initialise mock analysis data without affecting existing planner data.
 result.mocks = Array.isArray(result.mocks) ? result.mocks : [];
-
+result.mockTargetScore = result.mockTargetScore ?? null;
+    
 return result;
   };
  let state = readState(), currentView = "today", currentQuote = 0, currentCategoryFilter = "all"; 
@@ -6516,7 +6530,38 @@ function mockMetricCard(label,value,sub="") {
   const sectionMeans=sectionData.map(x=>({...x,mean:avg(x.vals)}));
   const weakest=[...sectionMeans].filter(x=>x.mean!==null).sort((a,b)=>a.mean-b.mean)[0];
   const summary=$("#mockSummary");
+  // Target score tracker
+  const targetInput=$("#mockTargetScore");
+  const targetBox=$("#mockTargetProgress");
+  const target=Number(state.mockTargetScore);
 
+  if(targetInput) targetInput.value=state.mockTargetScore??"";
+
+  if(targetBox){
+    if(!Number.isFinite(target)||target<=0){
+      targetBox.innerHTML=`<p class="mock-muted">Enter your target score to start tracking.</p>`;
+    }else if(!latest){
+      targetBox.innerHTML=`<p class="mock-muted">Add a scored mock to see your progress.</p>`;
+    }else{
+      const current=latest.o.pct;
+      const progress=Math.min(100,Math.max(0,current/target*100));
+      const remaining=Math.max(0,target-current);
+
+      targetBox.innerHTML=`
+        <div class="mock-mini">
+          <span>Latest score: <b>${fmtNum(current)}/100</b></span>
+          <span>Target: <b>${fmtNum(target)}/100</b></span>
+          <span>${current>=target
+            ? "🎉 Target reached!"
+            : `${fmtNum(remaining)} points to go`}</span>
+        </div>
+        <div style="height:10px;background:#333;border-radius:20px;overflow:hidden;margin-top:10px">
+          <div style="height:100%;width:${progress}%;background:#e6ca84;border-radius:20px"></div>
+        </div>
+        <small class="mock-muted">${fmtNum(progress)}% of target achieved</small>
+      `;
+    }
+  }
   summary.innerHTML=[
     mockMetricCard("Mocks attempted",String(mocks.length),"In current filters"),
     mockMetricCard("Latest overall",latest?fmtPct(latest.o.pct):"—",latest?latest.m.name:"No scored mock yet"),
@@ -6928,6 +6973,21 @@ function initMockDashboard(){
   mockQuestionFields();
 
   $("#mockAddButton").addEventListener("click",()=>openMockForm());
+    $("#mockTargetScore").addEventListener("change",e=>{
+    const value=e.target.value;
+    const number=Number(value);
+
+    if(value!==""&&(!Number.isFinite(number)||number<=0||number>100)){
+      alert("Enter a target between 0 and 100.");
+      e.target.value=state.mockTargetScore??"";
+      return;
+    }
+
+    state.mockTargetScore=value===""?null:number;
+    saveLocal();
+    queueSync();
+    renderMockDashboard();
+  });
   $("#mockCloseForm").addEventListener("click",()=>$("#mockEditor").hidden=true);
   $("#mockCancelForm").addEventListener("click",()=>$("#mockEditor").hidden=true);
   $("#mockForm").addEventListener("submit",saveMockFromForm);
