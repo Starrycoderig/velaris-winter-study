@@ -6707,11 +6707,16 @@ function mockMetricCard(label,value,sub="") {
     <p class="mock-muted">${prev3.length<3?`Only ${prev3.length} previous mock(s) available; no missing mocks were invented.`:"Chronological comparison. Accuracy is shown only when question statistics exist."}</p>`
     :`<div class="mock-empty">Add at least four mocks to compare a latest group with an earlier group. The comparison will expand to three versus three once six are recorded.</div>`;
 
-  const topicRows=mocks.flatMap(m=>(m.topics||[]).map(t=>({...t,mockName:m.name})));
+
+  const topicRows=mocks.flatMap(m=>
+    (m.topics||[]).map(t=>({...t,mockName:m.name}))
+  );
+
   const grouped=new Map();
 
   topicRows.forEach(t=>{
     const key=t.topicId||t.topic||"Unknown";
+
     if(!grouped.has(key)){
       grouped.set(key,{
         title:t.topic||key,
@@ -6719,59 +6724,72 @@ function mockMetricCard(label,value,sub="") {
         attempted:0,
         correct:0,
         incorrect:0,
-        entries:0
+        entries:0,
+        mockNames:[]
       });
     }
+
     const g=grouped.get(key);
     g.attempted+=Number(t.attempted)||0;
     g.correct+=Number(t.correct)||0;
     g.incorrect+=Number(t.incorrect)||0;
     g.entries++;
+
+    if(!g.mockNames.includes(t.mockName)){
+      g.mockNames.push(t.mockName);
+    }
   });
 
   const weak=[...grouped.values()]
-    .map(t=>({...t,accuracy:t.attempted?t.correct/t.attempted*100:null}))
+    .map(t=>({
+      ...t,
+      mockCount:t.mockNames.length,
+      accuracy:t.attempted?t.correct/t.attempted*100:null
+    }))
     .sort((a,b)=>(a.accuracy??101)-(b.accuracy??101));
 
-  
-$("#mockWeaknesses").innerHTML=weak.length
-  ?weak.slice(0,8).map(t=>{
-    let priority, recommendation, action;
+  $("#mockWeaknesses").innerHTML=weak.length
+    ?weak.slice(0,8).map(t=>{
+      let priority,recommendation,action;
 
-    if(!t.attempted){
-      priority="Add question data";
-      recommendation="Record attempted and correct questions to identify your accuracy.";
-      action="Attempt 10 questions and record your results.";
-    }else if(t.accuracy<40){
-      priority="High priority";
-      recommendation="Your accuracy is low. Revisit the basic concepts and understand why answers are incorrect.";
-      action="Revise the topic, then solve 10–15 untimed questions.";
-    }else if(t.accuracy<60){
-      priority="Needs revision";
-      recommendation="Strengthen your understanding and practise more application-based questions.";
-      action="Revise your notes and solve 15–20 practice questions.";
-    }else if(t.accuracy<75){
-      priority="Practise more";
-      recommendation="Your foundation is developing. Focus on reducing mistakes and improving consistency.";
-      action="Solve 15 timed questions and review every mistake.";
-    }else{
-      priority="Maintain";
-      recommendation="Good accuracy! Keep this topic fresh through regular revision.";
-      action="Include 5–10 questions in your weekly revision.";
-    }
+      if(!t.attempted){
+        priority="Add question data";
+        recommendation="Record your question attempts and correct answers.";
+        action="Attempt 10 questions and record your results.";
+      }else if(t.mockCount>=2&&t.accuracy<60){
+        priority="🔁 Repeated weakness";
+        recommendation=`This topic has appeared in ${t.mockCount} mocks with low accuracy. Give it priority in your revision.`;
+        action="Relearn the concepts, review previous mistakes and solve 15–20 questions.";
+      }else if(t.accuracy<40){
+        priority="High priority";
+        recommendation="Your accuracy is low. Revisit the basic concepts.";
+        action="Revise the topic and solve 10–15 untimed questions.";
+      }else if(t.accuracy<60){
+        priority="Needs revision";
+        recommendation="Strengthen your understanding and practise applications.";
+        action="Revise your notes and solve 15–20 questions.";
+      }else if(t.accuracy<75){
+        priority="Practise more";
+        recommendation="Improve consistency and reduce mistakes.";
+        action="Solve 15 timed questions and review mistakes.";
+      }else{
+        priority="Maintain";
+        recommendation="Good accuracy! Keep this topic fresh.";
+        action="Include 5–10 questions in weekly revision.";
+      }
 
-    return `<div class="mock-weakness">
-      <span>
-        <b>${mockEsc(t.title)}</b><br>
-        <small>${mockEsc(t.section||'Section')} · ${t.entries} record(s) · ${t.incorrect} incorrect</small>
-        <br><small><b>${priority}</b></small>
-        <br><small>${recommendation}</small>
-        <br><small>✦ ${action}</small>
-      </span>
-      <b>${fmtPct(t.accuracy)} accuracy</b>
-    </div>`;
-  }).join("")
-  :`<div class="mock-empty">No topic breakdowns recorded yet. Add topic-wise question statistics while entering your mocks to receive personalised revision recommendations.</div>`;
+      return `<div class="mock-weakness">
+        <span>
+          <b>${mockEsc(t.title)}</b><br>
+          <small>${mockEsc(t.section||'Section')} · ${t.mockCount} mock(s) · ${t.incorrect} incorrect</small>
+          <br><small><b>${priority}</b></small>
+          <br><small>${recommendation}</small>
+          <br><small>✦ ${action}</small>
+        </span>
+        <b>${fmtPct(t.accuracy)} accuracy</b>
+      </div>`;
+    }).join("")
+    :`<div class="mock-empty">No topic breakdowns recorded yet. Add topic-wise question statistics while entering your mocks to receive revision recommendations.</div>`;
 
 
   const sort=$("#mockSort")?.value||"date-desc";
