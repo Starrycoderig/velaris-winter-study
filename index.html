@@ -5988,14 +5988,15 @@ async function importPlanner(file) {
       notes: incoming.notes || {},
       history: incoming.history || {},
       extras: incoming.extras || makeLegacyExtras(),
-      extrasUpdatedAt: incoming.extrasUpdatedAt 
+      extrasUpdatedAt:
+  incoming.extrasUpdatedAt || new Date().toISOString(),
+
 syllabusProgress:
   incoming.syllabusProgress &&
   typeof incoming.syllabusProgress === "object" &&
   !Array.isArray(incoming.syllabusProgress)
     ? incoming.syllabusProgress
     : (state.syllabusProgress || {})
-|| new Date().toISOString()
     };
 
     saveLocal();
