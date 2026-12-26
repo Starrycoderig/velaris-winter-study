@@ -6733,17 +6733,46 @@ function mockMetricCard(label,value,sub="") {
     .map(t=>({...t,accuracy:t.attempted?t.correct/t.attempted*100:null}))
     .sort((a,b)=>(a.accuracy??101)-(b.accuracy??101));
 
-  $("#mockWeaknesses").innerHTML=weak.length
-    ?weak.slice(0,8).map(t=>`
-      <div class="mock-weakness">
-        <span>
-          <b>${mockEsc(t.title)}</b><br>
-          <small>${mockEsc(t.section||'Section')} · ${t.entries} record(s) · ${t.incorrect} incorrect</small>
-        </span>
-        <b>${fmtPct(t.accuracy)} accuracy</b>
-      </div>`
-    ).join("")
-    :`<div class="mock-empty">No topic breakdowns recorded yet. You can add optional topic rows while entering a mock.</div>`;
+  
+$("#mockWeaknesses").innerHTML=weak.length
+  ?weak.slice(0,8).map(t=>{
+    let priority, recommendation, action;
+
+    if(!t.attempted){
+      priority="Add question data";
+      recommendation="Record attempted and correct questions to identify your accuracy.";
+      action="Attempt 10 questions and record your results.";
+    }else if(t.accuracy<40){
+      priority="High priority";
+      recommendation="Your accuracy is low. Revisit the basic concepts and understand why answers are incorrect.";
+      action="Revise the topic, then solve 10–15 untimed questions.";
+    }else if(t.accuracy<60){
+      priority="Needs revision";
+      recommendation="Strengthen your understanding and practise more application-based questions.";
+      action="Revise your notes and solve 15–20 practice questions.";
+    }else if(t.accuracy<75){
+      priority="Practise more";
+      recommendation="Your foundation is developing. Focus on reducing mistakes and improving consistency.";
+      action="Solve 15 timed questions and review every mistake.";
+    }else{
+      priority="Maintain";
+      recommendation="Good accuracy! Keep this topic fresh through regular revision.";
+      action="Include 5–10 questions in your weekly revision.";
+    }
+
+    return `<div class="mock-weakness">
+      <span>
+        <b>${mockEsc(t.title)}</b><br>
+        <small>${mockEsc(t.section||'Section')} · ${t.entries} record(s) · ${t.incorrect} incorrect</small>
+        <br><small><b>${priority}</b></small>
+        <br><small>${recommendation}</small>
+        <br><small>✦ ${action}</small>
+      </span>
+      <b>${fmtPct(t.accuracy)} accuracy</b>
+    </div>`;
+  }).join("")
+  :`<div class="mock-empty">No topic breakdowns recorded yet. Add topic-wise question statistics while entering your mocks to receive personalised revision recommendations.</div>`;
+
 
   const sort=$("#mockSort")?.value||"date-desc";
   let hist=[...mocks];
