@@ -6580,31 +6580,65 @@ function mockMetricCard(label,value,sub="") {
     {key:"psychology",label:"Psychology",current:latest?.m.sections?.psychology?.score}
   ];
 
-  $("#mockTargetProgress").innerHTML=targetRows.map(t=>{
-    const target=Number(targets[t.key]);
-    const valid=Number.isFinite(target)&&target>0;
-    const hasScore=t.current!==null&&t.current!==undefined;
 
-    const progress=valid&&hasScore
-      ?Math.min(100,Math.max(0,t.current/target*100))
-      :0;
+  const targetGaps=targetRows
+    .filter(t=>t.key!=="overall"&&t.current!==null&&t.current!==undefined)
+    .map(t=>({
+      ...t,
+      gap:Math.max(0,Number(targets[t.key])-t.current)
+    }))
+    .filter(t=>Number.isFinite(t.gap));
 
-    return `<div class="mock-target-row">
-      <div class="mock-mini">
-        <b>${t.label}</b>
-        <span>${hasScore?fmtNum(t.current):"—"} / ${valid?fmtNum(target):"—"} marks</span>
-      </div>
-      <div style="height:9px;background:#333;border-radius:20px;overflow:hidden;margin:8px 0">
-        <div style="height:100%;width:${progress}%;background:#e6ca84;border-radius:20px"></div>
-      </div>
-      <small class="mock-muted">${
-        !valid?"Enter a valid target."
-        :!hasScore?"Add this section's score in a mock."
-        :t.current>=target?"🎉 Target reached!"
-        :`${fmtNum(target-t.current)} marks remaining · ${fmtNum(progress)}% achieved`
-      }</small>
-    </div>`;
-  }).join("");
+  const biggestGap=targetGaps.length
+    ?[...targetGaps].sort((a,b)=>b.gap-a.gap)[0]
+    :null;
+
+  $("#mockTargetProgress").innerHTML=`
+    ${targetRows.map(t=>{
+      const target=Number(targets[t.key]);
+      const valid=Number.isFinite(target)&&target>0;
+      const hasScore=t.current!==null&&t.current!==undefined;
+      const progress=valid&&hasScore
+        ?Math.min(100,Math.max(0,t.current/target*100))
+        :0;
+      const gap=valid&&hasScore?Math.max(0,target-t.current):null;
+
+      return `<div class="mock-target-row">
+        <div class="mock-mini">
+          <b>${t.label}</b>
+          <span>${hasScore?fmtNum(t.current):"—"} / ${valid?fmtNum(target):"—"} marks</span>
+        </div>
+        <div style="height:9px;background:#333;border-radius:20px;overflow:hidden;margin:8px 0">
+          <div style="height:100%;width:${progress}%;background:#e6ca84;border-radius:20px"></div>
+        </div>
+        <small class="mock-muted">${
+          !valid?"Enter a valid target."
+          :!hasScore?"Add this section's score in a mock."
+          :gap===0?"🎉 Target reached!"
+          :`${fmtNum(gap)} marks remaining · ${fmtNum(progress)}% achieved`
+        }</small>
+      </div>`;
+    }).join("")}
+
+    <div class="mock-target-gap" style="margin-top:18px;padding:14px;border-radius:12px;background:rgba(230,202,132,0.08)">
+      <h4>✦ Target Gap Analysis</h4>
+      ${
+        !latest
+        ?`<p>Add a scored mock to see your target gaps.</p>`
+        :`<p><b>Overall gap:</b> ${
+          Math.max(0,Number(targets.overall)-latest.o.score)===0
+          ?"Overall target achieved! 🎉"
+          :fmtNum(Math.max(0,Number(targets.overall)-latest.o.score))+" marks remaining"
+        }</p>
+        <p><b>Section needing most improvement:</b> ${
+          biggestGap
+          ?`${biggestGap.label} (${fmtNum(biggestGap.gap)} marks remaining)`
+          :"Enter section scores to identify your biggest gap."
+        }</p>`
+      }
+    </div>
+  `;
+
 
   summary.innerHTML=[
     mockMetricCard("Mocks attempted",String(mocks.length),"In current filters"),
