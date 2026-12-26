@@ -1163,12 +1163,36 @@ body { color: #fff9ed; font-size: 19px; }
     /* ✦ VELARIS WINTER MAGIC ✦ */
 
 /* Deepen the enchanted night sky */
+
 .sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+
   background:
-    radial-gradient(ellipse at 75% 15%, #604477 0, transparent 38%),
-    radial-gradient(ellipse at 15% 55%, #34305e 0, transparent 42%),
-    linear-gradient(180deg, #100a1e, #211638 55%, #100a1e);
+    linear-gradient(
+      rgba(17, 10, 35, 0.24),
+      rgba(17, 10, 35, 0.42)
+    ),
+    url("velaris-winter-bg.png") center center / cover no-repeat;
 }
+
+/* Keep the castle visible behind the app */
+.sky::before {
+  display: none !important;
+}
+
+.starfield {
+  opacity: .15;
+  animation: none !important;
+}
+
+.snow {
+  opacity: .12;
+  animation: none !important;
+}
+
 
 /* Slow-moving northern lights */
 .sky::before {
