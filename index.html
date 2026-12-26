@@ -888,6 +888,3258 @@ window.LEGACY_IMPORT = {"through":"2026-10-17","days":{"2026-09-05":{"tasks":[{"
   "use strict";
   const $ = (s) => document.querySelector(s);
   const STORE_KEY = "velaris-winter-state-v2";
+const SYLLABUS_DATA = [
+  {
+    "id": "ga",
+    "title": "General Aptitude",
+    "groups": [
+      {
+        "id": "ga-verbal-aptitude",
+        "title": "Verbal Aptitude",
+        "topics": [
+          {
+            "id": "ga-grammar-1",
+            "title": "Grammar",
+            "subtopics": [
+              {
+                "id": "ga-tenses-simple-continuous-perfect-perfect-c-1",
+                "title": "Tenses : simple, continuous, perfect, perfect continuous (present, past, future)",
+                "pyq": true
+              },
+              {
+                "id": "ga-articles-a-an-the-zero-article-2",
+                "title": "Articles: a, an, the, zero article",
+                "pyq": false
+              },
+              {
+                "id": "ga-adjectives-types-degrees-of-comparison-ord-3",
+                "title": "Adjectives: types, degrees of comparison, order",
+                "pyq": false
+              },
+              {
+                "id": "ga-prepositions-time-place-direction-4",
+                "title": "Prepositions : time, place, direction",
+                "pyq": true
+              },
+              {
+                "id": "ga-conjunctions-coordinating-subordinating-co-5",
+                "title": "Conjunctions: coordinating, subordinating, correlative",
+                "pyq": false
+              },
+              {
+                "id": "ga-verb-noun-agreement-6",
+                "title": "Verb-noun agreement",
+                "pyq": true
+              },
+              {
+                "id": "ga-nouns-and-pronouns-7",
+                "title": "Nouns and pronouns",
+                "pyq": false
+              },
+              {
+                "id": "ga-verbs-main-auxiliary-modal-8",
+                "title": "Verbs: main, auxiliary, modal",
+                "pyq": false
+              },
+              {
+                "id": "ga-adverbs-and-their-placement-9",
+                "title": "Adverbs and their placement",
+                "pyq": true
+              },
+              {
+                "id": "ga-interjections-10",
+                "title": "Interjections",
+                "pyq": false
+              },
+              {
+                "id": "ga-conditional-sentences-11",
+                "title": "Conditional sentences",
+                "pyq": true
+              },
+              {
+                "id": "ga-active-and-passive-voice-12",
+                "title": "Active and passive voice",
+                "pyq": false
+              },
+              {
+                "id": "ga-direct-and-indirect-speech-13",
+                "title": "Direct and indirect speech",
+                "pyq": true
+              },
+              {
+                "id": "ga-punctuation-14",
+                "title": "Punctuation",
+                "pyq": true
+              },
+              {
+                "id": "ga-sentence-correction-15",
+                "title": "Sentence correction",
+                "pyq": true
+              }
+            ]
+          },
+          {
+            "id": "ga-vocabulary-2",
+            "title": "Vocabulary",
+            "subtopics": [
+              {
+                "id": "ga-words-in-context-16",
+                "title": "Words in context",
+                "pyq": true
+              },
+              {
+                "id": "ga-idioms-17",
+                "title": "Idioms",
+                "pyq": false
+              },
+              {
+                "id": "ga-phrases-and-phrasal-verbs-18",
+                "title": "Phrases and phrasal verbs",
+                "pyq": false
+              },
+              {
+                "id": "ga-synonyms-and-antonyms-19",
+                "title": "Synonyms and antonyms",
+                "pyq": true
+              },
+              {
+                "id": "ga-commonly-confused-words-and-homophones-20",
+                "title": "Commonly confused words and homophones",
+                "pyq": true
+              },
+              {
+                "id": "ga-word-analogies-21",
+                "title": "Word analogies",
+                "pyq": true
+              },
+              {
+                "id": "ga-word-intensity-order-22",
+                "title": "Word intensity order",
+                "pyq": true
+              },
+              {
+                "id": "ga-one-word-substitution-23",
+                "title": "One-word substitution",
+                "pyq": false
+              },
+              {
+                "id": "ga-odd-word-out-24",
+                "title": "Odd word out",
+                "pyq": true
+              }
+            ]
+          },
+          {
+            "id": "ga-reading-and-sequencing-3",
+            "title": "Reading and sequencing",
+            "subtopics": [
+              {
+                "id": "ga-reading-comprehension-25",
+                "title": "Reading comprehension",
+                "pyq": true
+              },
+              {
+                "id": "ga-logical-inference-26",
+                "title": "Logical inference",
+                "pyq": true
+              },
+              {
+                "id": "ga-fill-in-the-blanks-27",
+                "title": "Fill in the blanks",
+                "pyq": true
+              },
+              {
+                "id": "ga-sentence-and-paragraph-rearrangement-28",
+                "title": "Sentence and paragraph rearrangement",
+                "pyq": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ga-quantitative-aptitude",
+        "title": "Quantitative Aptitude",
+        "topics": [
+          {
+            "id": "ga-data-interpretation-1",
+            "title": "Data interpretation",
+            "subtopics": [
+              {
+                "id": "ga-bar-graphs-29",
+                "title": "Bar graphs",
+                "pyq": true
+              },
+              {
+                "id": "ga-pie-charts-30",
+                "title": "Pie charts",
+                "pyq": true
+              },
+              {
+                "id": "ga-line-graphs-and-histograms-31",
+                "title": "Line graphs and histograms",
+                "pyq": false
+              },
+              {
+                "id": "ga-2d-and-3d-plots-32",
+                "title": "2D and 3D plots",
+                "pyq": false
+              },
+              {
+                "id": "ga-maps-33",
+                "title": "Maps",
+                "pyq": false
+              },
+              {
+                "id": "ga-tables-34",
+                "title": "Tables",
+                "pyq": true
+              },
+              {
+                "id": "ga-graph-of-a-function-35",
+                "title": "Graph of a function",
+                "pyq": true
+              }
+            ]
+          },
+          {
+            "id": "ga-numerical-computation-and-estimation-2",
+            "title": "Numerical computation and estimation",
+            "subtopics": [
+              {
+                "id": "ga-number-system-unit-digit-36",
+                "title": "Number system, unit digit",
+                "pyq": true
+              },
+              {
+                "id": "ga-approximation-and-estimation-37",
+                "title": "Approximation and estimation",
+                "pyq": false
+              },
+              {
+                "id": "ga-ratios-and-proportion-38",
+                "title": "Ratios and proportion",
+                "pyq": true
+              },
+              {
+                "id": "ga-percentages-successive-change-39",
+                "title": "Percentages, successive change",
+                "pyq": true
+              },
+              {
+                "id": "ga-powers-exponents-surds-40",
+                "title": "Powers, exponents, surds",
+                "pyq": true
+              },
+              {
+                "id": "ga-logarithms-41",
+                "title": "Logarithms",
+                "pyq": false
+              },
+              {
+                "id": "ga-permutations-and-combinations-42",
+                "title": "Permutations and combinations",
+                "pyq": true
+              },
+              {
+                "id": "ga-series-arithmetic-geometric-pattern-based-43",
+                "title": "Series: arithmetic , geometric, pattern-based",
+                "pyq": true
+              },
+              {
+                "id": "ga-linear-equations-and-inequalities-44",
+                "title": "Linear equations and inequalities",
+                "pyq": true
+              },
+              {
+                "id": "ga-modulus-and-functions-45",
+                "title": "Modulus and functions",
+                "pyq": true
+              },
+              {
+                "id": "ga-operator-substitution-46",
+                "title": "Operator substitution",
+                "pyq": true
+              }
+            ]
+          },
+          {
+            "id": "ga-word-problems-3",
+            "title": "Word problems",
+            "subtopics": [
+              {
+                "id": "ga-time-and-work-pipes-and-tanks-47",
+                "title": "Time and work, pipes and tanks",
+                "pyq": true
+              },
+              {
+                "id": "ga-time-speed-and-distance-48",
+                "title": "Time, speed and distance",
+                "pyq": false
+              },
+              {
+                "id": "ga-profit-loss-and-interest-49",
+                "title": "Profit, loss and interest",
+                "pyq": false
+              },
+              {
+                "id": "ga-tax-slabs-overhead-and-gst-50",
+                "title": "Tax slabs, overhead and GST",
+                "pyq": true
+              },
+              {
+                "id": "ga-ages-51",
+                "title": "Ages",
+                "pyq": true
+              },
+              {
+                "id": "ga-clocks-and-time-52",
+                "title": "Clocks and time",
+                "pyq": true
+              },
+              {
+                "id": "ga-mixtures-and-alligation-53",
+                "title": "Mixtures and alligation",
+                "pyq": false
+              }
+            ]
+          },
+          {
+            "id": "ga-mensuration-and-geometry-4",
+            "title": "Mensuration and geometry",
+            "subtopics": [
+              {
+                "id": "ga-lines-and-angles-54",
+                "title": "Lines and angles",
+                "pyq": false
+              },
+              {
+                "id": "ga-triangles-triangle-inequality-55",
+                "title": "Triangles, triangle inequality",
+                "pyq": true
+              },
+              {
+                "id": "ga-quadrilaterals-and-squares-56",
+                "title": "Quadrilaterals and squares",
+                "pyq": true
+              },
+              {
+                "id": "ga-circles-and-semicircles-57",
+                "title": "Circles and semicircles",
+                "pyq": true
+              },
+              {
+                "id": "ga-area-and-perimeter-58",
+                "title": "Area and perimeter",
+                "pyq": true
+              },
+              {
+                "id": "ga-surface-area-and-volume-59",
+                "title": "Surface area and volume",
+                "pyq": true
+              },
+              {
+                "id": "ga-basic-trigonometry-60",
+                "title": "Basic trigonometry",
+                "pyq": true
+              },
+              {
+                "id": "ga-fractals-and-iterative-curves-61",
+                "title": "Fractals and iterative curves",
+                "pyq": true
+              }
+            ]
+          },
+          {
+            "id": "ga-statistics-and-probability-5",
+            "title": "Statistics and probability",
+            "subtopics": [
+              {
+                "id": "ga-mean-median-mode-62",
+                "title": "Mean , median , mode",
+                "pyq": true
+              },
+              {
+                "id": "ga-standard-deviation-and-variance-63",
+                "title": "Standard deviation  and variance",
+                "pyq": true
+              },
+              {
+                "id": "ga-basic-probability-64",
+                "title": "Basic probability",
+                "pyq": true
+              },
+              {
+                "id": "ga-conditional-probability-65",
+                "title": "Conditional probability",
+                "pyq": false
+              },
+              {
+                "id": "ga-sets-and-venn-diagrams-66",
+                "title": "Sets and Venn diagrams",
+                "pyq": true
+              },
+              {
+                "id": "ga-pigeonhole-principle-67",
+                "title": "Pigeonhole principle",
+                "pyq": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ga-analytical-aptitude",
+        "title": "Analytical Aptitude",
+        "topics": [
+          {
+            "id": "ga-logic-1",
+            "title": "Logic",
+            "subtopics": [
+              {
+                "id": "ga-deduction-68",
+                "title": "Deduction",
+                "pyq": true
+              },
+              {
+                "id": "ga-induction-69",
+                "title": "Induction",
+                "pyq": false
+              },
+              {
+                "id": "ga-syllogisms-70",
+                "title": "Syllogisms",
+                "pyq": true
+              },
+              {
+                "id": "ga-statements-assumptions-conclusions-71",
+                "title": "Statements, assumptions, conclusions",
+                "pyq": true
+              }
+            ]
+          },
+          {
+            "id": "ga-numerical-relations-and-reasoning-3",
+            "title": "Numerical relations and reasoning",
+            "subtopics": [
+              {
+                "id": "ga-number-series-72",
+                "title": "Number series",
+                "pyq": true
+              },
+              {
+                "id": "ga-odd-number-out-73",
+                "title": "Odd number out",
+                "pyq": true
+              },
+              {
+                "id": "ga-coding-and-decoding-74",
+                "title": "Coding and decoding",
+                "pyq": true
+              },
+              {
+                "id": "ga-blood-relations-75",
+                "title": "Blood relations",
+                "pyq": true
+              },
+              {
+                "id": "ga-direction-sense-76",
+                "title": "Direction sense",
+                "pyq": true
+              },
+              {
+                "id": "ga-linear-and-circular-seating-77",
+                "title": "Linear and circular seating",
+                "pyq": true
+              },
+              {
+                "id": "ga-ranking-and-ordering-78",
+                "title": "Ranking and ordering",
+                "pyq": true
+              },
+              {
+                "id": "ga-scheduling-puzzles-79",
+                "title": "Scheduling puzzles",
+                "pyq": true
+              },
+              {
+                "id": "ga-matching-puzzles-80",
+                "title": "Matching puzzles",
+                "pyq": true
+              },
+              {
+                "id": "ga-input-output-machine-81",
+                "title": "Input-output machine",
+                "pyq": true
+              },
+              {
+                "id": "ga-game-and-score-puzzles-82",
+                "title": "Game and score puzzles",
+                "pyq": true
+              }
+            ]
+          },
+          {
+            "id": "ga-analytical-aptitude-other-topics",
+            "title": "Other topics",
+            "subtopics": [
+              {
+                "id": "ga-analogy-2-item",
+                "title": "Analogy",
+                "pyq": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ga-spatial-aptitude",
+        "title": "Spatial Aptitude",
+        "topics": [
+          {
+            "id": "ga-transformation-of-shapes-1",
+            "title": "Transformation of shapes",
+            "subtopics": [
+              {
+                "id": "ga-translation-83",
+                "title": "Translation",
+                "pyq": false
+              },
+              {
+                "id": "ga-rotation-84",
+                "title": "Rotation",
+                "pyq": true
+              },
+              {
+                "id": "ga-scaling-85",
+                "title": "Scaling",
+                "pyq": false
+              },
+              {
+                "id": "ga-mirroring-86",
+                "title": "Mirroring",
+                "pyq": true
+              }
+            ]
+          },
+          {
+            "id": "ga-spatial-aptitude-other-topics",
+            "title": "Other topics",
+            "subtopics": [
+              {
+                "id": "ga-assembling-jigsaw-pieces-into-a-square-2-item",
+                "title": "Assembling : jigsaw, pieces into a square",
+                "pyq": true
+              },
+              {
+                "id": "ga-grouping-3-item",
+                "title": "Grouping",
+                "pyq": false
+              },
+              {
+                "id": "ga-paper-folding-cube-nets-4-item",
+                "title": "Paper folding: cube nets",
+                "pyq": true
+              },
+              {
+                "id": "ga-paper-cutting-5-item",
+                "title": "Paper cutting",
+                "pyq": false
+              },
+              {
+                "id": "ga-patterns-in-2d-tiles-counting-figures-over-6-item",
+                "title": "Patterns in 2D: tiles , counting figures , overlapping shapes , grid puzzles",
+                "pyq": true
+              },
+              {
+                "id": "ga-patterns-in-3d-cubes-corner-colouring-view-7-item",
+                "title": "Patterns in 3D: cubes , corner colouring , views of solids",
+                "pyq": true
+              },
+              {
+                "id": "ga-paths-rooms-and-doors-8-item",
+                "title": "Paths: rooms and doors",
+                "pyq": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "xh0",
+    "title": "XH0 — Humanities & Social Sciences",
+    "groups": [
+      {
+        "id": "xh0",
+        "title": "XH0 Reasoning and Comprehension",
+        "topics": [
+          {
+            "id": "xh0-xh0-1-reading-comprehension",
+            "title": "XH0.1 Reading comprehension",
+            "subtopics": [
+              {
+                "id": "xh0-complex-short-passages-1",
+                "title": "Complex short passages",
+                "pyq": true
+              },
+              {
+                "id": "xh0-main-idea-and-supporting-details-2",
+                "title": "Main idea  and supporting details",
+                "pyq": true
+              },
+              {
+                "id": "xh0-inference-and-implication-3",
+                "title": "Inference and implication",
+                "pyq": true
+              },
+              {
+                "id": "xh0-tone-and-attitude-4",
+                "title": "Tone  and attitude",
+                "pyq": true
+              },
+              {
+                "id": "xh0-narrator-s-voice-5",
+                "title": "Narrator’s voice",
+                "pyq": true
+              },
+              {
+                "id": "xh0-author-s-purpose-6",
+                "title": "Author’s purpose",
+                "pyq": true
+              },
+              {
+                "id": "xh0-purpose-of-an-illustration-or-example-7",
+                "title": "Purpose of an illustration or example",
+                "pyq": true
+              },
+              {
+                "id": "xh0-vocabulary-in-context-8",
+                "title": "Vocabulary in context",
+                "pyq": true
+              },
+              {
+                "id": "xh0-which-follows-and-not-true-questions-9",
+                "title": "“Which follows” and “NOT true” questions",
+                "pyq": true
+              }
+            ]
+          },
+          {
+            "id": "xh0-xh0-2-expression",
+            "title": "XH0.2 Expression",
+            "subtopics": [
+              {
+                "id": "xh0-stylistic-aspects-diction-tone-sentence-st-10",
+                "title": "Stylistic aspects: diction, tone, sentence structure",
+                "pyq": false
+              },
+              {
+                "id": "xh0-rhetorical-aspects-devices-analogy-contras-11",
+                "title": "Rhetorical aspects: devices, analogy, contrast, emphasis",
+                "pyq": false
+              },
+              {
+                "id": "xh0-text-structure-12",
+                "title": "Text structure",
+                "pyq": false
+              },
+              {
+                "id": "xh0-sentence-correction-and-modification-13",
+                "title": "Sentence correction and modification",
+                "pyq": true
+              },
+              {
+                "id": "xh0-grammatically-incorrect-sentences-14",
+                "title": "Grammatically incorrect sentences",
+                "pyq": true
+              },
+              {
+                "id": "xh0-punctuation-and-capitalisation-15",
+                "title": "Punctuation and capitalisation",
+                "pyq": true
+              },
+              {
+                "id": "xh0-tense-combinations-16",
+                "title": "Tense combinations",
+                "pyq": true
+              },
+              {
+                "id": "xh0-prepositions-17",
+                "title": "Prepositions",
+                "pyq": true
+              },
+              {
+                "id": "xh0-passage-completion-18",
+                "title": "Passage completion",
+                "pyq": true
+              },
+              {
+                "id": "xh0-sentence-and-paragraph-rearrangement-19",
+                "title": "Sentence and paragraph rearrangement",
+                "pyq": true
+              },
+              {
+                "id": "xh0-synonyms-one-word-descriptions-odd-word-ou-20",
+                "title": "Synonyms , one-word descriptions , odd word out",
+                "pyq": true
+              },
+              {
+                "id": "xh0-word-relationships-21",
+                "title": "Word relationships",
+                "pyq": true
+              }
+            ]
+          },
+          {
+            "id": "xh0-xh0-3-analytical-reasoning",
+            "title": "XH0.3 Analytical reasoning",
+            "subtopics": [
+              {
+                "id": "xh0-relationships-in-statements-22",
+                "title": "Relationships in statements",
+                "pyq": true
+              },
+              {
+                "id": "xh0-drawing-conclusions-and-inferences-23",
+                "title": "Drawing conclusions and inferences",
+                "pyq": true
+              },
+              {
+                "id": "xh0-blood-relations-24",
+                "title": "Blood relations",
+                "pyq": true
+              },
+              {
+                "id": "xh0-coding-and-decoding-25",
+                "title": "Coding and decoding",
+                "pyq": true
+              },
+              {
+                "id": "xh0-number-series-and-odd-number-out-26",
+                "title": "Number series  and odd number out",
+                "pyq": true
+              },
+              {
+                "id": "xh0-seating-arrangements-27",
+                "title": "Seating arrangements",
+                "pyq": true
+              },
+              {
+                "id": "xh0-scheduling-and-ranking-puzzles-28",
+                "title": "Scheduling  and ranking  puzzles",
+                "pyq": true
+              },
+              {
+                "id": "xh0-matching-puzzles-29",
+                "title": "Matching puzzles",
+                "pyq": true
+              },
+              {
+                "id": "xh0-input-output-machine-30",
+                "title": "Input-output machine",
+                "pyq": true
+              },
+              {
+                "id": "xh0-game-and-score-puzzles-31",
+                "title": "Game and score puzzles",
+                "pyq": true
+              },
+              {
+                "id": "xh0-word-problems-and-counting-32",
+                "title": "Word problems and counting",
+                "pyq": true
+              },
+              {
+                "id": "xh0-algebraic-comparison-33",
+                "title": "Algebraic comparison",
+                "pyq": true
+              },
+              {
+                "id": "xh0-basic-geometry-34",
+                "title": "Basic geometry",
+                "pyq": true
+              }
+            ]
+          },
+          {
+            "id": "xh0-xh0-4-logical-reasoning",
+            "title": "XH0.4 Logical reasoning",
+            "subtopics": [
+              {
+                "id": "xh0-argument-structure-premises-and-conclusion-35",
+                "title": "Argument structure: premises and conclusion",
+                "pyq": false
+              },
+              {
+                "id": "xh0-main-and-supporting-arguments-36",
+                "title": "Main and supporting arguments",
+                "pyq": false
+              },
+              {
+                "id": "xh0-evaluating-an-argument-37",
+                "title": "Evaluating an argument",
+                "pyq": false
+              },
+              {
+                "id": "xh0-strengthening-and-weakening-an-argument-38",
+                "title": "Strengthening  and weakening  an argument",
+                "pyq": true
+              },
+              {
+                "id": "xh0-assumptions-39",
+                "title": "Assumptions",
+                "pyq": true
+              },
+              {
+                "id": "xh0-predicting-an-argument-40",
+                "title": "Predicting an argument",
+                "pyq": false
+              },
+              {
+                "id": "xh0-predicting-outcomes-possible-and-impossibl-41",
+                "title": "Predicting outcomes, possible and impossible cases",
+                "pyq": true
+              },
+              {
+                "id": "xh0-course-of-action-42",
+                "title": "Course of action",
+                "pyq": true
+              },
+              {
+                "id": "xh0-deductive-inductive-and-abductive-reasonin-43",
+                "title": "Deductive, inductive and abductive reasoning",
+                "pyq": false
+              },
+              {
+                "id": "xh0-logical-fallacies-44",
+                "title": "Logical fallacies",
+                "pyq": false
+              },
+              {
+                "id": "xh0-cause-and-effect-45",
+                "title": "Cause and effect",
+                "pyq": true
+              },
+              {
+                "id": "xh0-probability-puzzles-monty-hall-46",
+                "title": "Probability puzzles (Monty Hall)",
+                "pyq": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "xh5",
+    "title": "XH5 — Psychology",
+    "groups": [
+      {
+        "id": "xh5-1",
+        "title": "XH5.1 Research Methods and Statistics",
+        "topics": [
+          {
+            "id": "xh5-research-approaches-and-design-1",
+            "title": "Research approaches and design",
+            "subtopics": [
+              {
+                "id": "xh5-philosophical-worldviews-postpositivism-co-1",
+                "title": "Philosophical worldviews: postpositivism, constructivism, transformative, pragmatism",
+                "pyq": false
+              },
+              {
+                "id": "xh5-criteria-for-choosing-an-approach-research-2",
+                "title": "Criteria for choosing an approach: research problem, researcher’s experience, audience",
+                "pyq": false
+              },
+              {
+                "id": "xh5-designs-3",
+                "title": "Designs",
+                "pyq": false
+              },
+              {
+                "id": "xh5-quantitative-survey-experimental-4",
+                "title": "Quantitative: survey, experimental",
+                "pyq": false
+              },
+              {
+                "id": "xh5-qualitative-narrative-phenomenology-ground-5",
+                "title": "Qualitative: narrative , phenomenology , grounded theory , ethnography , case study",
+                "pyq": true
+              },
+              {
+                "id": "xh5-mixed-methods-convergent-explanatory-seque-6",
+                "title": "Mixed methods : convergent, explanatory sequential, exploratory sequential",
+                "pyq": true
+              },
+              {
+                "id": "xh5-time-designs-cross-sectional-longitudinal--7",
+                "title": "Time designs: cross-sectional , longitudinal , cross-sequential",
+                "pyq": true
+              },
+              {
+                "id": "xh5-basic-versus-applied-research-8",
+                "title": "Basic versus applied research",
+                "pyq": false
+              },
+              {
+                "id": "xh5-correlational-and-descriptive-research-9",
+                "title": "Correlational  and descriptive  research",
+                "pyq": true
+              }
+            ]
+          },
+          {
+            "id": "xh5-designing-research-2",
+            "title": "Designing research",
+            "subtopics": [
+              {
+                "id": "xh5-research-problem-10",
+                "title": "Research problem",
+                "pyq": false
+              },
+              {
+                "id": "xh5-review-of-literature-11",
+                "title": "Review of literature",
+                "pyq": false
+              },
+              {
+                "id": "xh5-purpose-statement-and-research-questions-12",
+                "title": "Purpose statement and research questions",
+                "pyq": false
+              },
+              {
+                "id": "xh5-variables-independent-dependent-mediating--13",
+                "title": "Variables : independent, dependent, mediating , moderating, control, confounding , extraneous; explanatory  and exogenous",
+                "pyq": true
+              },
+              {
+                "id": "xh5-operational-definitions-and-conceptualizat-14",
+                "title": "Operational definitions  and conceptualization",
+                "pyq": true
+              },
+              {
+                "id": "xh5-hypothesis-null-alternative-directional-no-15",
+                "title": "Hypothesis : null, alternative, directional, non-directional",
+                "pyq": true
+              },
+              {
+                "id": "xh5-sampling-16",
+                "title": "Sampling",
+                "pyq": false
+              },
+              {
+                "id": "xh5-population-sample-sampling-frame-17",
+                "title": "Population, sample, sampling frame",
+                "pyq": false
+              },
+              {
+                "id": "xh5-probability-simple-random-systematic-strat-18",
+                "title": "Probability: simple random , systematic , stratified , cluster , multistage",
+                "pyq": true
+              },
+              {
+                "id": "xh5-non-probability-convenience-purposive-quot-19",
+                "title": "Non-probability: convenience , purposive, quota, snowball, theoretical",
+                "pyq": true
+              },
+              {
+                "id": "xh5-sample-size-and-sampling-error-20",
+                "title": "Sample size and sampling error",
+                "pyq": false
+              }
+            ]
+          },
+          {
+            "id": "xh5-methods-of-data-collection-3",
+            "title": "Methods of data collection",
+            "subtopics": [
+              {
+                "id": "xh5-interview-structured-semi-structured-unstr-21",
+                "title": "Interview: structured, semi-structured, unstructured, in-depth",
+                "pyq": true
+              },
+              {
+                "id": "xh5-survey-and-self-completion-questionnaire-q-22",
+                "title": "Survey and self-completion questionnaire : question types, response formats",
+                "pyq": true
+              },
+              {
+                "id": "xh5-observation-participant-non-participant-st-23",
+                "title": "Observation : participant, non-participant, structured, naturalistic",
+                "pyq": true
+              },
+              {
+                "id": "xh5-experiment-laboratory-field-control-group--24",
+                "title": "Experiment : laboratory, field, control group, random assignment",
+                "pyq": true
+              },
+              {
+                "id": "xh5-quasi-experiment-25",
+                "title": "Quasi-experiment",
+                "pyq": false
+              },
+              {
+                "id": "xh5-field-studies-26",
+                "title": "Field studies",
+                "pyq": false
+              },
+              {
+                "id": "xh5-focus-group-discussion-27",
+                "title": "Focus group discussion",
+                "pyq": true
+              },
+              {
+                "id": "xh5-narratives-28",
+                "title": "Narratives",
+                "pyq": true
+              },
+              {
+                "id": "xh5-case-study-29",
+                "title": "Case study",
+                "pyq": true
+              },
+              {
+                "id": "xh5-ethnography-thick-description-geertz-30",
+                "title": "Ethnography : thick description  (Geertz)",
+                "pyq": true
+              },
+              {
+                "id": "xh5-content-and-thematic-analysis-31",
+                "title": "Content  and thematic analysis",
+                "pyq": true
+              },
+              {
+                "id": "xh5-archival-analysis-32",
+                "title": "Archival analysis",
+                "pyq": true
+              },
+              {
+                "id": "xh5-meta-analysis-33",
+                "title": "Meta-analysis",
+                "pyq": true
+              }
+            ]
+          },
+          {
+            "id": "xh5-quality-of-research-4",
+            "title": "Quality of research",
+            "subtopics": [
+              {
+                "id": "xh5-internal-and-external-validity-34",
+                "title": "Internal  and external validity",
+                "pyq": true
+              },
+              {
+                "id": "xh5-threats-history-maturation-testing-instrum-35",
+                "title": "Threats: history, maturation, testing, instrumentation, regression, selection, attrition",
+                "pyq": false
+              },
+              {
+                "id": "xh5-control-randomisation-matching-counterbala-36",
+                "title": "Control: randomisation, matching, counterbalancing",
+                "pyq": false
+              },
+              {
+                "id": "xh5-single-blind-and-double-blind-studies-37",
+                "title": "Single-blind and double-blind studies",
+                "pyq": true
+              },
+              {
+                "id": "xh5-placebo-effect-demand-characteristics-expe-38",
+                "title": "Placebo effect , demand characteristics, experimenter bias",
+                "pyq": true
+              },
+              {
+                "id": "xh5-replication-39",
+                "title": "Replication",
+                "pyq": true
+              },
+              {
+                "id": "xh5-trustworthiness-in-qualitative-research-cr-40",
+                "title": "Trustworthiness in qualitative research: credibility, transferability, dependability, confirmability",
+                "pyq": false
+              }
+            ]
+          },
+          {
+            "id": "xh5-ethics-5",
+            "title": "Ethics",
+            "subtopics": [
+              {
+                "id": "xh5-informed-consent-41",
+                "title": "Informed consent",
+                "pyq": true
+              },
+              {
+                "id": "xh5-confidentiality-and-anonymity-42",
+                "title": "Confidentiality  and anonymity",
+                "pyq": true
+              },
+              {
+                "id": "xh5-human-dignity-and-voluntary-participation-43",
+                "title": "Human dignity and voluntary participation",
+                "pyq": true
+              },
+              {
+                "id": "xh5-right-to-withdraw-44",
+                "title": "Right to withdraw",
+                "pyq": false
+              },
+              {
+                "id": "xh5-deception-and-debriefing-45",
+                "title": "Deception  and debriefing",
+                "pyq": true
+              },
+              {
+                "id": "xh5-protection-from-harm-46",
+                "title": "Protection from harm",
+                "pyq": false
+              },
+              {
+                "id": "xh5-apa-guidelines-47",
+                "title": "APA guidelines",
+                "pyq": true
+              },
+              {
+                "id": "xh5-reporting-fabrication-falsification-plagia-48",
+                "title": "Reporting: fabrication , falsification, plagiarism, salami slicing , authorship",
+                "pyq": true
+              }
+            ]
+          },
+          {
+            "id": "xh5-statistics-6",
+            "title": "Statistics",
+            "subtopics": [
+              {
+                "id": "xh5-scales-of-measurement-nominal-ordinal-inte-49",
+                "title": "Scales of measurement : nominal, ordinal, interval, ratio",
+                "pyq": true
+              },
+              {
+                "id": "xh5-frequency-distribution-and-graphs-50",
+                "title": "Frequency distribution  and graphs",
+                "pyq": true
+              },
+              {
+                "id": "xh5-central-tendency-mean-median-mode-51",
+                "title": "Central tendency : mean, median, mode",
+                "pyq": true
+              },
+              {
+                "id": "xh5-dispersion-range-quartile-deviation-averag-52",
+                "title": "Dispersion : range, quartile deviation, average deviation, variance, standard deviation",
+                "pyq": true
+              },
+              {
+                "id": "xh5-coefficient-of-variation-53",
+                "title": "Coefficient of variation",
+                "pyq": true
+              },
+              {
+                "id": "xh5-normal-probability-curve-properties-skewne-54",
+                "title": "Normal probability curve : properties, skewness , kurtosis, z-score , area under the curve , percentiles",
+                "pyq": true
+              },
+              {
+                "id": "xh5-sampling-distribution-standard-error-of-th-55",
+                "title": "Sampling distribution, standard error of the mean , central limit theorem",
+                "pyq": true
+              },
+              {
+                "id": "xh5-hypothesis-testing-significance-level-p-va-56",
+                "title": "Hypothesis testing : significance level, p value, confidence interval, one-tailed and two-tailed tests, degrees of freedom",
+                "pyq": true
+              },
+              {
+                "id": "xh5-type-i-and-type-ii-errors-57",
+                "title": "Type I and Type II errors",
+                "pyq": true
+              },
+              {
+                "id": "xh5-parametric-tests-z-t-one-sample-independen-58",
+                "title": "Parametric tests : z, t (one-sample, independent, paired), F, assumptions",
+                "pyq": true
+              },
+              {
+                "id": "xh5-non-parametric-tests-chi-square-sign-media-59",
+                "title": "Non-parametric tests : chi-square , sign, median, Wilcoxon, Mann-Whitney U, Kruskal-Wallis , Friedman",
+                "pyq": true
+              },
+              {
+                "id": "xh5-effect-size-cohen-s-d-eta-squared-partial--60",
+                "title": "Effect size : Cohen’s d, eta squared, partial eta squared",
+                "pyq": true
+              },
+              {
+                "id": "xh5-power-analysis-alpha-beta-power-sample-siz-61",
+                "title": "Power analysis: alpha, beta, power, sample size, effect size",
+                "pyq": false
+              },
+              {
+                "id": "xh5-bootstrapping-62",
+                "title": "Bootstrapping",
+                "pyq": true
+              }
+            ]
+          },
+          {
+            "id": "xh5-correlation-regression-and-factor-analysis-7",
+            "title": "Correlation, regression and factor analysis",
+            "subtopics": [
+              {
+                "id": "xh5-product-moment-correlation-63",
+                "title": "Product moment correlation",
+                "pyq": true
+              },
+              {
+                "id": "xh5-rank-order-correlation-spearman-s-rho-kend-64",
+                "title": "Rank order correlation: Spearman’s rho , Kendall’s tau",
+                "pyq": true
+              },
+              {
+                "id": "xh5-partial-semi-partial-and-multiple-correlat-65",
+                "title": "Partial , semi-partial and multiple correlation",
+                "pyq": true
+              },
+              {
+                "id": "xh5-biserial-point-biserial-tetrachoric-phi-co-66",
+                "title": "Biserial, point biserial, tetrachoric, phi coefficient",
+                "pyq": false
+              },
+              {
+                "id": "xh5-simple-linear-regression-slope-intercept-r-67",
+                "title": "Simple linear regression : slope, intercept, R squared, standard error of estimate",
+                "pyq": true
+              },
+              {
+                "id": "xh5-multiple-regression-beta-weights-methods-o-68",
+                "title": "Multiple regression : beta weights , methods of entry, multicollinearity, assumptions",
+                "pyq": true
+              },
+              {
+                "id": "xh5-factor-analysis-69",
+                "title": "Factor analysis",
+                "pyq": true
+              },
+              {
+                "id": "xh5-exploratory-and-confirmatory-70",
+                "title": "Exploratory  and confirmatory",
+                "pyq": true
+              },
+              {
+                "id": "xh5-assumptions-sample-size-kmo-bartlett-s-tes-71",
+                "title": "Assumptions: sample size, KMO, Bartlett’s test",
+                "pyq": false
+              },
+              {
+                "id": "xh5-extraction-principal-components-principal--72",
+                "title": "Extraction: principal components, principal axis, maximum likelihood",
+                "pyq": false
+              },
+              {
+                "id": "xh5-factor-retention-eigenvalues-scree-plot-73",
+                "title": "Factor retention: eigenvalues, scree plot",
+                "pyq": false
+              },
+              {
+                "id": "xh5-rotation-orthogonal-varimax-quartimax-equa-74",
+                "title": "Rotation: orthogonal (varimax, quartimax, equamax), oblique (oblimin, promax)",
+                "pyq": false
+              },
+              {
+                "id": "xh5-interpretation-factor-loadings-communality-75",
+                "title": "Interpretation: factor loadings , communality",
+                "pyq": true
+              }
+            ]
+          },
+          {
+            "id": "xh5-experimental-designs-8",
+            "title": "Experimental designs",
+            "subtopics": [
+              {
+                "id": "xh5-factorial-design-main-effects-interaction--76",
+                "title": "Factorial design : main effects , interaction effects",
+                "pyq": true
+              },
+              {
+                "id": "xh5-randomized-block-design-77",
+                "title": "Randomized block design",
+                "pyq": false
+              },
+              {
+                "id": "xh5-repeated-measures-design-order-and-carryov-78",
+                "title": "Repeated measures design: order and carryover effects",
+                "pyq": false
+              },
+              {
+                "id": "xh5-between-subjects-and-mixed-designs-79",
+                "title": "Between-subjects and mixed designs",
+                "pyq": false
+              },
+              {
+                "id": "xh5-latin-square-design-80",
+                "title": "Latin square design",
+                "pyq": false
+              },
+              {
+                "id": "xh5-single-subject-designs-ab-aba-abab-multipl-81",
+                "title": "Single-subject designs: AB, ABA, ABAB, multiple baseline, changing criterion",
+                "pyq": false
+              },
+              {
+                "id": "xh5-cohort-studies-prospective-retrospective-82",
+                "title": "Cohort studies: prospective, retrospective",
+                "pyq": false
+              },
+              {
+                "id": "xh5-anova-one-way-two-way-factorial-repeated-m-83",
+                "title": "ANOVA : one-way, two-way, factorial, repeated measures, mixed, F ratio table",
+                "pyq": true
+              },
+              {
+                "id": "xh5-post-hoc-tests-tukey-duncan-newman-keuls-s-84",
+                "title": "Post hoc tests : Tukey, Duncan, Newman-Keuls, Scheffé, Bonferroni",
+                "pyq": true
+              },
+              {
+                "id": "xh5-manova-85",
+                "title": "MANOVA",
+                "pyq": true
+              },
+              {
+                "id": "xh5-ancova-and-covariates-86",
+                "title": "ANCOVA and covariates",
+                "pyq": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "xh5-2",
+        "title": "XH5.2 Psychometrics",
+        "topics": [
+          {
+            "id": "xh5-psychometrics-topics",
+            "title": "Topics",
+            "subtopics": [
+              {
+                "id": "xh5-foundations-of-measurement-levels-of-measu-87",
+                "title": "Foundations of measurement: levels of measurement, true score theory",
+                "pyq": false
+              },
+              {
+                "id": "xh5-scales-likert-thurstone-guttman-semantic-d-88",
+                "title": "Scales: Likert, Thurstone, Guttman, semantic differential",
+                "pyq": false
+              },
+              {
+                "id": "xh5-test-construction-89",
+                "title": "Test construction",
+                "pyq": false
+              },
+              {
+                "id": "xh5-methods-rational-theoretical-empirical-fac-90",
+                "title": "Methods: rational-theoretical, empirical , factor analytic",
+                "pyq": true
+              },
+              {
+                "id": "xh5-planning-item-writing-item-formats-try-out-91",
+                "title": "Planning, item writing, item formats, try-out",
+                "pyq": false
+              },
+              {
+                "id": "xh5-reverse-coding-92",
+                "title": "Reverse coding",
+                "pyq": true
+              },
+              {
+                "id": "xh5-item-analysis-difficulty-index-discriminat-93",
+                "title": "Item analysis : difficulty index, discrimination index, distractor analysis, item-total correlation",
+                "pyq": true
+              },
+              {
+                "id": "xh5-item-response-theory-item-characteristic-c-94",
+                "title": "Item response theory : item characteristic curve, one, two and three parameter models",
+                "pyq": true
+              },
+              {
+                "id": "xh5-classical-test-theory-95",
+                "title": "Classical test theory",
+                "pyq": false
+              },
+              {
+                "id": "xh5-types-of-items-and-tests-96",
+                "title": "Types of items and tests",
+                "pyq": false
+              },
+              {
+                "id": "xh5-intelligence-test-items-97",
+                "title": "Intelligence test items",
+                "pyq": false
+              },
+              {
+                "id": "xh5-performance-tests-98",
+                "title": "Performance tests",
+                "pyq": false
+              },
+              {
+                "id": "xh5-ability-and-aptitude-tests-99",
+                "title": "Ability and aptitude tests",
+                "pyq": true
+              },
+              {
+                "id": "xh5-achievement-tests-100",
+                "title": "Achievement tests",
+                "pyq": true
+              },
+              {
+                "id": "xh5-personality-questionnaires-101",
+                "title": "Personality questionnaires",
+                "pyq": false
+              },
+              {
+                "id": "xh5-standardization-and-administration-102",
+                "title": "Standardization and administration",
+                "pyq": false
+              },
+              {
+                "id": "xh5-reliability-103",
+                "title": "Reliability",
+                "pyq": true
+              },
+              {
+                "id": "xh5-test-retest-104",
+                "title": "Test-retest",
+                "pyq": true
+              },
+              {
+                "id": "xh5-alternate-or-parallel-forms-105",
+                "title": "Alternate or parallel forms",
+                "pyq": true
+              },
+              {
+                "id": "xh5-split-half-spearman-brown-106",
+                "title": "Split-half , Spearman-Brown",
+                "pyq": true
+              },
+              {
+                "id": "xh5-internal-consistency-cronbach-s-alpha-kr-2-107",
+                "title": "Internal consistency : Cronbach’s alpha, KR-20",
+                "pyq": true
+              },
+              {
+                "id": "xh5-inter-rater-108",
+                "title": "Inter-rater",
+                "pyq": true
+              },
+              {
+                "id": "xh5-sources-of-error-time-sampling-content-sam-109",
+                "title": "Sources of error : time sampling, content sampling, carryover, reactivity",
+                "pyq": true
+              },
+              {
+                "id": "xh5-standard-error-of-measurement-110",
+                "title": "Standard error of measurement",
+                "pyq": false
+              },
+              {
+                "id": "xh5-validity-111",
+                "title": "Validity",
+                "pyq": true
+              },
+              {
+                "id": "xh5-face-and-content-112",
+                "title": "Face and content",
+                "pyq": true
+              },
+              {
+                "id": "xh5-criterion-concurrent-predictive-113",
+                "title": "Criterion: concurrent , predictive",
+                "pyq": true
+              },
+              {
+                "id": "xh5-construct-convergent-discriminant-multitra-114",
+                "title": "Construct : convergent , discriminant , multitrait-multimethod, factorial",
+                "pyq": true
+              },
+              {
+                "id": "xh5-incremental-validity-115",
+                "title": "Incremental validity",
+                "pyq": false
+              },
+              {
+                "id": "xh5-relationship-between-reliability-and-valid-116",
+                "title": "Relationship between reliability and validity",
+                "pyq": true
+              },
+              {
+                "id": "xh5-norms-age-grade-percentile-standard-score-117",
+                "title": "Norms: age, grade, percentile, standard score",
+                "pyq": false
+              },
+              {
+                "id": "xh5-standard-scores-z-t-stanine-sten-deviation-118",
+                "title": "Standard scores: z , T, stanine , sten, deviation IQ",
+                "pyq": true
+              },
+              {
+                "id": "xh5-response-biases-social-desirability-acquie-119",
+                "title": "Response biases : social desirability, acquiescence, faking, random responding",
+                "pyq": true
+              },
+              {
+                "id": "xh5-test-fairness-bias-and-culture-fair-tests--120",
+                "title": "Test fairness, bias and culture-fair tests  (Raven’s Progressive Matrices )",
+                "pyq": true
+              },
+              {
+                "id": "xh5-tests-to-know-121",
+                "title": "Tests to know",
+                "pyq": false
+              },
+              {
+                "id": "xh5-intelligence-stanford-binet-wechsler-raven-122",
+                "title": "Intelligence: Stanford-Binet, Wechsler , Raven’s",
+                "pyq": true
+              },
+              {
+                "id": "xh5-aptitude-dat-gatb-123",
+                "title": "Aptitude: DAT, GATB",
+                "pyq": false
+              },
+              {
+                "id": "xh5-personality-mmpi-16-pf-neo-pi-epq-cpi-124",
+                "title": "Personality: MMPI , 16 PF , NEO-PI, EPQ, CPI",
+                "pyq": true
+              },
+              {
+                "id": "xh5-projective-rorschach-tat-word-association--125",
+                "title": "Projective: Rorschach , TAT , Word Association , sentence completion, Draw-a-Person",
+                "pyq": true
+              },
+              {
+                "id": "xh5-applications-126",
+                "title": "Applications",
+                "pyq": false
+              },
+              {
+                "id": "xh5-education-127",
+                "title": "Education",
+                "pyq": false
+              },
+              {
+                "id": "xh5-counselling-and-guidance-128",
+                "title": "Counselling and guidance",
+                "pyq": false
+              },
+              {
+                "id": "xh5-clinical-129",
+                "title": "Clinical",
+                "pyq": false
+              },
+              {
+                "id": "xh5-organizational-130",
+                "title": "Organizational",
+                "pyq": false
+              },
+              {
+                "id": "xh5-developmental-131",
+                "title": "Developmental",
+                "pyq": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "xh5-3",
+        "title": "XH5.3 Biological and Evolutionary Basis of Behaviour",
+        "topics": [
+          {
+            "id": "xh5-biological-and-evolutionary-basis-of-behav-topics",
+            "title": "Topics",
+            "subtopics": [
+              {
+                "id": "xh5-heredity-and-evolution-132",
+                "title": "Heredity and evolution",
+                "pyq": false
+              },
+              {
+                "id": "xh5-heredity-and-behaviour-heritability-133",
+                "title": "Heredity and behaviour, heritability",
+                "pyq": false
+              },
+              {
+                "id": "xh5-evolution-and-natural-selection-134",
+                "title": "Evolution and natural selection",
+                "pyq": false
+              },
+              {
+                "id": "xh5-darwinian-fitness-adaptation-135",
+                "title": "Darwinian fitness , adaptation",
+                "pyq": true
+              },
+              {
+                "id": "xh5-evolutionary-psychology-and-evoked-culture-136",
+                "title": "Evolutionary psychology and evoked culture",
+                "pyq": true
+              },
+              {
+                "id": "xh5-genetics-137",
+                "title": "Genetics",
+                "pyq": false
+              },
+              {
+                "id": "xh5-genes-dna-chromosomes-genotype-and-phenoty-138",
+                "title": "Genes, DNA, chromosomes, genotype and phenotype",
+                "pyq": false
+              },
+              {
+                "id": "xh5-chromosomal-anomalies-down-turner-klinefel-139",
+                "title": "Chromosomal anomalies: Down, Turner, Klinefelter, XYY, fragile X",
+                "pyq": false
+              },
+              {
+                "id": "xh5-single-gene-disorders-pku-huntington-s-140",
+                "title": "Single-gene disorders: PKU, Huntington’s",
+                "pyq": false
+              },
+              {
+                "id": "xh5-nature-nurture-controversy-141",
+                "title": "Nature-nurture controversy",
+                "pyq": true
+              },
+              {
+                "id": "xh5-family-twin-adoption-and-selective-breedin-142",
+                "title": "Family , twin , adoption  and selective breeding  studies",
+                "pyq": true
+              },
+              {
+                "id": "xh5-nervous-system-143",
+                "title": "Nervous system",
+                "pyq": true
+              },
+              {
+                "id": "xh5-central-brain-and-spinal-cord-144",
+                "title": "Central: brain and spinal cord",
+                "pyq": true
+              },
+              {
+                "id": "xh5-peripheral-somatic-and-autonomic-145",
+                "title": "Peripheral : somatic  and autonomic",
+                "pyq": true
+              },
+              {
+                "id": "xh5-sympathetic-and-parasympathetic-146",
+                "title": "Sympathetic  and parasympathetic",
+                "pyq": true
+              },
+              {
+                "id": "xh5-afferent-and-efferent-pathways-reflex-arc-147",
+                "title": "Afferent  and efferent  pathways, reflex arc",
+                "pyq": true
+              },
+              {
+                "id": "xh5-brain-structures-and-functions-148",
+                "title": "Brain structures and functions",
+                "pyq": false
+              },
+              {
+                "id": "xh5-forebrain-midbrain-hindbrain-149",
+                "title": "Forebrain, midbrain, hindbrain",
+                "pyq": false
+              },
+              {
+                "id": "xh5-medulla-pons-cerebellum-tectum-tegmentum-150",
+                "title": "Medulla , pons, cerebellum , tectum , tegmentum",
+                "pyq": true
+              },
+              {
+                "id": "xh5-thalamus-hypothalamus-basal-ganglia-reticu-151",
+                "title": "Thalamus , hypothalamus , basal ganglia, reticular activating system",
+                "pyq": true
+              },
+              {
+                "id": "xh5-limbic-system-amygdala-hippocampus-cingula-152",
+                "title": "Limbic system: amygdala , hippocampus , cingulate gyrus",
+                "pyq": true
+              },
+              {
+                "id": "xh5-cerebral-cortex-frontal-parietal-temporal--153",
+                "title": "Cerebral cortex: frontal, parietal, temporal, occipital lobes",
+                "pyq": false
+              },
+              {
+                "id": "xh5-association-areas-broca-s-and-wernicke-s-a-154",
+                "title": "Association areas , Broca’s  and Wernicke’s  areas",
+                "pyq": true
+              },
+              {
+                "id": "xh5-grey-matter-white-matter-fissures-155",
+                "title": "Grey matter, white matter, fissures",
+                "pyq": true
+              },
+              {
+                "id": "xh5-neurons-156",
+                "title": "Neurons",
+                "pyq": false
+              },
+              {
+                "id": "xh5-structure-soma-dendrites-axon-myelin-sheat-157",
+                "title": "Structure: soma, dendrites, axon, myelin sheath , synaptic terminals",
+                "pyq": true
+              },
+              {
+                "id": "xh5-types-sensory-motor-interneuron-glial-cell-158",
+                "title": "Types: sensory, motor , interneuron; glial cells",
+                "pyq": true
+              },
+              {
+                "id": "xh5-neural-impulse-resting-potential-action-po-159",
+                "title": "Neural impulse : resting potential, action potential, all-or-none law, refractory period, saltatory conduction",
+                "pyq": true
+              },
+              {
+                "id": "xh5-synaptic-transmission-excitatory-and-inhib-160",
+                "title": "Synaptic transmission: excitatory and inhibitory potentials, reuptake, agonists and antagonists",
+                "pyq": false
+              },
+              {
+                "id": "xh5-neurotransmitters-acetylcholine-dopamine-s-161",
+                "title": "Neurotransmitters : acetylcholine, dopamine, serotonin, norepinephrine, GABA, glutamate, endorphins , substance P",
+                "pyq": true
+              },
+              {
+                "id": "xh5-hemispheric-lateralization-split-brain-stu-162",
+                "title": "Hemispheric lateralization: split-brain studies, handedness",
+                "pyq": false
+              },
+              {
+                "id": "xh5-endocrine-system-163",
+                "title": "Endocrine system",
+                "pyq": false
+              },
+              {
+                "id": "xh5-glands-pituitary-pineal-thyroid-parathyroi-164",
+                "title": "Glands: pituitary, pineal, thyroid, parathyroid, adrenal, pancreas , thymus, gonads",
+                "pyq": true
+              },
+              {
+                "id": "xh5-hormones-growth-thyroxine-cortisol-adrenal-165",
+                "title": "Hormones: growth, thyroxine, cortisol, adrenaline, melatonin, oxytocin, sex hormones",
+                "pyq": false
+              },
+              {
+                "id": "xh5-hormonal-regulation-of-behaviour-hpa-axis-166",
+                "title": "Hormonal regulation of behaviour, HPA axis",
+                "pyq": false
+              },
+              {
+                "id": "xh5-biological-basis-of-motivation-167",
+                "title": "Biological basis of motivation",
+                "pyq": false
+              },
+              {
+                "id": "xh5-hunger-lateral-and-ventromedial-hypothalam-168",
+                "title": "Hunger : lateral and ventromedial hypothalamus , leptin, insulin, ghrelin, melanocortin",
+                "pyq": true
+              },
+              {
+                "id": "xh5-thirst-osmotic-and-volumetric-169",
+                "title": "Thirst: osmotic and volumetric",
+                "pyq": false
+              },
+              {
+                "id": "xh5-sleep-stages-rem-and-nrem-circadian-rhythm-170",
+                "title": "Sleep: stages, REM and NREM, circadian rhythm, theories of sleep and dreaming",
+                "pyq": false
+              },
+              {
+                "id": "xh5-sex-hormones-hypothalamus-171",
+                "title": "Sex: hormones, hypothalamus",
+                "pyq": false
+              },
+              {
+                "id": "xh5-biological-basis-of-emotion-limbic-system-172",
+                "title": "Biological basis of emotion: limbic system",
+                "pyq": false
+              },
+              {
+                "id": "xh5-biological-basis-of-memory-hippocampus-lon-173",
+                "title": "Biological basis of memory: hippocampus, long-term potentiation",
+                "pyq": false
+              },
+              {
+                "id": "xh5-muscular-and-glandular-systems-skeletal-sm-174",
+                "title": "Muscular and glandular systems: skeletal, smooth, cardiac muscles; exocrine and endocrine glands",
+                "pyq": false
+              },
+              {
+                "id": "xh5-methods-of-physiological-psychology-175",
+                "title": "Methods of physiological psychology",
+                "pyq": false
+              },
+              {
+                "id": "xh5-invasive-anatomical-methods-staining-degen-176",
+                "title": "Invasive: anatomical methods, staining, degeneration techniques, lesion and ablation, chemical methods, electrical stimulation, microelectrode recording",
+                "pyq": true
+              },
+              {
+                "id": "xh5-non-invasive-eeg-wave-types-frequency-rang-177",
+                "title": "Non-invasive: EEG  (wave types, frequency range ), ERP, CT, PET , MRI, fMRI , MEG, TMS",
+                "pyq": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "xh5-4",
+        "title": "XH5.4 Perception, Learning, Memory and Forgetting",
+        "topics": [
+          {
+            "id": "xh5-sensation-1",
+            "title": "Sensation",
+            "subtopics": [
+              {
+                "id": "xh5-thresholds-absolute-difference-178",
+                "title": "Thresholds: absolute, difference",
+                "pyq": false
+              },
+              {
+                "id": "xh5-weber-s-fechner-s-and-stevens-laws-179",
+                "title": "Weber’s , Fechner’s  and Stevens’  laws",
+                "pyq": true
+              },
+              {
+                "id": "xh5-signal-detection-theory-180",
+                "title": "Signal detection theory",
+                "pyq": true
+              },
+              {
+                "id": "xh5-sensory-adaptation-181",
+                "title": "Sensory adaptation",
+                "pyq": false
+              },
+              {
+                "id": "xh5-transduction-182",
+                "title": "Transduction",
+                "pyq": true
+              },
+              {
+                "id": "xh5-vision-structure-of-the-eye-rods-and-cones-183",
+                "title": "Vision: structure of the eye, rods and cones , blind spot , visual pathway, dark adaptation, trichromatic and opponent-process theories, colour blindness",
+                "pyq": true
+              },
+              {
+                "id": "xh5-hearing-structure-of-the-ear-hair-cells-pi-184",
+                "title": "Hearing: structure of the ear, hair cells , pitch , loudness, timbre, place, frequency and volley theories",
+                "pyq": true
+              },
+              {
+                "id": "xh5-touch-and-pain-skin-receptors-gate-control-185",
+                "title": "Touch and pain: skin receptors, gate control theory",
+                "pyq": true
+              },
+              {
+                "id": "xh5-smell-and-taste-receptors-basic-tastes-186",
+                "title": "Smell and taste: receptors, basic tastes",
+                "pyq": false
+              },
+              {
+                "id": "xh5-kinesthesis-187",
+                "title": "Kinesthesis",
+                "pyq": false
+              },
+              {
+                "id": "xh5-vestibular-sense-188",
+                "title": "Vestibular sense",
+                "pyq": false
+              }
+            ]
+          },
+          {
+            "id": "xh5-perception-2",
+            "title": "Perception",
+            "subtopics": [
+              {
+                "id": "xh5-attention-selective-divided-sustained-filt-189",
+                "title": "Attention: selective, divided, sustained; filter theories; endogenous and exogenous",
+                "pyq": true
+              },
+              {
+                "id": "xh5-gestalt-principles-figure-ground-proximity-190",
+                "title": "Gestalt principles: figure-ground, proximity, similarity, closure, continuity, common fate",
+                "pyq": false
+              },
+              {
+                "id": "xh5-contours-camouflage-reversible-figures-191",
+                "title": "Contours, camouflage, reversible figures",
+                "pyq": true
+              },
+              {
+                "id": "xh5-perceptual-constancies-size-shape-brightne-192",
+                "title": "Perceptual constancies : size, shape, brightness, colour",
+                "pyq": true
+              },
+              {
+                "id": "xh5-depth-monocular-cues-linear-and-aerial-per-193",
+                "title": "Depth: monocular cues (linear  and aerial perspective , motion parallax , texture gradient , interposition), binocular cues (convergence , retinal disparity)",
+                "pyq": true
+              },
+              {
+                "id": "xh5-motion-perception-194",
+                "title": "Motion perception",
+                "pyq": false
+              },
+              {
+                "id": "xh5-illusions-geometric-apparent-motion-195",
+                "title": "Illusions : geometric, apparent motion",
+                "pyq": true
+              },
+              {
+                "id": "xh5-top-down-and-bottom-up-processing-perceptu-196",
+                "title": "Top-down and bottom-up processing, perceptual set",
+                "pyq": false
+              }
+            ]
+          },
+          {
+            "id": "xh5-learning-3",
+            "title": "Learning",
+            "subtopics": [
+              {
+                "id": "xh5-classical-conditioning-ucs-ucr-cs-cr-types-197",
+                "title": "Classical conditioning : UCS, UCR, CS, CR, types of conditioning, acquisition curve , extinction , spontaneous recovery , generalization , discrimination, higher-order conditioning, theoretical explanations",
+                "pyq": true
+              },
+              {
+                "id": "xh5-operant-conditioning-reinforcement-and-pun-198",
+                "title": "Operant conditioning : reinforcement and punishment (positive, negative) , primary and secondary reinforcers, shaping, chaining",
+                "pyq": true
+              },
+              {
+                "id": "xh5-schedules-fixed-ratio-variable-ratio-fixed-199",
+                "title": "Schedules : fixed ratio, variable ratio, fixed interval, variable interval",
+                "pyq": true
+              },
+              {
+                "id": "xh5-instrumental-and-trial-and-error-learning--200",
+                "title": "Instrumental and trial-and-error learning (Thorndike) , law of effect",
+                "pyq": true
+              },
+              {
+                "id": "xh5-social-learning-theory-observational-learn-201",
+                "title": "Social learning theory : observational learning  (attention, retention, reproduction, motivation), modelling",
+                "pyq": true
+              },
+              {
+                "id": "xh5-cognitive-learning-insight-k-hler-latent-l-202",
+                "title": "Cognitive learning: insight (Köhler) , latent learning (Tolman), cognitive maps, cognitive imitation",
+                "pyq": true
+              },
+              {
+                "id": "xh5-transfer-of-learning-learned-helplessness-203",
+                "title": "Transfer of learning, learned helplessness",
+                "pyq": false
+              }
+            ]
+          },
+          {
+            "id": "xh5-memory-4",
+            "title": "Memory",
+            "subtopics": [
+              {
+                "id": "xh5-encoding-storage-retrieval-204",
+                "title": "Encoding , storage , retrieval",
+                "pyq": true
+              },
+              {
+                "id": "xh5-atkinson-shiffrin-model-levels-of-processi-205",
+                "title": "Atkinson-Shiffrin model, levels of processing, Baddeley’s working memory",
+                "pyq": false
+              },
+              {
+                "id": "xh5-sensory-memory-iconic-echoic-206",
+                "title": "Sensory memory : iconic, echoic",
+                "pyq": true
+              },
+              {
+                "id": "xh5-short-term-memory-capacity-chunking-rehear-207",
+                "title": "Short-term memory : capacity, chunking, rehearsal",
+                "pyq": true
+              },
+              {
+                "id": "xh5-long-term-memory-explicit-episodic-semanti-208",
+                "title": "Long-term memory: explicit (episodic, semantic ), implicit (procedural, priming)",
+                "pyq": true
+              },
+              {
+                "id": "xh5-consolidation-209",
+                "title": "Consolidation",
+                "pyq": true
+              },
+              {
+                "id": "xh5-retrieval-recall-recognition-relearning-cu-210",
+                "title": "Retrieval: recall, recognition, relearning, cues, context and state dependence, tip-of-the-tongue , serial position effect (primacy, recency )",
+                "pyq": true
+              },
+              {
+                "id": "xh5-reconstructive-memory-constructive-process-211",
+                "title": "Reconstructive memory : constructive processing , schemas (Bartlett), inferences , misinformation effect",
+                "pyq": true
+              },
+              {
+                "id": "xh5-organisation-and-mnemonics-212",
+                "title": "Organisation  and mnemonics",
+                "pyq": true
+              }
+            ]
+          },
+          {
+            "id": "xh5-forgetting-5",
+            "title": "Forgetting",
+            "subtopics": [
+              {
+                "id": "xh5-ebbinghaus-forgetting-curve-213",
+                "title": "Ebbinghaus forgetting curve",
+                "pyq": false
+              },
+              {
+                "id": "xh5-encoding-failure-214",
+                "title": "Encoding failure",
+                "pyq": false
+              },
+              {
+                "id": "xh5-interference-proactive-retroactive-215",
+                "title": "Interference : proactive, retroactive",
+                "pyq": true
+              },
+              {
+                "id": "xh5-trace-decay-216",
+                "title": "Trace decay",
+                "pyq": false
+              },
+              {
+                "id": "xh5-retrieval-failure-217",
+                "title": "Retrieval failure",
+                "pyq": false
+              },
+              {
+                "id": "xh5-motivated-forgetting-and-repression-218",
+                "title": "Motivated forgetting and repression",
+                "pyq": false
+              },
+              {
+                "id": "xh5-seven-sins-of-memory-transience-absentmind-219",
+                "title": "Seven sins of memory: transience , absentmindedness , blocking, misattribution , suggestibility, bias, persistence",
+                "pyq": true
+              },
+              {
+                "id": "xh5-amnesia-retrograde-anterograde-infantile-p-220",
+                "title": "Amnesia : retrograde, anterograde, infantile, posthypnotic",
+                "pyq": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "xh5-5",
+        "title": "XH5.5 Cognition",
+        "topics": [
+          {
+            "id": "xh5-cognition-topics",
+            "title": "Topics",
+            "subtopics": [
+              {
+                "id": "xh5-thinking-221",
+                "title": "Thinking",
+                "pyq": false
+              },
+              {
+                "id": "xh5-concepts-formal-natural-prototypes-exempla-222",
+                "title": "Concepts: formal, natural, prototypes, exemplars",
+                "pyq": false
+              },
+              {
+                "id": "xh5-propositions-223",
+                "title": "Propositions",
+                "pyq": false
+              },
+              {
+                "id": "xh5-imagery-mental-rotation-dual-coding-propos-224",
+                "title": "Imagery: mental rotation , dual coding , propositional hypothesis",
+                "pyq": true
+              },
+              {
+                "id": "xh5-reasoning-deductive-inductive-225",
+                "title": "Reasoning: deductive, inductive",
+                "pyq": false
+              },
+              {
+                "id": "xh5-creative-and-critical-thinking-226",
+                "title": "Creative and critical thinking",
+                "pyq": false
+              },
+              {
+                "id": "xh5-paradigms-information-processing-approach--227",
+                "title": "Paradigms: information processing approach, ecological approach (Gibson), connectionism",
+                "pyq": false
+              },
+              {
+                "id": "xh5-problem-solving-228",
+                "title": "Problem solving",
+                "pyq": false
+              },
+              {
+                "id": "xh5-methods-trial-and-error-algorithms-heurist-229",
+                "title": "Methods: trial and error, algorithms, heuristics, insight",
+                "pyq": false
+              },
+              {
+                "id": "xh5-strategies-means-end-analysis-subgoals-wor-230",
+                "title": "Strategies: means-end analysis, subgoals, working backward, analogy",
+                "pyq": false
+              },
+              {
+                "id": "xh5-obstacles-mental-set-functional-fixedness--231",
+                "title": "Obstacles: mental set, functional fixedness, confirmation bias",
+                "pyq": true
+              },
+              {
+                "id": "xh5-metacognition-planning-monitoring-evaluati-232",
+                "title": "Metacognition: planning, monitoring, evaluating",
+                "pyq": false
+              },
+              {
+                "id": "xh5-decision-making-233",
+                "title": "Decision-making",
+                "pyq": false
+              },
+              {
+                "id": "xh5-choosing-among-alternatives-elimination-by-234",
+                "title": "Choosing among alternatives: elimination by aspects, additive models",
+                "pyq": false
+              },
+              {
+                "id": "xh5-heuristics-and-biases-representativeness-a-235",
+                "title": "Heuristics and biases : representativeness, availability, anchoring",
+                "pyq": true
+              },
+              {
+                "id": "xh5-framing-decision-frames-tversky-and-kahnem-236",
+                "title": "Framing, decision frames (Tversky and Kahneman) , prospect theory",
+                "pyq": true
+              },
+              {
+                "id": "xh5-bounded-rationality-economic-rationality-s-237",
+                "title": "Bounded rationality , economic rationality , social model",
+                "pyq": true
+              },
+              {
+                "id": "xh5-language-238",
+                "title": "Language",
+                "pyq": false
+              },
+              {
+                "id": "xh5-phoneme-morpheme-syntax-semantics-pragmati-239",
+                "title": "Phoneme , morpheme , syntax , semantics , pragmatics",
+                "pyq": true
+              },
+              {
+                "id": "xh5-language-acquisition-skinner-chomsky-240",
+                "title": "Language acquisition: Skinner, Chomsky",
+                "pyq": false
+              },
+              {
+                "id": "xh5-language-and-thought-whorf-hypothesis-241",
+                "title": "Language and thought: Whorf hypothesis",
+                "pyq": false
+              },
+              {
+                "id": "xh5-intelligence-theories-242",
+                "title": "Intelligence theories",
+                "pyq": false
+              },
+              {
+                "id": "xh5-spearman-two-factor-243",
+                "title": "Spearman: two-factor",
+                "pyq": true
+              },
+              {
+                "id": "xh5-thurstone-primary-mental-abilities-244",
+                "title": "Thurstone: primary mental abilities",
+                "pyq": true
+              },
+              {
+                "id": "xh5-jensen-level-i-and-level-ii-245",
+                "title": "Jensen: Level I and Level II",
+                "pyq": true
+              },
+              {
+                "id": "xh5-cattell-fluid-and-crystallised-246",
+                "title": "Cattell: fluid and crystallised",
+                "pyq": false
+              },
+              {
+                "id": "xh5-gardner-multiple-intelligences-247",
+                "title": "Gardner: multiple intelligences",
+                "pyq": true
+              },
+              {
+                "id": "xh5-sternberg-triarchic-analytical-creative-pr-248",
+                "title": "Sternberg: triarchic (analytical, creative, practical)",
+                "pyq": true
+              },
+              {
+                "id": "xh5-guilford-structure-of-intellect-249",
+                "title": "Guilford: structure of intellect",
+                "pyq": true
+              },
+              {
+                "id": "xh5-vernon-carroll-chc-pass-250",
+                "title": "Vernon, Carroll, CHC, PASS",
+                "pyq": false
+              },
+              {
+                "id": "xh5-emotional-intelligence-mayer-and-salovey-g-251",
+                "title": "Emotional intelligence : Mayer and Salovey, Goleman, Bar-On",
+                "pyq": true
+              },
+              {
+                "id": "xh5-measuring-intelligence-mental-age-ratio-iq-252",
+                "title": "Measuring intelligence: mental age, ratio IQ, deviation IQ, Binet, Wechsler",
+                "pyq": false
+              },
+              {
+                "id": "xh5-individual-differences-giftedness-intellec-253",
+                "title": "Individual differences: giftedness, intellectual disability, Flynn effect, IQ distribution",
+                "pyq": true
+              },
+              {
+                "id": "xh5-heredity-and-environment-in-intelligence-254",
+                "title": "Heredity and environment in intelligence",
+                "pyq": false
+              },
+              {
+                "id": "xh5-intelligence-aptitude-and-creativity-255",
+                "title": "Intelligence, aptitude and creativity",
+                "pyq": false
+              },
+              {
+                "id": "xh5-creativity-convergent-and-divergent-thinki-256",
+                "title": "Creativity : convergent and divergent thinking, stages (Wallas), Sternberg and Lubart’s investment theory",
+                "pyq": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "xh5-6",
+        "title": "XH5.6 Personality",
+        "topics": [
+          {
+            "id": "xh5-personality-topics",
+            "title": "Topics",
+            "subtopics": [
+              {
+                "id": "xh5-psychoanalytic-257",
+                "title": "Psychoanalytic",
+                "pyq": true
+              },
+              {
+                "id": "xh5-freud-id-ego-superego-topographical-model--258",
+                "title": "Freud: id, ego, superego; topographical model ; psychosexual stages; defence mechanisms  (repression, projection, rationalization, reaction formation, sublimation, regression, displacement, denial)",
+                "pyq": true
+              },
+              {
+                "id": "xh5-jung-collective-unconscious-archetypes-ani-259",
+                "title": "Jung: collective unconscious, archetypes  (anima, animus, self), introversion and extraversion",
+                "pyq": true
+              },
+              {
+                "id": "xh5-adler-inferiority-style-of-life-birth-orde-260",
+                "title": "Adler: inferiority, style of life, birth order, compensation",
+                "pyq": true
+              },
+              {
+                "id": "xh5-neo-freudians-horney-erikson-fromm-sulliva-261",
+                "title": "Neo-Freudians: Horney, Erikson, Fromm, Sullivan",
+                "pyq": false
+              },
+              {
+                "id": "xh5-behaviourist-skinner-dollard-and-miller-262",
+                "title": "Behaviourist: Skinner, Dollard and Miller",
+                "pyq": false
+              },
+              {
+                "id": "xh5-social-and-cognitive-263",
+                "title": "Social and cognitive",
+                "pyq": false
+              },
+              {
+                "id": "xh5-bandura-self-efficacy-reciprocal-determini-264",
+                "title": "Bandura: self-efficacy , reciprocal determinism",
+                "pyq": true
+              },
+              {
+                "id": "xh5-rotter-locus-of-control-265",
+                "title": "Rotter: locus of control",
+                "pyq": true
+              },
+              {
+                "id": "xh5-mischel-person-variables-situationism-266",
+                "title": "Mischel: person variables, situationism",
+                "pyq": false
+              },
+              {
+                "id": "xh5-kelly-personal-constructs-267",
+                "title": "Kelly: personal constructs",
+                "pyq": false
+              },
+              {
+                "id": "xh5-humanistic-268",
+                "title": "Humanistic",
+                "pyq": false
+              },
+              {
+                "id": "xh5-rogers-phenomenal-field-real-and-ideal-sel-269",
+                "title": "Rogers: phenomenal field, real and ideal self, conditional and unconditional positive regard",
+                "pyq": true
+              },
+              {
+                "id": "xh5-maslow-self-actualization-270",
+                "title": "Maslow: self-actualization",
+                "pyq": true
+              },
+              {
+                "id": "xh5-phenomenological-frame-of-reference-271",
+                "title": "Phenomenological frame of reference",
+                "pyq": true
+              },
+              {
+                "id": "xh5-trait-272",
+                "title": "Trait",
+                "pyq": false
+              },
+              {
+                "id": "xh5-allport-cardinal-central-secondary-traits--273",
+                "title": "Allport: cardinal, central, secondary traits; becoming",
+                "pyq": true
+              },
+              {
+                "id": "xh5-cattell-source-and-surface-traits-16-pf-274",
+                "title": "Cattell: source and surface traits, 16 PF",
+                "pyq": false
+              },
+              {
+                "id": "xh5-eysenck-pen-model-275",
+                "title": "Eysenck: PEN model",
+                "pyq": false
+              },
+              {
+                "id": "xh5-big-five-276",
+                "title": "Big Five",
+                "pyq": true
+              },
+              {
+                "id": "xh5-type-hippocrates-sheldon-kretschmer-type-a-277",
+                "title": "Type: Hippocrates, Sheldon, Kretschmer, Type A  and Type B, Myers-Briggs",
+                "pyq": true
+              },
+              {
+                "id": "xh5-biology-of-personality-temperament-genetic-278",
+                "title": "Biology of personality: temperament, genetics, Eysenck’s arousal theory, Gray’s BIS and BAS",
+                "pyq": false
+              },
+              {
+                "id": "xh5-assessment-279",
+                "title": "Assessment",
+                "pyq": false
+              },
+              {
+                "id": "xh5-self-report-inventories-280",
+                "title": "Self-report inventories",
+                "pyq": true
+              },
+              {
+                "id": "xh5-projective-techniques-281",
+                "title": "Projective techniques",
+                "pyq": true
+              },
+              {
+                "id": "xh5-interview-observation-rating-scales-282",
+                "title": "Interview, observation, rating scales",
+                "pyq": false
+              },
+              {
+                "id": "xh5-perspectives-first-second-and-third-force--283",
+                "title": "Perspectives: first, second and third force ; behaviourism, psychodynamic, humanistic, cognitive",
+                "pyq": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "xh5-7",
+        "title": "XH5.7 Motivation, Emotion, Stress and Coping",
+        "topics": [
+          {
+            "id": "xh5-motivation-emotion-stress-and-coping-topics",
+            "title": "Topics",
+            "subtopics": [
+              {
+                "id": "xh5-motivation-284",
+                "title": "Motivation",
+                "pyq": false
+              },
+              {
+                "id": "xh5-instinct-approach-285",
+                "title": "Instinct approach",
+                "pyq": true
+              },
+              {
+                "id": "xh5-drive-reduction-homeostasis-286",
+                "title": "Drive reduction , homeostasis",
+                "pyq": true
+              },
+              {
+                "id": "xh5-arousal-yerkes-dodson-law-sensation-seekin-287",
+                "title": "Arousal : Yerkes-Dodson law , sensation seeking",
+                "pyq": true
+              },
+              {
+                "id": "xh5-incentive-288",
+                "title": "Incentive",
+                "pyq": true
+              },
+              {
+                "id": "xh5-humanistic-maslow-s-hierarchy-deficiency-n-289",
+                "title": "Humanistic: Maslow’s hierarchy, deficiency needs and metaneeds",
+                "pyq": true
+              },
+              {
+                "id": "xh5-achievement-motivation-n-ach-mcclelland-at-290",
+                "title": "Achievement motivation: n-Ach  (McClelland), Atkinson",
+                "pyq": true
+              },
+              {
+                "id": "xh5-intrinsic-and-extrinsic-self-determination-291",
+                "title": "Intrinsic  and extrinsic; self-determination theory ; overjustification",
+                "pyq": true
+              },
+              {
+                "id": "xh5-expectancy-and-goal-setting-theories-292",
+                "title": "Expectancy  and goal-setting  theories",
+                "pyq": true
+              },
+              {
+                "id": "xh5-aggression-instinct-frustration-aggression-293",
+                "title": "Aggression: instinct, frustration-aggression , social learning",
+                "pyq": true
+              },
+              {
+                "id": "xh5-curiosity-and-exploration-294",
+                "title": "Curiosity and exploration",
+                "pyq": false
+              },
+              {
+                "id": "xh5-conflicts-approach-approach-avoidance-avoi-295",
+                "title": "Conflicts : approach-approach, avoidance-avoidance, approach-avoidance, multiple approach-avoidance",
+                "pyq": true
+              },
+              {
+                "id": "xh5-emotion-296",
+                "title": "Emotion",
+                "pyq": false
+              },
+              {
+                "id": "xh5-nature-and-components-physiological-cognit-297",
+                "title": "Nature and components: physiological, cognitive, behavioural",
+                "pyq": false
+              },
+              {
+                "id": "xh5-basic-emotions-facial-expression-ekman-298",
+                "title": "Basic emotions, facial expression (Ekman)",
+                "pyq": true
+              },
+              {
+                "id": "xh5-james-lange-cannon-bard-schachter-singer-l-299",
+                "title": "James-Lange , Cannon-Bard , Schachter-Singer , Lazarus appraisal",
+                "pyq": true
+              },
+              {
+                "id": "xh5-facial-feedback-opponent-process-ledoux-pl-300",
+                "title": "Facial feedback, opponent-process, LeDoux, Plutchik",
+                "pyq": false
+              },
+              {
+                "id": "xh5-titchener-and-rom-harr-social-construction-301",
+                "title": "Titchener  and Rom Harré (social constructionism)",
+                "pyq": true
+              },
+              {
+                "id": "xh5-stress-302",
+                "title": "Stress",
+                "pyq": false
+              },
+              {
+                "id": "xh5-definition-stimulus-response-and-transacti-303",
+                "title": "Definition: stimulus, response and transactional views",
+                "pyq": false
+              },
+              {
+                "id": "xh5-stressors-catastrophes-traumatic-events-ma-304",
+                "title": "Stressors: catastrophes, traumatic events , major life events , chronic stressors , daily hassles",
+                "pyq": true
+              },
+              {
+                "id": "xh5-frustration-conflict-pressure-305",
+                "title": "Frustration, conflict, pressure",
+                "pyq": false
+              },
+              {
+                "id": "xh5-cognitive-factors-primary-and-secondary-ap-306",
+                "title": "Cognitive factors: primary and secondary appraisal",
+                "pyq": true
+              },
+              {
+                "id": "xh5-general-adaptation-syndrome-alarm-resistan-307",
+                "title": "General adaptation syndrome: alarm, resistance, exhaustion",
+                "pyq": false
+              },
+              {
+                "id": "xh5-allostatic-load-308",
+                "title": "Allostatic load",
+                "pyq": true
+              },
+              {
+                "id": "xh5-effects-physical-psychological-immune-syst-309",
+                "title": "Effects: physical, psychological, immune system , burnout, loneliness",
+                "pyq": true
+              },
+              {
+                "id": "xh5-moderators-hardiness-optimism-social-suppo-310",
+                "title": "Moderators: hardiness, optimism, social support, Type A",
+                "pyq": false
+              },
+              {
+                "id": "xh5-coping-311",
+                "title": "Coping",
+                "pyq": false
+              },
+              {
+                "id": "xh5-problem-focused-312",
+                "title": "Problem-focused",
+                "pyq": true
+              },
+              {
+                "id": "xh5-emotion-focused-313",
+                "title": "Emotion-focused",
+                "pyq": true
+              },
+              {
+                "id": "xh5-stress-management-relaxation-biofeedback-m-314",
+                "title": "Stress management: relaxation, biofeedback, meditation",
+                "pyq": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "xh5-8",
+        "title": "XH5.8 Social Psychology",
+        "topics": [
+          {
+            "id": "xh5-social-psychology-topics",
+            "title": "Topics",
+            "subtopics": [
+              {
+                "id": "xh5-social-perception-315",
+                "title": "Social perception",
+                "pyq": false
+              },
+              {
+                "id": "xh5-attribution-heider-correspondent-inference-316",
+                "title": "Attribution : Heider, correspondent inference, Kelley’s covariation, Weiner",
+                "pyq": true
+              },
+              {
+                "id": "xh5-biases-fundamental-attribution-error-actor-317",
+                "title": "Biases: fundamental attribution error , actor-observer , self-serving , self-effacing , confirmation",
+                "pyq": true
+              },
+              {
+                "id": "xh5-self-perception-theory-bem-318",
+                "title": "Self-perception theory (Bem)",
+                "pyq": true
+              },
+              {
+                "id": "xh5-barnum-effect-reference-group-effect-319",
+                "title": "Barnum effect , reference group effect",
+                "pyq": true
+              },
+              {
+                "id": "xh5-impression-formation-asch-primacy-and-rece-320",
+                "title": "Impression formation: Asch, primacy and recency, halo effect",
+                "pyq": false
+              },
+              {
+                "id": "xh5-social-categorization-stereotypes-schemas-321",
+                "title": "Social categorization, stereotypes, schemas",
+                "pyq": true
+              },
+              {
+                "id": "xh5-implicit-personality-theory-322",
+                "title": "Implicit personality theory",
+                "pyq": false
+              },
+              {
+                "id": "xh5-social-cognition-323",
+                "title": "Social cognition",
+                "pyq": true
+              },
+              {
+                "id": "xh5-social-influence-324",
+                "title": "Social influence",
+                "pyq": false
+              },
+              {
+                "id": "xh5-conformity-sherif-asch-group-size-unanimit-325",
+                "title": "Conformity : Sherif, Asch, group size, unanimity, status; normative and informational influence",
+                "pyq": true
+              },
+              {
+                "id": "xh5-compliance-foot-in-the-door-door-in-the-fa-326",
+                "title": "Compliance: foot-in-the-door, door-in-the-face, low-ball, Cialdini’s principles",
+                "pyq": false
+              },
+              {
+                "id": "xh5-obedience-milgram-327",
+                "title": "Obedience: Milgram",
+                "pyq": false
+              },
+              {
+                "id": "xh5-majority-and-minority-influence-moscovici-328",
+                "title": "Majority and minority influence (Moscovici)",
+                "pyq": true
+              },
+              {
+                "id": "xh5-attitudes-beliefs-and-values-329",
+                "title": "Attitudes, beliefs and values",
+                "pyq": false
+              },
+              {
+                "id": "xh5-components-and-functions-of-attitudes-330",
+                "title": "Components and functions of attitudes",
+                "pyq": false
+              },
+              {
+                "id": "xh5-formation-conditioning-observation-direct--331",
+                "title": "Formation: conditioning, observation, direct experience",
+                "pyq": false
+              },
+              {
+                "id": "xh5-change-and-persuasion-yale-approach-elabor-332",
+                "title": "Change and persuasion: Yale approach, elaboration likelihood model , heuristic-systematic model",
+                "pyq": true
+              },
+              {
+                "id": "xh5-cognitive-dissonance-insufficient-justific-333",
+                "title": "Cognitive dissonance : insufficient justification, internal and external justification",
+                "pyq": true
+              },
+              {
+                "id": "xh5-reactance-334",
+                "title": "Reactance",
+                "pyq": true
+              },
+              {
+                "id": "xh5-belief-systems-and-value-patterns-rokeach--335",
+                "title": "Belief systems and value patterns: Rokeach, Schwartz",
+                "pyq": false
+              },
+              {
+                "id": "xh5-attitude-behaviour-link-planned-behaviour-336",
+                "title": "Attitude-behaviour link, planned behaviour",
+                "pyq": false
+              },
+              {
+                "id": "xh5-prejudice-and-discrimination-337",
+                "title": "Prejudice and discrimination",
+                "pyq": true
+              },
+              {
+                "id": "xh5-in-groups-and-out-groups-338",
+                "title": "In-groups and out-groups",
+                "pyq": true
+              },
+              {
+                "id": "xh5-social-identity-theory-realistic-conflict--339",
+                "title": "Social identity theory, realistic conflict theory, scapegoating",
+                "pyq": false
+              },
+              {
+                "id": "xh5-contact-hypothesis-allport-340",
+                "title": "Contact hypothesis (Allport)",
+                "pyq": true
+              },
+              {
+                "id": "xh5-aggression-biological-social-and-situation-341",
+                "title": "Aggression: biological, social and situational factors",
+                "pyq": false
+              },
+              {
+                "id": "xh5-power-bases-of-social-power-342",
+                "title": "Power: bases of social power",
+                "pyq": false
+              },
+              {
+                "id": "xh5-prosocial-behaviour-altruism-bystander-eff-343",
+                "title": "Prosocial behaviour: altruism, bystander effect , Latané and Darley’s steps, empathy-altruism",
+                "pyq": true
+              },
+              {
+                "id": "xh5-group-dynamics-344",
+                "title": "Group dynamics",
+                "pyq": false
+              },
+              {
+                "id": "xh5-group-formation-tuckman-roles-norms-cohesi-345",
+                "title": "Group formation (Tuckman), roles, norms , cohesiveness",
+                "pyq": true
+              },
+              {
+                "id": "xh5-social-facilitation-social-loafing-deindiv-346",
+                "title": "Social facilitation, social loafing , deindividuation",
+                "pyq": true
+              },
+              {
+                "id": "xh5-groupthink-group-polarization-347",
+                "title": "Groupthink , group polarization",
+                "pyq": true
+              },
+              {
+                "id": "xh5-intergroup-relations-and-conflict-theories-348",
+                "title": "Intergroup relations and conflict: theories, resolution, superordinate goals",
+                "pyq": false
+              },
+              {
+                "id": "xh5-culture-self-construal-individualism-and-c-349",
+                "title": "Culture: self-construal , individualism and collectivism, cultural congruence",
+                "pyq": true
+              },
+              {
+                "id": "xh5-research-dilemma-internal-versus-external--350",
+                "title": "Research dilemma: internal versus external validity",
+                "pyq": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "xh5-9",
+        "title": "XH5.9 Development Across the Life Span",
+        "topics": [
+          {
+            "id": "xh5-development-across-the-life-span-topics",
+            "title": "Topics",
+            "subtopics": [
+              {
+                "id": "xh5-basics-351",
+                "title": "Basics",
+                "pyq": false
+              },
+              {
+                "id": "xh5-nature-versus-nurture-352",
+                "title": "Nature versus nurture",
+                "pyq": true
+              },
+              {
+                "id": "xh5-chromosomes-genes-dna-353",
+                "title": "Chromosomes, genes, DNA",
+                "pyq": false
+              },
+              {
+                "id": "xh5-principles-cephalocaudal-proximodistal-354",
+                "title": "Principles: cephalocaudal, proximodistal",
+                "pyq": true
+              },
+              {
+                "id": "xh5-research-designs-cross-sectional-longitudi-355",
+                "title": "Research designs: cross-sectional, longitudinal, cross-sequential",
+                "pyq": true
+              },
+              {
+                "id": "xh5-critical-and-sensitive-periods-imprinting-356",
+                "title": "Critical and sensitive periods, imprinting",
+                "pyq": true
+              },
+              {
+                "id": "xh5-prenatal-development-germinal-embryonic-fe-357",
+                "title": "Prenatal development: germinal, embryonic, fetal stages; teratogens",
+                "pyq": false
+              },
+              {
+                "id": "xh5-infancy-reflexes-motor-milestones-percepti-358",
+                "title": "Infancy: reflexes, motor milestones, perception, object permanence, attachment , temperament",
+                "pyq": true
+              },
+              {
+                "id": "xh5-childhood-motor-growth-cognition-language--359",
+                "title": "Childhood: motor growth, cognition, language, play, self-concept, parenting styles  (authoritative, authoritarian, permissive indulgent, neglectful)",
+                "pyq": true
+              },
+              {
+                "id": "xh5-adolescence-puberty-formal-operations-iden-360",
+                "title": "Adolescence: puberty, formal operations , identity, peers",
+                "pyq": true
+              },
+              {
+                "id": "xh5-adulthood-early-middle-late-intimacy-gener-361",
+                "title": "Adulthood: early, middle, late; intimacy, generativity, integrity",
+                "pyq": false
+              },
+              {
+                "id": "xh5-cognitive-development-362",
+                "title": "Cognitive development",
+                "pyq": false
+              },
+              {
+                "id": "xh5-piaget-schemas-assimilation-accommodation--363",
+                "title": "Piaget : schemas, assimilation, accommodation; sensorimotor, preoperational (centration, irreversibility), concrete operational (conservation), formal operational",
+                "pyq": true
+              },
+              {
+                "id": "xh5-vygotsky-zone-of-proximal-development-scaf-364",
+                "title": "Vygotsky : zone of proximal development, scaffolding, culture, private speech",
+                "pyq": true
+              },
+              {
+                "id": "xh5-karmiloff-smith-365",
+                "title": "Karmiloff-Smith",
+                "pyq": true
+              },
+              {
+                "id": "xh5-information-processing-view-366",
+                "title": "Information processing view",
+                "pyq": false
+              },
+              {
+                "id": "xh5-theory-of-mind-false-belief-367",
+                "title": "Theory of mind : false belief",
+                "pyq": true
+              },
+              {
+                "id": "xh5-language-development-cooing-babbling-one-w-368",
+                "title": "Language development : cooing, babbling, one-word, two-word, telegraphic speech",
+                "pyq": true
+              },
+              {
+                "id": "xh5-psychosocial-development-369",
+                "title": "Psychosocial development",
+                "pyq": false
+              },
+              {
+                "id": "xh5-erikson-s-eight-stages-370",
+                "title": "Erikson’s eight stages",
+                "pyq": true
+              },
+              {
+                "id": "xh5-marcia-s-identity-statuses-diffusion-forec-371",
+                "title": "Marcia’s identity statuses : diffusion, foreclosure, moratorium, achievement",
+                "pyq": true
+              },
+              {
+                "id": "xh5-attachment-bowlby-ainsworth-secure-avoidan-372",
+                "title": "Attachment: Bowlby, Ainsworth; secure, avoidant, resistant, disorganized",
+                "pyq": true
+              },
+              {
+                "id": "xh5-harlow-bronfenbrenner-373",
+                "title": "Harlow, Bronfenbrenner",
+                "pyq": false
+              },
+              {
+                "id": "xh5-moral-development-kohlberg-preconventional-374",
+                "title": "Moral development : Kohlberg (preconventional, conventional, postconventional), Piaget, Gilligan",
+                "pyq": true
+              },
+              {
+                "id": "xh5-aging-375",
+                "title": "Aging",
+                "pyq": false
+              },
+              {
+                "id": "xh5-cellular-clock-wear-and-tear-free-radical--376",
+                "title": "Cellular clock, wear-and-tear, free radical, mitochondrial theories",
+                "pyq": true
+              },
+              {
+                "id": "xh5-disengagement-activity-and-continuity-theo-377",
+                "title": "Disengagement , activity  and continuity theories",
+                "pyq": true
+              },
+              {
+                "id": "xh5-selective-optimisation-with-compensation-378",
+                "title": "Selective optimisation with compensation",
+                "pyq": false
+              },
+              {
+                "id": "xh5-cognitive-changes-dementia-death-and-dying-379",
+                "title": "Cognitive changes, dementia, death and dying (Kübler-Ross)",
+                "pyq": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "xh5-10",
+        "title": "XH5.10 Clinical Psychology and Organizational Behaviour",
+        "topics": [
+          {
+            "id": "xh5-clinical-psychology-1",
+            "title": "Clinical psychology",
+            "subtopics": [
+              {
+                "id": "xh5-conceptions-of-mental-disorder-biological--380",
+                "title": "Conceptions of mental disorder: biological, psychodynamic, behavioural, cognitive, humanistic, sociocultural, diathesis-stress, biopsychosocial",
+                "pyq": false
+              },
+              {
+                "id": "xh5-assessment-and-diagnosis-interview-mental--381",
+                "title": "Assessment and diagnosis: interview, mental status exam, tests, observation",
+                "pyq": false
+              },
+              {
+                "id": "xh5-classification-dsm-icd-382",
+                "title": "Classification: DSM , ICD",
+                "pyq": true
+              },
+              {
+                "id": "xh5-disorders-383",
+                "title": "Disorders",
+                "pyq": false
+              },
+              {
+                "id": "xh5-anxiety-generalized-panic-phobia-social-an-384",
+                "title": "Anxiety: generalized, panic, phobia , social anxiety",
+                "pyq": true
+              },
+              {
+                "id": "xh5-obsessive-compulsive-385",
+                "title": "Obsessive-compulsive",
+                "pyq": true
+              },
+              {
+                "id": "xh5-trauma-ptsd-386",
+                "title": "Trauma: PTSD",
+                "pyq": true
+              },
+              {
+                "id": "xh5-mood-depressive-bipolar-387",
+                "title": "Mood: depressive, bipolar",
+                "pyq": false
+              },
+              {
+                "id": "xh5-schizophrenia-positive-and-negative-sympto-388",
+                "title": "Schizophrenia : positive and negative symptoms, delusions (reference, grandeur, control), hallucinations",
+                "pyq": true
+              },
+              {
+                "id": "xh5-somatic-symptom-and-dissociative-disorders-389",
+                "title": "Somatic symptom and dissociative disorders",
+                "pyq": false
+              },
+              {
+                "id": "xh5-personality-disorders-clusters-a-b-c-390",
+                "title": "Personality disorders: clusters A, B, C",
+                "pyq": false
+              },
+              {
+                "id": "xh5-neurodevelopmental-adhd-autism-learning-di-391",
+                "title": "Neurodevelopmental: ADHD , autism, learning disorders  (dyslexia, dysgraphia, dyscalculia)",
+                "pyq": true
+              },
+              {
+                "id": "xh5-eating-sleep-wake-enuresis-hypersomnia-cir-392",
+                "title": "Eating, sleep-wake  (enuresis, hypersomnia, circadian, apnea), substance use",
+                "pyq": true
+              },
+              {
+                "id": "xh5-neurocognitive-disorders-aphasia-393",
+                "title": "Neurocognitive disorders, aphasia",
+                "pyq": true
+              },
+              {
+                "id": "xh5-gender-dysphoria-394",
+                "title": "Gender dysphoria",
+                "pyq": true
+              },
+              {
+                "id": "xh5-genetic-research-on-psychopathology-395",
+                "title": "Genetic research on psychopathology",
+                "pyq": true
+              },
+              {
+                "id": "xh5-psychotherapies-396",
+                "title": "Psychotherapies",
+                "pyq": false
+              },
+              {
+                "id": "xh5-psychodynamic-free-association-dream-analy-397",
+                "title": "Psychodynamic: free association, dream analysis, resistance, transference and countertransference",
+                "pyq": true
+              },
+              {
+                "id": "xh5-phenomenological-and-experiential-client-c-398",
+                "title": "Phenomenological and experiential: client-centred, Gestalt, existential",
+                "pyq": true
+              },
+              {
+                "id": "xh5-behaviour-therapy-systematic-desensitizati-399",
+                "title": "Behaviour therapy : systematic desensitization, flooding, aversion, counterconditioning, token economy, time out, extinction, modelling",
+                "pyq": true
+              },
+              {
+                "id": "xh5-cognitive-therapy-beck-errors-such-as-arbi-400",
+                "title": "Cognitive therapy: Beck; errors such as arbitrary inference, dichotomous thinking, magnification and minimization",
+                "pyq": true
+              },
+              {
+                "id": "xh5-cbt-401",
+                "title": "CBT",
+                "pyq": true
+              },
+              {
+                "id": "xh5-rebt-ellis-abc-model-402",
+                "title": "REBT: Ellis, ABC model",
+                "pyq": false
+              },
+              {
+                "id": "xh5-meditation-and-mindfulness-403",
+                "title": "Meditation and mindfulness",
+                "pyq": false
+              },
+              {
+                "id": "xh5-biological-drugs-ect-tms-psychosurgery-404",
+                "title": "Biological: drugs, ECT, TMS, psychosurgery",
+                "pyq": false
+              },
+              {
+                "id": "xh5-group-and-family-therapy-405",
+                "title": "Group and family therapy",
+                "pyq": false
+              },
+              {
+                "id": "xh5-psychiatric-movements-pinel-freud-communit-406",
+                "title": "Psychiatric movements : Pinel, Freud, community mental health",
+                "pyq": true
+              }
+            ]
+          },
+          {
+            "id": "xh5-organizational-behaviour-2",
+            "title": "Organizational behaviour",
+            "subtopics": [
+              {
+                "id": "xh5-meaning-and-levels-individual-group-organi-407",
+                "title": "Meaning and levels: individual, group, organization",
+                "pyq": false
+              },
+              {
+                "id": "xh5-diversity-demographic-and-cultural-hofsted-408",
+                "title": "Diversity: demographic and cultural, Hofstede’s dimensions",
+                "pyq": false
+              },
+              {
+                "id": "xh5-organizational-culture-schein-s-levels-typ-409",
+                "title": "Organizational culture: Schein’s levels, types, socialisation",
+                "pyq": false
+              },
+              {
+                "id": "xh5-decision-making-rational-bounded-rationali-410",
+                "title": "Decision-making: rational, bounded rationality, intuitive, group techniques",
+                "pyq": false
+              },
+              {
+                "id": "xh5-power-and-politics-french-and-raven-s-base-411",
+                "title": "Power and politics: French and Raven’s bases, political behaviour, impression management",
+                "pyq": false
+              },
+              {
+                "id": "xh5-leadership-theories-412",
+                "title": "Leadership theories",
+                "pyq": false
+              },
+              {
+                "id": "xh5-trait-and-behavioural-ohio-michigan-manage-413",
+                "title": "Trait and behavioural (Ohio, Michigan, Managerial Grid)",
+                "pyq": false
+              },
+              {
+                "id": "xh5-fiedler-s-contingency-414",
+                "title": "Fiedler’s contingency",
+                "pyq": true
+              },
+              {
+                "id": "xh5-path-goal-415",
+                "title": "Path-Goal",
+                "pyq": true
+              },
+              {
+                "id": "xh5-situational-hersey-blanchard-lmx-vroom-yet-416",
+                "title": "Situational (Hersey-Blanchard), LMX, Vroom-Yetton",
+                "pyq": false
+              },
+              {
+                "id": "xh5-transformational-transactional-charismatic-417",
+                "title": "Transformational , transactional, charismatic, servant, authentic",
+                "pyq": true
+              },
+              {
+                "id": "xh5-leadership-styles-and-effectiveness-autocr-418",
+                "title": "Leadership styles and effectiveness: autocratic, democratic, laissez-faire",
+                "pyq": false
+              },
+              {
+                "id": "xh5-work-motivation-two-factor-erg-expectancy--419",
+                "title": "Work motivation: two-factor , ERG , expectancy , equity , goal setting , job characteristics",
+                "pyq": true
+              },
+              {
+                "id": "xh5-work-attitudes-job-satisfaction-commitment-420",
+                "title": "Work attitudes: job satisfaction, commitment , engagement",
+                "pyq": true
+              },
+              {
+                "id": "xh5-organizational-justice-distributive-proced-421",
+                "title": "Organizational justice : distributive, procedural, interactional, informational",
+                "pyq": true
+              },
+              {
+                "id": "xh5-positive-organizational-behaviour-hope-eff-422",
+                "title": "Positive organizational behaviour: hope, efficacy, resilience, optimism, organizational citizenship",
+                "pyq": false
+              },
+              {
+                "id": "xh5-performance-management-appraisal-methods-r-423",
+                "title": "Performance management: appraisal methods, reward and punishment, reinforcement",
+                "pyq": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "xh5-11",
+        "title": "XH5.11 Applications of Psychology",
+        "topics": [
+          {
+            "id": "xh5-applications-of-psychology-topics",
+            "title": "Topics",
+            "subtopics": [
+              {
+                "id": "xh5-motivation-theories-in-school-424",
+                "title": "Motivation theories in school",
+                "pyq": false
+              },
+              {
+                "id": "xh5-learning-theories-in-school-reinforcement--425",
+                "title": "Learning theories in school: reinforcement, modelling, scaffolding",
+                "pyq": false
+              },
+              {
+                "id": "xh5-factors-in-educational-achievement-intelli-426",
+                "title": "Factors in educational achievement: intelligence, motivation, self-efficacy, study habits, home, school, peers, teacher expectations",
+                "pyq": false
+              },
+              {
+                "id": "xh5-counselling-and-guidance-in-schools-educat-427",
+                "title": "Counselling and guidance in schools: educational, vocational, personal",
+                "pyq": false
+              },
+              {
+                "id": "xh5-motivation-learning-emotion-and-perception-428",
+                "title": "Motivation, learning, emotion and perception in group dynamics",
+                "pyq": false
+              },
+              {
+                "id": "xh5-the-same-theories-in-organizational-settin-429",
+                "title": "The same theories in organizational settings: training, performance, emotional labour",
+                "pyq": false
+              },
+              {
+                "id": "xh5-environmental-psychology-430",
+                "title": "Environmental psychology",
+                "pyq": false
+              },
+              {
+                "id": "xh5-personal-space-hall-s-interpersonal-zones--431",
+                "title": "Personal space : Hall’s interpersonal zones, invasion, cultural variation",
+                "pyq": true
+              },
+              {
+                "id": "xh5-crowding-and-density-432",
+                "title": "Crowding  and density",
+                "pyq": true
+              },
+              {
+                "id": "xh5-territoriality-primary-secondary-public-433",
+                "title": "Territoriality: primary, secondary, public",
+                "pyq": false
+              },
+              {
+                "id": "xh5-mental-health-and-wellbeing-interventions-434",
+                "title": "Mental health and wellbeing interventions",
+                "pyq": false
+              },
+              {
+                "id": "xh5-prevention-primary-secondary-tertiary-435",
+                "title": "Prevention: primary, secondary, tertiary",
+                "pyq": false
+              },
+              {
+                "id": "xh5-community-mental-health-436",
+                "title": "Community mental health",
+                "pyq": true
+              },
+              {
+                "id": "xh5-student-mental-health-strategies-437",
+                "title": "Student mental health strategies",
+                "pyq": true
+              },
+              {
+                "id": "xh5-positive-psychology-perma-subjective-and-p-438",
+                "title": "Positive psychology, PERMA, subjective and psychological wellbeing",
+                "pyq": false
+              },
+              {
+                "id": "xh5-stress-management-and-life-skills-439",
+                "title": "Stress management and life skills",
+                "pyq": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+];
+
   const QUOTES = [
     { text: "All we have to decide is what to do with the time that is given us.", source: "J.R.R. Tolkien, The Fellowship of the Ring" },
     { text: "It is our choices that show what we truly are, far more than our abilities.", source: "J.K. Rowling, Harry Potter and the Chamber of Secrets" },
