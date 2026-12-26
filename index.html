@@ -6524,37 +6524,7 @@ $("#bulkMoveButton").addEventListener("click", () => {
 });
 
 $("#bulkDuplicateButton").addEventListener("click", () => {
-  const from = $("#bulkDuplicateFrom").value;
-  const to = $("#bulkDuplicateTo").value;
-
-  if (!bulkValidDate(from) || !bulkValidDate(to))
-    return alert("Choose valid dates no later than June 30, 2027.");
-
-  if (from === to)
-    return alert("Choose two different dates.");
-
-  const originals = state.tasks.filter(t =>
-    t.date === from && !t.deleted
-  );
-
-  if (!originals.length)
-    return alert("There are no tasks to duplicate on that date.");
-
-  if (!confirm(`Copy ${originals.length} task(s) from ${from} to ${to}?`))
-    return;
-
-  const timestamp = new Date().toISOString();
-
-  const copies = originals.map(task => ({
-    ...task,
-    id: makeId(),
-    date: to,
-    completed: false,
-    updated_at: timestamp
-  }));
-
-  state.tasks.push(...copies);
-  finishBulkChange(`${copies.length} task(s) duplicated successfully.`);
+  alert("Task duplication is disabled. Add tasks individually for the dates you choose.");
 });
 
 $("#bulkAddButton").addEventListener("click", () => {
