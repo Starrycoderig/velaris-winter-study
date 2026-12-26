@@ -1406,6 +1406,81 @@ body { color: #fff9ed; font-size: 19px; }
   from { opacity: 1; transform: translate(0,0) scale(.5) rotate(0); }
   to { opacity: 0; transform: translate(var(--dx),var(--dy)) scale(1.5) rotate(180deg); }
 }
+    
+/* ✦ VELARIS ENCHANTED GLASS ✦ */
+
+/* Main glass panels */
+.sidebar-card,
+.cat-card,
+.reflection,
+.quote-panel,
+.task-card,
+.journey-card,
+.mock-target-card,
+.topbar {
+  background: rgba(30, 19, 52, 0.70) !important;
+  border: 1px solid rgba(210, 190, 245, 0.22) !important;
+  backdrop-filter: blur(5px) !important;
+  -webkit-backdrop-filter: blur(5px) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.10),
+    0 8px 28px rgba(8, 4, 22, 0.20) !important;
+}
+
+/* Glassy task cards */
+.task-card {
+  background: rgba(38, 26, 62, 0.68) !important;
+}
+
+/* Soft watery highlights */
+.sidebar-card,
+.cat-card,
+.quote-panel,
+.reflection {
+  background-image: linear-gradient(
+    135deg,
+    rgba(225, 210, 255, 0.09),
+    transparent 48%
+  ) !important;
+}
+
+/* Headings */
+h1, h2, h3, .view-title {
+  color: #f4eaff !important;
+}
+
+/* Body text */
+p, label, .task-meta {
+  color: #d8c9ed;
+}
+
+/* Muted text */
+.eyebrow,
+small,
+.muted {
+  color: #b9a9d5;
+}
+
+/* Gold accents */
+.cat-stars,
+.month-count {
+  color: #e9d49e;
+}
+
+/* Glass buttons */
+button {
+  transition: background .2s ease, border-color .2s ease;
+}
+
+button:hover {
+  border-color: rgba(222, 202, 255, 0.65);
+}
+
+/* Keep text readable */
+.task-title {
+  color: #f5edff !important;
+}
+
   </style>
 
   <script>
