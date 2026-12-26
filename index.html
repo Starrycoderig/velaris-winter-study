@@ -498,6 +498,7 @@ window.LEGACY_IMPORT = {"through":"2026-10-17","days":{"2026-09-05":{"tasks":[{"
           <button class="nav-item" data-view="all">❖ <span>All tasks</span></button>
           <button class="nav-item" data-view="months">✦ <span>By month</span></button>
           <button class="nav-item" data-view="records">⌑ <span>Scores & resources</span></button>
+          <button class="nav-item" data-view="syllabus">✧ <span>Syllabus mastery</span></button>
         </div>
         <div class="sidebar-stats">
           <div><strong id="streakCount">0</strong><span>day streak</span></div>
@@ -807,6 +808,17 @@ window.LEGACY_IMPORT = {"through":"2026-10-17","days":{"2026-09-05":{"tasks":[{"
         <h3 class="records-section-title">Score tracker</h3><div id="scoreRecords" class="records-grid"></div>
         <h3 class="records-section-title">Unit priority · mistake analysis</h3><div id="priorityRecords" class="records-grid"></div>
         <h3 class="records-section-title">Study resources</h3><div id="resourceRecords" class="record-card resource-list"></div>
+      </section>
+            <section id="syllabusPanel" class="records-panel" hidden>
+        <div class="records-intro">
+          <span class="eyebrow">THE KNOWLEDGE ARCHIVE</span>
+          <h2>GATE 2027 · Syllabus mastery</h2>
+          <p>Track what you have studied, practised, revised and become exam-ready in.</p>
+        </div>
+
+        <div id="syllabusOverview" class="records-grid"></div>
+
+        <div id="syllabusContent"></div>
       </section>
     </section>
   </main>
@@ -1193,10 +1205,27 @@ const JOURNEY_NODES = [
   ? tasks.filter(t => t.category === currentCategoryFilter)
   : tasks;
 const today = todayISO(), taskDate = viewedTaskDate, todayTasks = state.tasks.filter(t=>!t.deleted && t.date===today);
-   $("#dateLabel").textContent = currentView==="today" ? prettyDate(taskDate).toUpperCase() : currentView==="week" ? "THE NEXT SEVEN DAYS" : currentView==="months" ? "THE YEAR IN CHAPTERS" : currentView==="records" ? "YOUR STUDY ARCHIVE" : "EVERY CHAPTER, ONE STEP AT A TIME";
-$("#viewTitle").textContent = currentView==="today" ? (taskDate===todayISO() ? "Today's chapter" : prettyDate(taskDate)) : currentView==="week" ? "This week's chapters" : currentView==="months" ? "Your months in the Night Court" : currentView==="records" ? "Scores, priorities & resources" : "Your quest log";
-$("#heroSub").textContent = currentView==="today" ? "You do not need to conquer the whole mountain today. Just take the next step." : currentView==="week" ? "Steady progress beats an impossible plan. Make the next move count." : currentView==="months" ? "The active schedule starts on 2 November. NET tasks stop on 16 December; January and February are intentionally left open until you decide your GATE strategy after NET." : currentView==="records" ? "Your original score log, priority tables and resource checklist have been brought across." : "Every task is a small promise. Keep the ones you can, reschedule the ones you can't.";
-$("#taskHeading").textContent = currentView==="today" ? (taskDate===todayISO() ? "Today's tasks" : "Tasks for " + prettyDate(taskDate)) : currentView==="week" ? "Tasks for this week" : currentView==="months" ? "Month-by-month quest log" : currentView==="records" ? "Study records" : "All tasks";
+$("#dateLabel").textContent =
+  currentView === "today" ? prettyDate(taskDate).toUpperCase() :
+  currentView === "week" ? "THE NEXT SEVEN DAYS" :
+  currentView === "months" ? "THE YEAR IN CHAPTERS" :
+  currentView === "records" ? "YOUR STUDY ARCHIVE" :
+  currentView === "syllabus" ? "YOUR GATE 2027 PROGRESS" :
+  "EVERY CHAPTER, ONE STEP AT A TIME";
+$("#viewTitle").textContent =
+  currentView === "today" ? (taskDate === todayISO() ? "Today's chapter" : prettyDate(taskDate)) :
+  currentView === "week" ? "This week's chapters" :
+  currentView === "months" ? "Your months in the Night Court" :
+  currentView === "records" ? "Scores, priorities & resources" :
+  currentView === "syllabus" ? "Your syllabus journey" :
+  "Your quest log";
+$("#heroSub").textContent =
+  currentView === "today" ? "You do not need to conquer the whole mountain today. Just take the next step." :
+  currentView === "week" ? "Steady progress beats an impossible plan. Make the next move count." :
+  currentView === "months" ? "Your preparation, chapter by chapter." :
+  currentView === "records" ? "Your original score log, priority tables and resource checklist have been brought across." :
+  currentView === "syllabus" ? "Build mastery through concepts, practice, PYQs and revision." :
+  "Every task is a small promise. Keep the ones you can, reschedule the ones you can't.";$("#taskHeading").textContent = currentView==="today" ? (taskDate===todayISO() ? "Today's tasks" : "Tasks for " + prettyDate(taskDate)) : currentView==="week" ? "Tasks for this week" : currentView==="months" ? "Month-by-month quest log" : currentView==="records" ? "Study records" : "All tasks";
     $("#progressText").textContent = `${done} / ${tasks.length} complete`;
     $("#progressFill").style.width = tasks.length ? `${done/tasks.length*100}%` : "0%";
     updateJourney();
@@ -1244,9 +1273,12 @@ $("#taskHeading").textContent = currentView==="today" ? (taskDate===todayISO() ?
       </article>`;
     */
     $("#emptyState").hidden = currentView==="months" || currentView==="records" || displayTasks.length>0;
-    $("#taskList").hidden = currentView==="records"; 
-    $("#recordsPanel").hidden = currentView!=="records";
-    $("#reflectionSection").hidden = currentView==="months" || currentView==="records";
+$("#taskList").hidden = currentView === "records" || currentView === "syllabus";
+    $("#recordsPanel").hidden = currentView !== "records";
+$("#syllabusPanel").hidden = currentView !== "syllabus";    $("#reflectionSection").hidden =
+  currentView === "months" ||
+  currentView === "records" ||
+  currentView === "syllabus";
     const note = state.notes[today] || "";
     if (document.activeElement !== $("#reflectionInput")) $("#reflectionInput").value = note;
   }
