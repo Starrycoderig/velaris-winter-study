@@ -385,7 +385,85 @@ body { color: #fff9ed; font-size: 19px; }
     font-size: 28px;
   }
 }
+/* Daily completion celebration */
 
+.daily-complete {
+  width: min(560px, calc(100% - 28px));
+  max-width: 560px;
+  text-align: center;
+  padding: 40px 30px;
+  border: 1px solid #e6ca84;
+  background:
+    radial-gradient(ellipse at top, #493260, #211733 70%);
+  box-shadow: 0 0 80px #c6b3e855;
+}
+
+.daily-complete::backdrop {
+  background: rgba(5, 2, 15, .88);
+  backdrop-filter: blur(10px);
+}
+
+.daily-complete-content {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+
+.daily-complete-star {
+  font-size: 65px;
+  color: var(--gold);
+  animation: completionGlow 2s ease-in-out infinite alternate;
+}
+
+.daily-complete h2 {
+  font: 600 clamp(27px, 5vw, 38px) Cinzel, serif;
+  color: #f6e4b8;
+  margin: 5px 0;
+}
+
+.daily-complete-content > p {
+  color: #f0e9fb;
+  font-size: 20px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.daily-complete-divider {
+  width: 75%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold),
+    transparent
+  );
+  margin: 10px 0;
+}
+
+#dailyCompleteCount {
+  font: 600 16px Cinzel, serif;
+  color: var(--gold);
+}
+
+.daily-complete-footer {
+  font-style: italic;
+}
+
+.daily-complete button {
+  margin-top: 15px;
+  padding: 13px 22px;
+}
+
+@keyframes completionGlow {
+  from {
+    transform: scale(1);
+    filter: drop-shadow(0 0 5px #e6ca84);
+  }
+  to {
+    transform: scale(1.13);
+    filter: drop-shadow(0 0 20px #e6ca84);
+  }
+}
   </style>
 
   <script>
@@ -684,6 +762,15 @@ window.LEGACY_IMPORT = {"through":"2026-10-17","days":{"2026-09-05":{"tasks":[{"
 
   <label for="bulkAddDate">Date:</label>
   <input type="date" id="bulkAddDate" max="2027-12-31">
+  <label for="bulkAddEndDate">
+  Repeat daily until (optional):
+</label>
+<input type="date" id="bulkAddEndDate" max="2027-12-31">
+
+<p>
+  Leave blank to add tasks to just one day.
+  Task numbers will automatically increase each day.
+</p>
 
   <label for="bulkAddCategory">Category:</label>
   <select id="bulkAddCategory">
@@ -750,7 +837,39 @@ window.LEGACY_IMPORT = {"through":"2026-10-17","days":{"2026-09-05":{"tasks":[{"
   <div id="rewardToast" class="reward-toast" role="status" aria-live="polite" hidden>
     <span class="reward-spark">✦</span><div><strong id="rewardTitle">A tiny victory!</strong><p id="rewardMessage">One promise kept to yourself.</p></div><button id="dismissReward" class="icon-button" type="button" aria-label="Dismiss reward">×</button>
   </div>
+<dialog id="dailyCompleteDialog" class="dialog daily-complete">
 
+  <div class="daily-complete-content">
+
+    <div class="daily-complete-star">✦</div>
+
+    <div class="eyebrow">THE DAY IS YOURS</div>
+
+    <h2>Quest Completed!</h2>
+
+    <p id="dailyCompleteMessage">
+      Every task completed. You kept every promise to yourself.
+    </p>
+
+    <div class="daily-complete-divider"></div>
+
+    <strong id="dailyCompleteCount">
+      All tasks completed!
+    </strong>
+
+    <p class="daily-complete-footer">
+      Rest without guilt. Tomorrow awaits.
+    </p>
+
+    <button id="closeDailyComplete"
+      class="primary-button"
+      type="button">
+      Continue your journey ✦
+    </button>
+
+  </div>
+
+</dialog>
   <footer class="footer">Under the same moon, on every device. <span>✦</span></footer>
   <script>
 (() => {
@@ -1138,6 +1257,31 @@ $("#taskHeading").textContent = currentView==="today" ? (taskDate===todayISO() ?
     $("#rewardToast").hidden = false;
     if(t.completed) { $("#rewardToast").animate?.([{transform:"translateY(8px) scale(.98)",opacity:0},{transform:"translateY(0) scale(1)",opacity:1}],{duration:240,easing:"ease-out"}); }
   }
+  let dailyCompletionShown = false;
+
+function checkDailyCompletion() {
+  const today = todayISO();
+
+  const todayTasks = state.tasks.filter(t =>
+    !t.deleted && t.date === today
+  );
+
+  if (!todayTasks.length) return;
+
+  const allComplete = todayTasks.every(t => t.completed);
+
+  if (!allComplete || dailyCompletionShown) return;
+
+  dailyCompletionShown = true;
+
+  $("#dailyCompleteCount").textContent =
+    `${todayTasks.length} / ${todayTasks.length} tasks completed`;
+
+  $("#dailyCompleteMessage").textContent =
+    "You completed every task scheduled for today. Your dedication is paying off.";
+
+  $("#dailyCompleteDialog").showModal();
+}
   function touchTask(t) { t.updated_at = new Date().toISOString(); saveLocal(); render(); queueSync(); }
   let activeTickStroke = null, drawnTickSuppress = false;
   const tickPoint = (event, button) => {
@@ -1168,7 +1312,7 @@ $("#taskHeading").textContent = currentView==="today" ? (taskDate===todayISO() ?
     const stroke=activeTickStroke; activeTickStroke=null;
     if(stroke.moved) {
       const task=state.tasks.find(t=>t.id===stroke.id);
-      if(task && !task.completed){task.completed=true;touchTask(task);showReward(task);}
+      if(task && !task.completed){task.completed=true;touchTask(task);showReward(task);checkDailyCompletion();}
       drawnTickSuppress=true; setTimeout(()=>{drawnTickSuppress=false;},300);
     }
   };
@@ -1179,7 +1323,7 @@ $("#taskHeading").textContent = currentView==="today" ? (taskDate===todayISO() ?
     const action = e.target.closest("[data-action]"); if(!action) return;
     const card = action.closest("[data-task-id]"); if(!card) return;
     const task = state.tasks.find(t=>t.id===card.dataset.taskId); if(!task) return;
-    if(action.dataset.action==="toggle") { task.completed=!task.completed; touchTask(task); showReward(task); }
+    if(action.dataset.action==="toggle") { task.completed=!task.completed; touchTask(task); showReward(task);if(task.completed) checkDailyCompletion(); }
     if(action.dataset.action==="delete") {
       if(confirm(`Delete “${task.title}”?`)) { task.deleted=true; task.updated_at=new Date().toISOString(); saveLocal(); render(); queueSync(); }
     }
@@ -1403,42 +1547,82 @@ $("#bulkDuplicateButton").addEventListener("click", () => {
 });
 
 $("#bulkAddButton").addEventListener("click", () => {
-  const date = $("#bulkAddDate").value;
+  const startDate = $("#bulkAddDate").value;
+  const endDate = $("#bulkAddEndDate").value || startDate;
   const category = $("#bulkAddCategory").value;
   const minutes = Number($("#bulkAddMinutes").value);
+
+  // Commas and new lines separate individual tasks.
   const titles = $("#bulkAddTitles").value
-    .split("\n")
+    .split(/[,\n]/)
     .map(title => title.trim())
     .filter(Boolean);
 
-  if (!bulkValidDate(date))
-    return alert("Choose a valid date no later than June 30, 2027.");
+  if (!bulkValidDate(startDate) || !bulkValidDate(endDate))
+    return alert("Choose valid dates.");
+
+  if (endDate < startDate)
+    return alert("End date cannot be before start date.");
 
   if (!Number.isFinite(minutes) || minutes < 0 || minutes > 1440)
-    return alert("Enter a duration between 0 and 1440 minutes.");
+    return alert("Enter a valid duration.");
 
   if (!titles.length)
     return alert("Enter at least one task name.");
 
-  if (!confirm(`Add ${titles.length} task(s) to ${date}?`))
-    return;
+  const dates = [];
+  let current = new Date(startDate + "T12:00:00");
+  const last = new Date(endDate + "T12:00:00");
+
+  while (current <= last) {
+    dates.push(
+      current.getFullYear() + "-" +
+      String(current.getMonth() + 1).padStart(2, "0") + "-" +
+      String(current.getDate()).padStart(2, "0")
+    );
+
+    current.setDate(current.getDate() + 1);
+  }
+
+  const totalTasks = dates.length * titles.length;
+
+  if (!confirm(
+    `Add ${totalTasks} tasks across ${dates.length} days?`
+  )) return;
 
   const timestamp = new Date().toISOString();
+  const newTasks = [];
 
-  const newTasks = titles.map(title => ({
-    id: makeId(),
-    date,
-    title: title.slice(0, 140),
-    category,
-    minutes,
-    completed: false,
-    updated_at: timestamp
-  }));
+  dates.forEach((date, dayIndex) => {
+    titles.forEach(originalTitle => {
+
+      // Automatically increase trailing task numbers.
+      const title = originalTitle.replace(
+        /(\d+)$/,
+        (_, number) => String(Number(number) + dayIndex)
+      );
+
+      newTasks.push({
+        id: makeId(),
+        date,
+        title: title.slice(0, 140),
+        category,
+        minutes,
+        completed: false,
+        updated_at: timestamp
+      });
+
+    });
+  });
 
   state.tasks.push(...newTasks);
 
   $("#bulkAddTitles").value = "";
-  finishBulkChange(`${newTasks.length} task(s) added successfully.`);
+  $("#bulkAddEndDate").value = "";
+
+  finishBulkChange(
+    `${newTasks.length} tasks added across ${dates.length} days.`
+  );
 });
 
 renderBulkChoices();
@@ -1446,6 +1630,9 @@ renderBulkChoices();
 // ========================================
 // END BULK TASK MANAGER
 // ========================================
+ $("#closeDailyComplete").addEventListener("click", () => {
+  $("#dailyCompleteDialog").close();
+});
   $("#dismissReward").addEventListener("click",()=>$("#rewardToast").hidden=true);
   $("#newQuote").addEventListener("click",()=>{currentQuote=(currentQuote+1)%QUOTES.length;renderQuote();});
   function renderQuote(){const q=QUOTES[currentQuote];$("#quoteText").textContent=q.text;$("#quoteSource").textContent=q.source;}
