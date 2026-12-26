@@ -1694,6 +1694,61 @@ window.LEGACY_IMPORT = {"through":"2026-10-17","days":{"2026-09-05":{"tasks":[{"
 #syllabusPanel .syllabus-progress-fill {
   background: linear-gradient(90deg, #9b83bd, #d9c18c);
 }
+  
+/* ❄️ VELARIS PERFORMANCE FIX — FINAL */
+
+/* Remove the expensive animated aurora */
+.sky::before {
+  display: none !important;
+}
+
+/* Keep stars, but stop continuous animation */
+.starfield {
+  animation: none !important;
+  opacity: .3;
+}
+
+/* Keep the snow visible, but static */
+.snow {
+  animation: none !important;
+  transform: none !important;
+  opacity: .18;
+}
+
+/* Keep the moon glow, without animation */
+.moon {
+  animation: none !important;
+  box-shadow: 0 0 28px #e6ca8440;
+}
+
+/* Remove blur and expensive shadows */
+.sidebar-card,
+.cat-card,
+.quote-panel,
+.task-card,
+.reflection,
+.journey-card,
+.mock-target-card,
+.celebration-content,
+.topbar {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+/* Keep the cat's gentle movement */
+.cat-art {
+  animation: familiarFloat 6s ease-in-out infinite;
+  filter: none;
+}
+
+/* Disable motion for reduced-motion users */
+@media (prefers-reduced-motion: reduce) {
+  .cat-art {
+    animation: none !important;
+  }
+}
+
 </style>
 
 <section class="bulk-manager" id="bulkTaskManager">
