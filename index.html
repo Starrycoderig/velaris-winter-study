@@ -1552,11 +1552,10 @@ $("#bulkAddButton").addEventListener("click", () => {
   const category = $("#bulkAddCategory").value;
   const minutes = Number($("#bulkAddMinutes").value);
 
-  // Commas and new lines separate individual tasks.
-  const titles = $("#bulkAddTitles").value
-    .split(/[,\n]/)
-    .map(title => title.trim())
-    .filter(Boolean);
+    // Each line represents one date; commas separate tasks within that date.
+  const dailyTasks = $("#bulkAddTitles").value
+    .split("\n")
+    .map(line => line.split(",").map(title => title.trim()).filter(Boolean));
 
   if (!bulkValidDate(startDate) || !bulkValidDate(endDate))
     return alert("Choose valid dates.");
@@ -1566,9 +1565,6 @@ $("#bulkAddButton").addEventListener("click", () => {
 
   if (!Number.isFinite(minutes) || minutes < 0 || minutes > 1440)
     return alert("Enter a valid duration.");
-
-  if (!titles.length)
-    return alert("Enter at least one task name.");
 
   const dates = [];
   let current = new Date(startDate + "T12:00:00");
@@ -1584,7 +1580,13 @@ $("#bulkAddButton").addEventListener("click", () => {
     current.setDate(current.getDate() + 1);
   }
 
-  const totalTasks = dates.length * titles.length;
+  if (dailyTasks.length !== dates.length)
+    return alert(`Enter exactly ${dates.length} lines, one for each date.`);
+
+  if (dailyTasks.some(tasks => tasks.length === 0))
+    return alert("Each date needs at least one task.");
+
+  const totalTasks = dailyTasks.reduce((sum, tasks) => sum + tasks.length, 0);
 
   if (!confirm(
     `Add ${totalTasks} tasks across ${dates.length} days?`
@@ -1593,25 +1595,17 @@ $("#bulkAddButton").addEventListener("click", () => {
   const timestamp = new Date().toISOString();
   const newTasks = [];
 
-  dates.forEach((date, dayIndex) => {
-    titles.forEach(originalTitle => {
-
-      // Automatically increase trailing task numbers.
-      const title = originalTitle.replace(
-        /(\d+)$/,
-        (_, number) => String(Number(number) + dayIndex)
-      );
-
+  dailyTasks.forEach((tasks, dayIndex) => {
+    tasks.forEach(title => {
       newTasks.push({
         id: makeId(),
-        date,
+        date: dates[dayIndex],
         title: title.slice(0, 140),
         category,
         minutes,
         completed: false,
         updated_at: timestamp
       });
-
     });
   });
 
