@@ -1516,14 +1516,12 @@ window.LEGACY_IMPORT = {"through":"2026-10-17","days":{"2026-09-05":{"tasks":[{"
   <input type="date" id="bulkAddDate" max="2027-12-31">
   <label for="bulkAddEndDate">
   Repeat daily until (optional):
-<label for="bulkAddEndDate">End date (optional):</label>
+</label>
 <input type="date" id="bulkAddEndDate" max="2027-12-31">
 
 <p>
-  Leave the end date blank to add all tasks to the selected date.
-  If an end date is selected, enter one line per day, starting
-  from the selected date. Separate multiple tasks on the same
-  day using commas. Task names will not be automatically changed.
+  Leave blank to add tasks to just one day.
+  Task numbers will automatically increase each day.
 </p>
 
   <label for="bulkAddCategory">Category:</label>
@@ -6561,10 +6559,14 @@ $("#bulkDuplicateButton").addEventListener("click", () => {
 
 $("#bulkAddButton").addEventListener("click", () => {
   const startDate = $("#bulkAddDate").value;
-  const selectedEndDate = $("#bulkAddEndDate").value;
-  const endDate = selectedEndDate || startDate;
+  const endDate = $("#bulkAddEndDate").value || startDate;
   const category = $("#bulkAddCategory").value;
   const minutes = Number($("#bulkAddMinutes").value);
+
+    // Each line represents one date; commas separate tasks within that date.
+  const dailyTasks = $("#bulkAddTitles").value
+    .split("\n")
+    .map(line => line.split(",").map(title => title.trim()).filter(Boolean));
 
   if (!bulkValidDate(startDate) || !bulkValidDate(endDate))
     return alert("Choose valid dates.");
@@ -6575,14 +6577,6 @@ $("#bulkAddButton").addEventListener("click", () => {
   if (!Number.isFinite(minutes) || minutes < 0 || minutes > 1440)
     return alert("Enter a valid duration.");
 
-  // Split each line into comma-separated task names.
-  const inputLines = $("#bulkAddTitles").value
-    .split(/\r?\n/)
-    .map(line =>
-      line.split(",").map(title => title.trim()).filter(Boolean)
-    );
-
-  // Generate dates from the selected start date to end date.
   const dates = [];
   let current = new Date(startDate + "T12:00:00");
   const last = new Date(endDate + "T12:00:00");
@@ -6593,74 +6587,6 @@ $("#bulkAddButton").addEventListener("click", () => {
       String(current.getMonth() + 1).padStart(2, "0") + "-" +
       String(current.getDate()).padStart(2, "0")
     );
-
-    current.setDate(current.getDate() + 1);
-  }
-
-  let dailyTasks;
-
-  // MODE 1: No end date (or only one date).
-  // All tasks go onto the selected start date.
-  if (!selectedEndDate || dates.length === 1) {
-    dailyTasks = [inputLines.flat()];
-  }
-
-  // MODE 2: An end date is selected.
-  // Each line corresponds to exactly one consecutive date.
-  else {
-    // Ignore extra blank lines at the very end of the textarea.
-    while (
-      inputLines.length &&
-      inputLines[inputLines.length - 1].length === 0
-    ) {
-      inputLines.pop();
-    }
-
-    if (inputLines.length !== dates.length)
-      return alert(`Enter exactly ${dates.length} lines, one for each date.`);
-
-    if (inputLines.some(tasks => tasks.length === 0))
-      return alert("Each date needs at least one task.");
-
-    dailyTasks = inputLines;
-  }
-
-  if (!dailyTasks[0]?.length)
-    return alert("Enter at least one task.");
-
-  const totalTasks = dailyTasks.reduce(
-    (sum, tasks) => sum + tasks.length, 0
-  );
-
-  if (!confirm(`Add ${totalTasks} tasks across ${dates.length} days?`))
-    return;
-
-  const timestamp = new Date().toISOString();
-  const newTasks = [];
-
-  dailyTasks.forEach((tasks, dayIndex) => {
-    tasks.forEach(title => {
-      newTasks.push({
-        id: makeId(),
-        date: dates[dayIndex],
-        title: title,
-        category,
-        minutes,
-        completed: false,
-        updated_at: timestamp
-      });
-    });
-  });
-
-  state.tasks.push(...newTasks);
-
-  $("#bulkAddTitles").value = "";
-  $("#bulkAddEndDate").value = "";
-
-  finishBulkChange(
-    `${newTasks.length} tasks added across ${dates.length} days.`
-  );
-});
 
     current.setDate(current.getDate() + 1);
   }
