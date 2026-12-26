@@ -19,7 +19,17 @@
 }
 *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--night);color:var(--cream);font-family:"EB Garamond",Georgia,serif;font-size:18px;min-height:100vh;padding-bottom:35px}
 button,input,textarea,select{font:inherit} button{cursor:pointer} button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 80% 8%,#493260 0,transparent 34%),radial-gradient(ellipse at 12% 42%,#292044 0,transparent 40%),linear-gradient(180deg,#100a1e,#1b1230 55%,#100a1e)}
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background-color: var(--night);
+  background-image: url("velaris-winter-bg-png");
+  background-size: contain;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
 .moon{position:absolute;right:9%;top:8%;width:66px;height:66px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#fff8d9,#e9d49a 70%,#bba56e);box-shadow:0 0 36px #e6ca8440}
 .starfield{position:absolute;inset:0;background-image:radial-gradient(#fff4d6 1px,transparent 1.5px),radial-gradient(#c6b3e8 1px,transparent 1.5px);background-size:83px 83px,137px 137px;background-position:8px 12px,40px 64px;opacity:.4}
 .snow{position:absolute;inset:-100px 0 0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#d8c9ed 1.5px,transparent 2px);background-size:80px 90px,130px 140px;background-position:0 0,40px 30px;opacity:.25;animation:snowfall 28s linear infinite}
