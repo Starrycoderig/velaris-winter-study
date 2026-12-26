@@ -265,25 +265,25 @@ body { color: #fff9ed; font-size: 19px; }
 .map-cartouche text { fill:#5b4633; font:600 11px "Cinzel",serif; letter-spacing:1.2px; text-anchor:middle; }
 @media(max-width:620px){.map-labels{font-size:12px}.map-labels .map-title{font-size:20px}}
 
-/* ═══ EXPANDED FANTASY MAP ═══ */
 
+/* ✦ WIDE, COMPACT FROSTBOUND MAP ✦ */
 
 .vintage-journey .journey-map {
+  width: 100% !important;
+  max-width: none !important;
+  aspect-ratio: 16 / 9;
   margin-top: 14px;
-  border-radius: 14px;
   overflow: hidden;
-  border: 1px solid #c99b68;
-  box-shadow:
-    0 0 25px rgba(164, 105, 255, .18),
-    0 12px 35px rgba(0,0,0,.4);
-  background: #171225;
+  border-radius: 15px;
 }
 
 #fantasyMap {
   display: block;
-  width: 100%;
-  height: auto;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
 }
+
 
 #questRoute {
   filter: drop-shadow(0 0 5px #ffd77a);
@@ -1603,13 +1603,16 @@ window.LEGACY_IMPORT = {"through":"2026-10-17","days":{"2026-09-05":{"tasks":[{"
 
   <div class="journey-map">
     
-<svg id="fantasyMap" viewBox="0 0 1536 1024"
+<svg id="fantasyMap" viewBox="0 80 1536 864"
      role="img" aria-label="Illustrated fantasy quest map">
 
   <image href="winter-realm-map.png"
          x="0" y="0" width="1536" height="1024"
          preserveAspectRatio="none"/>
-
+<rect x="0" y="0" width="1536" height="1024"
+      fill="#211238"
+      opacity="0.16"
+      pointer-events="none"/>
   <defs>
     <filter id="magicGlow">
       <feGaussianBlur stdDeviation="5" result="blur"/>
@@ -1621,23 +1624,38 @@ window.LEGACY_IMPORT = {"through":"2026-10-17","days":{"2026-09-05":{"tasks":[{"
   </defs>
 
   <!-- Progress route -->
-  <path id="questRoute"
-        d="M400 850
-           C500 810 570 790 620 750
-           S760 700 780 740
-           S850 690 850 620
-           S780 570 700 600
-           S500 610 480 560
-           S450 470 500 420
-           S650 390 750 350
-           S950 370 1100 420
-           S1250 330 1300 250"
-        fill="none"
-        stroke="#ffe3a1"
-        stroke-width="5"
-        stroke-dasharray="3 16"
-        stroke-linecap="round"
-        opacity=".9"/>
+  
+<path id="questRoute"
+      d="M100 900
+         L210 850
+         L330 820
+         L450 850
+         L570 820
+         L680 790
+         L780 750
+         L850 680
+         L900 600
+         L850 530
+         L760 470
+         L850 420
+         L970 410
+         L1080 430
+         L1180 400
+         L1260 340
+         L1320 280
+         L1380 240
+         L1420 190
+         L1400 140
+         L1350 100
+         L1300 85"
+      fill="none"
+      stroke="#ffe3a1"
+      stroke-width="5"
+      stroke-dasharray="3 16"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      opacity=".95"/>
+
 
   <g id="journeyPoints"></g>
 
@@ -6746,14 +6764,32 @@ if (currentView==="records" || currentView==="syllabus") tasks = [];    return t
   };
 
 
+
 const JOURNEY_NODES = [
-  [400,850],[500,810],[570,790],[620,750],
-  [700,780],[780,740],[850,690],[850,620],
-  [780,570],[700,600],[600,620],[480,560],
-  [450,470],[500,420],[600,390],[750,350],
-  [900,370],[1050,400],[1100,420],[1200,350],
-  [1300,300],[1300,250]
+  [100,900],
+  [210,850],
+  [330,820],
+  [450,850],
+  [570,820],
+  [680,790],
+  [780,750],
+  [850,680],
+  [900,600],
+  [850,530],
+  [760,470],
+  [850,420],
+  [970,410],
+  [1080,430],
+  [1180,400],
+  [1260,340],
+  [1320,280],
+  [1380,240],
+  [1420,190],
+  [1400,140],
+  [1350,100],
+  [1300,85]
 ];
+
 
   function updateJourney() {
     const journeyTasks = state.tasks.filter(t=>!t.deleted && !t.legacy && Number(t.minutes)>0 && t.date >= "2026-11-02" && t.date <= "2027-12-31");
